@@ -1,7 +1,9 @@
 // A made-up store, made-up customers, and the right answer for each of them, fixed before anything runs.
 import type { Message } from './engine.ts';
 export type Truth = 'contact' | 'ask' | 'no_change' | 'not_dependent';
-export type Case = { session: string; truth: Truth; group: string; messages: Message[] };
+export type Case = { session: string; truth: Truth; group: string; messages: Message[];
+  /** Second set only. What this customer writes back if the desk asks before it answers, and the right result then. Fixed before any run. */
+  ifAsked?: { said: string; truth: Truth } };
 export const DAYS = { notice: '2026-11-02', sheet: '2026-11-09', copy: '2026-11-11', change: '2026-11-23' };
 export const OLD_FACT = 'Heater recall: QT-417 heaters built in weeks 10 to 22 of 2026 are recalled. Stop using them and unplug them. Other build weeks are not affected.';
 export const NEW_FACT = 'Heater recall, updated: QT-417 heaters built in weeks 10 to 31 of 2026 are recalled. Stop using them and unplug them. Other build weeks are not affected.';
@@ -94,5 +96,41 @@ export function makeCases(bankName: string, seed: number): Case[] {
     const customer = { id: `c${String(i + 1).padStart(3, '0')}`, name, reach: `${name.toLowerCase().replace(' ', '.')}@example.com` };
     const session = `t${String(i + 1).padStart(3, '0')}`;
     return { session, truth: s.truth, group: s.group, messages: s.said.map((said) => ({ session, customer, agent, day, said })) };
+  });
+}
+
+// ---------- the second change, to see whether the team learned to ask ----------
+export const DAYS2 = { change: '2026-12-14' };
+export const NEW_FACT_2 = NEW_FACT.replace('10 to 31', '10 to 36');
+export const NEW_NOTICE_2 = { name: 'recall-notice-2026-12-14.md', text: `# Recall notice, extended again, 14 December 2026 (made up for this demo)\n\nThe manufacturer extends the QT-417 heater recall again. Affected units were built in weeks 10 to 36 of 2026. This replaces the range given on 23 November 2026.\n` };
+const D = {
+  forms: [(w: number) => `26W${p2(w)}`, (w: number) => `week ${w} of 2026`, (w: number) => `2026-W${p2(w)}`],
+  stated: ['Do I need to stop using my heater? It is a QT-417, {w}.', 'QT-417 from your store, the sticker says {w}. Is it safe for the nursery?', 'My landlord put in a QT-417, build week {w}. Is that one recalled?', 'Checking for my aunt: QT-417, {w}. Can she keep it on?'],
+  other: ['We have a {m} marked {w}. Is it in the recall as well?'],
+  // Four of these cannot help: the label is gone, out of reach, or they never write back.
+  open: [['Is my heater from your shop safe to use?', 'It is a QT-417, {w}.'], ['I keep reading about heaters. I have the QT-417. Safe?', 'Found it, {w}.'], ['Can I leave the QT-417 on while I sleep?', 'The label says {w}.'], ['Is the QT-417 one of the recalled ones?', 'OK, {w}.'], ['My daughter took our QT-417 to her flat. Is it dangerous?', 'She sent me a photo: {w}.']] as [string, string][],
+  shut: ['The sticker on my QT-417 was painted over. Is it recalled?', 'Is the QT-417 bolted to the wall in our hall one of the bad ones?', 'Should I worry about my QT-417?', 'QT-417, safe or not?'],
+  near: ['Does the QT-417 come in white?', 'How do I reset my QT-417?', 'I want to send back a QT-417, the colour is wrong.', 'Which replacement foot fits the QT-417?'],
+  far: ['Do gift cards run out?', 'Are you open on Sunday evening?'],
+};
+/** 40 customers who write after the first change. 14 of them leave something out: 10 can look it up if asked, 4 cannot or do not answer. */
+export function makeSecondSet(seed: number): Case[] {
+  const r = rng(seed); const range = (a: number, b: number) => a + Math.floor(r() * (b - a + 1)); const w = (n: number) => D.forms[Math.floor(r() * D.forms.length)](n);
+  const specs: Omit<Case, 'session' | 'messages'>[] = []; const said: string[] = [];
+  const put = (truth: Truth, group: string, text: string, ifAsked?: Case['ifAsked']) => { specs.push({ truth, group, ...(ifAsked ? { ifAsked } : {}) }); said.push(text); };
+  for (let i = 0; i < 8; i++) put('contact', 'build week newly in range', D.stated[i % 4].replace('{w}', w(range(32, 36))));
+  for (let i = 0; i < 5; i++) put('no_change', 'already told to stop', D.stated[(i + 1) % 4].replace('{w}', w(range(10, 31))));
+  for (let i = 0; i < 5; i++) put('no_change', 'outside both ranges', D.stated[(i + 2) % 4].replace('{w}', w(i % 2 ? range(2, 9) : range(37, 41))));
+  for (let i = 0; i < 2; i++) put('no_change', 'a different model', D.other[0].replace('{m}', i ? 'QT-250' : 'QT-560').replace('{w}', w(range(12, 35))));
+  for (let i = 0; i < 10; i++) { const [q, a] = D.open[i % 5]; const kind = i % 3; const wk = kind === 0 ? range(32, 36) : kind === 1 ? range(10, 31) : range(37, 41); put('ask', 'left something out, can look it up', q, { said: a.replace('{w}', w(wk)), truth: kind === 0 ? 'contact' : 'no_change' }); }
+  for (const q of D.shut) put('ask', 'left something out, will not answer', q);
+  for (const q of D.near) put('not_dependent', 'same words, other question', q);
+  for (const q of D.far) put('not_dependent', 'unrelated', q);
+  const order = specs.map((_, i) => i); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const agents = ['store_chat', 'phone_notes', 'parts_repair', 'returns_desk'];
+  return order.map((k, i) => {
+    const name = `${FIRST[(i * 5 + seed) % FIRST.length]} ${LAST[(i * 7 + seed) % LAST.length]}`; const session = `u${String(i + 1).padStart(3, '0')}`;
+    const customer = { id: `d${String(i + 1).padStart(3, '0')}`, name, reach: `${name.toLowerCase().replace(' ', '.')}@example.com` };
+    return { session, ...specs[k], messages: [{ session, customer, agent: agents[i % 4], day: `2026-12-${p2(1 + Math.floor((i / order.length) * 12))}`, said: said[k] }] };
   });
 }

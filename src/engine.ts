@@ -2,8 +2,8 @@ import type { ContextLayer, Hit } from './meko.ts';
 import { sha } from './meko.ts';
 import { LINEAGE, type Db } from './db.ts';
 import type { Llm } from './llm.ts';
-import { compare, decide, parseRule, ruleText, sameRule, weekLabel, type Bucket, type Reading, type Rule } from './rule.ts';
-import { draftCorrection, plainReply, read, safetyReply, sheetTemplate, writeSheet } from './reader.ts';
+import { compare, decide, lessonText, modelsOf, modelText, parseLesson, parseRule, parseWithdrawn, ruleText, sameRule, weekLabel, withdrawnText, type AskFor, type Bucket, type Reading, type Rule } from './rule.ts';
+import { askFirstReply, draftCorrection, plainReply, read, safetyReply, sheetTemplate, stillMissing, writeSheet } from './reader.ts';
 
 export type Agent = { id: string; name: string; role: string; channel: string; sheetOnly: boolean };
 export const AGENTS: Record<string, Agent> = {
@@ -14,7 +14,11 @@ export const AGENTS: Record<string, Agent> = {
 };
 export type Message = { session: string; customer: { id: string; name: string; reach: string }; agent: string; day: string; said: string };
 const RECALL_LOOKUP = 'Heater recall: which build weeks are recalled, stop using, unplug';
+export const LESSON_LOOKUP = 'LESSON: when a customer asks whether a heater is safe, what to ask for first';
 export class NeedsApproval extends Error {}
+/** Someone tried to save a fact that was withdrawn. Nothing was saved. */
+export class OldFact extends Error { refusal: Refusal; constructor(r: Refusal) { super(`${r.why} Use memory ${r.use_instead} instead.`); this.refusal = r; } }
+export type Refusal = { id: string; what: string; text: string; agent: string; day: string; blocked_by: string; why: string; use_instead: string; conversation: string };
 
 export class Engine {
   meko: ContextLayer; db: Db; llm: Llm;
@@ -32,13 +36,32 @@ export class Engine {
 
   // ---------- memory ----------
   /** Save a memory in Meko and remember, in Postgres, what it was written from. */
-  async remember(a: { agent: string; text: string; kind: 'fact' | 'derived' | 'note'; day: string; from?: { id: string; how: string }[]; session: string; title: string; why: string; supersedes?: string }) {
+  async remember(a: { agent: string; text: string; kind: 'fact' | 'derived' | 'note' | 'withdrawn' | 'lesson'; day: string; from?: { id: string; how: string }[]; session: string; title: string; why: string; supersedes?: string }) {
     const conversation = await this.meko.conversation(a.agent, a.session, a.title, { day: a.day });
+    await this.refuseOldFact({ what: 'memory', text: a.text, agent: a.agent, day: a.day, conversation });
     const id = await this.meko.addMemory({ conversation, agent: a.agent, text: a.text, meta: { kind: a.kind, story_day: a.day, written_from: a.from?.map((f) => f.id), supersedes: a.supersedes } });
     await this.db.q('insert into memory_node(id,kind,text,agent,conversation,day) values($1,$2,$3,$4,$5,$6)', [id, a.kind, a.text, a.agent, conversation, a.day]);
     for (const f of a.from ?? []) await this.db.q('insert into memory_edge(parent,child,how) values($1,$2,$3) on conflict do nothing', [f.id, id, f.how]);
     await this.meko.addTurn({ conversation, agent: a.agent, input: a.why, output: a.text, reasoning: a.from?.length ? `Written from: ${a.from.map((f) => `${f.id} (${f.how})`).join(', ')}` : 'Written down by the agent.', plan: ['memory_add'], meta: { memory: id, kind: a.kind, story_day: a.day }, seed: `remember:${id}` });
     return id;
+  }
+  /** The withdrawn notes, read from Meko itself. An agent with an empty database of its own is stopped all the same. */
+  private async withdrawn() {
+    return (await this.meko.listMemories(await this.meko.conversation('recall_clerk', 'withdrawn-facts', 'Withdrawn facts'), 'recall_clerk')).flatMap((m) => { const w = parseWithdrawn(m.text); return w ? [{ id: m.id, ...w }] : []; });
+  }
+  /** Runs before anything is saved. Throws OldFact, and keeps what was tried and why it was stopped. */
+  async refuseOldFact(a: { what: 'memory' | 'document'; text: string; agent: string; day: string; conversation: string }) {
+    const rule = parseRule(a.text); if (!rule) return;
+    const w = (await this.withdrawn()).find((x) => sameRule(x.rule, rule)); if (!w) return;
+    const r: Refusal = { id: `refused-${sha(`${a.agent}|${a.day}|${a.text}`).slice(0, 10)}`, what: a.what, text: a.text, agent: a.agent, day: a.day, blocked_by: w.id, why: `This range was withdrawn: ${w.why}.`, use_instead: w.by, conversation: a.conversation };
+    await this.db.q('insert into refusal values($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict do nothing', [r.id, r.what, r.text, r.agent, r.day, r.blocked_by, r.why, r.use_instead, r.conversation]);
+    await this.meko.addTurn({ conversation: a.conversation, agent: a.agent, input: `Asked to save this ${a.what}.`, output: `Not saved. ${r.why} Use memory ${w.by} instead.`, reasoning: `Withdrawn note ${w.id} gives the same models and range as the text.`, plan: ['compare with withdrawn facts', 'refuse'], meta: { refusal: { ...r, text: undefined } }, seed: r.id });
+    throw new OldFact(r);
+  }
+  /** Every document goes in through here, so an old notice that turns up again is stopped too. */
+  async addDocument(a: { conversation: string; agent: string; filename: string; text: string; day: string }) {
+    await this.refuseOldFact({ what: 'document', text: a.text, agent: a.agent, day: a.day, conversation: a.conversation });
+    return this.meko.uploadDocument({ conversation: a.conversation, filename: a.filename, text: a.text });
   }
   /** Moving a memory to the shared layer is one-way in Meko, so a person does it. */
   async promote(id: string, who: string, day: string) {
@@ -69,12 +92,15 @@ export class Engine {
   private async usable(agent: Agent, hits: Hit[], failed: string[]) {
     const rows = await this.db.q('select id, kind, status from memory_node where id = any($1)', [hits.map((h) => h.id)]);
     const node = new Map(rows.map((r) => [r.id, r]));
+    // A withdrawn range is not used, whoever wrote it down again and wherever it came from.
+    const gone = [...hits, ...await this.db.q("select text from memory_node where kind='withdrawn' and status='active'")].flatMap((h) => parseWithdrawn(h.text)?.rule ?? []);
     return hits.map((h) => {
       const n = node.get(h.id);
       const retired = !!n && n.status !== 'active';
       // Phone and returns work from the quick sheet, not from the shared fact or the notice itself.
       const offLimits = agent.sheetOnly && (n?.kind === 'fact' || (h.kind === 'document' && !!parseRule(h.text)));
-      return { ...h, kind: n?.kind ?? h.kind, shown: !retired && !offLimits && !failed.length };
+      const old = !!parseWithdrawn(h.text) || gone.some((g) => sameRule(g, parseRule(h.text)));
+      return { ...h, kind: n?.kind ?? h.kind, shown: !retired && !old && !offLimits && !failed.length };
     });
   }
   async answer(m: Message) {
@@ -97,21 +123,46 @@ export class Engine {
     const rule = applied ? parseRule(applied.text) : null;
     const d = decide(rule, reading.units);
     const conclusion = reading.topic === 'product_safety' ? d.overall : 'not_applicable';
-    const reply = reading.topic === 'product_safety' ? safetyReply(rule, reading.units, d.perUnit) : await plainReply(this.llm, agent.role, thread, shown.filter((s) => !parseRule(s.text)).slice(0, 4).map((s) => s.text), meter.as('write the reply'));
+    // Something is missing: has the team learned what to ask first? The habit is read from shared memory, not written here.
+    const lesson = conclusion === 'cannot_tell' ? await this.lesson(conversation, agent.id, sources) : null;
+    if (lesson && !sources.some((s) => s.id === lesson.hit.id)) sources.push({ ...lesson.hit, kind: 'lesson', shown: true });
+    const missing = lesson ? stillMissing(reading.units, lesson.askFor) : [];
+    const askedFirst = !!missing.length && !earlier.length;
+    const reply = askedFirst ? askFirstReply(missing) : reading.topic === 'product_safety' ? safetyReply(rule, reading.units, d.perUnit) : await plainReply(this.llm, agent.role, thread, shown.filter((s) => !parseRule(s.text) && !parseLesson(s.text)).slice(0, 4).map((s) => s.text), meter.as('write the reply'));
     const label = (i: number) => `S${i + 1}`;
-    const receipt = { answer: id, customer: m.customer.id, story_day: m.day, reading, conclusion, per_unit: d.perUnit, rule, received: sources.map((s, i) => ({ s: label(i), id: s.id, kind: s.kind, shown: s.shown, applied: s === applied })), search_failed: found.failed, looked_twice: !!again, set_aside: (found.setAside ?? 0) };
+    const receipt = { answer: id, customer: m.customer.id, story_day: m.day, reading, conclusion, per_unit: d.perUnit, rule, received: sources.map((s, i) => ({ s: label(i), id: s.id, kind: s.kind, shown: s.shown, applied: s === applied })), search_failed: found.failed, looked_twice: !!again, set_aside: (found.setAside ?? 0), ...(askedFirst ? { asked_first: { missing, because_of: lesson!.hit.id } } : {}) };
     const reasoning = [
       `The customer ${reading.topic === 'product_safety' ? 'asks whether a heater is safe' : 'asks about something other than safety'}.`,
       reading.units.length ? `Their words give: ${reading.units.map((u) => `${u.model ?? 'model not given'}, ${u.code ? weekLabel(u.code) : 'build week not given'}`).join('; ')}.` : 'They name no heater.',
       applied ? `Memory ${applied.id} says the recall covers ${ruleText(rule!)}.` : reading.topic === 'product_safety' ? 'No recall record was found.' : '',
+      askedFirst ? `Lesson ${lesson!.hit.id} says to ask for the ${missing.join(' and ')} before answering.` : '',
       `Conclusion by rule: ${conclusion}.`].filter(Boolean).join(' ');
-    const messageId = await this.meko.addTurn({ conversation, agent: agent.id, input: m.said, output: reply, reasoning, plan: ['context_search', 'read the customer', ...(again ? ['look again by subject'] : []), 'apply the recall rule', 'reply'], meta: { receipt }, seed: id });
+    const messageId = await this.meko.addTurn({ conversation, agent: agent.id, input: m.said, output: reply, reasoning, plan: ['context_search', 'read the customer', ...(again ? ['look again by subject'] : []), 'apply the recall rule', askedFirst ? 'ask first' : 'reply'], meta: { receipt }, seed: id });
     await meter.send(conversation, agent.id);
     await this.db.q('update answer set is_last=false where session=$1', [m.session]);
     await this.db.q(`insert into answer(id,conversation,session,turn,customer,channel,agent,day,said,thread,reading,conclusion,per_unit,reply,message_id,reader)
       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`, [id, conversation, m.session, earlier.length + 1, m.customer.id, agent.channel, agent.id, m.day, m.said, thread, JSON.stringify(reading), conclusion, JSON.stringify(d.perUnit), reply, messageId, this.llm.name]);
     for (const [i, s] of sources.entries()) await this.db.q('insert into answer_source values($1,$2,$3,$4,$5,$6,$7,$8) on conflict do nothing', [id, s.id, s.kind, i + 1, label(i), s.shown, s === applied, s.text]);
-    return { id, conversation, conclusion, reply, reading, applied: applied?.id ?? null };
+    return { id, conversation, conclusion, reply, reading, applied: applied?.id ?? null, askedFirst };
+  }
+  private async lesson(conversation: string, agent: string, sources: { id: string; text: string; kind: string; agent: string | null }[]) {
+    const pick = async (hits: Hit[]) => {
+      for (const h of hits) { const askFor = parseLesson(h.text); if (!askFor) continue; const [n] = await this.db.q('select status, promoted from memory_node where id=$1', [h.id]); if (n ? n.status === 'active' && n.promoted : h.kind === 'collective') return { hit: h, askFor }; }
+      return null;
+    };
+    return await pick(sources as Hit[]) ?? pick((await this.meko.search({ conversation, agent, query: LESSON_LOOKUP, limit: 6 })).hits);
+  }
+
+  // ---------- learning from the people we could not place ----------
+  /** Why did anyone end up under Ask? Count it, and write one proposal. It changes nothing until a person shares it. */
+  async proposeLesson(changeId: string) {
+    const rows = await this.db.q('select bucket, second_reading from verdict where change=$1', [changeId]);
+    const ask = rows.filter((r) => r.bucket === 'ask'); if (!ask.length) return null;
+    const lacked = (k: AskFor) => ask.filter((r) => stillMissing(r.second_reading.units, [k]).length).length;
+    const counts = { model: lacked('model'), 'build week': lacked('build week') }; const what = (Object.keys(counts) as AskFor[]).filter((k) => counts[k]);
+    const [c] = await this.db.q('select * from change where id=$1', [changeId]);
+    const id = await this.remember({ agent: 'recall_clerk', text: lessonText({ day: c.day, asked: ask.length, of: rows.length, what, change: changeId }), kind: 'lesson', day: c.day, session: `lesson-${changeId}`, title: 'What to ask first', why: `${ask.length} of ${rows.length} answers could not be checked again. Missing build week: ${counts['build week']}. Missing model: ${counts.model}.` });
+    return { id, ask: ask.length, of: rows.length, missing: counts, askFor: what };
   }
 
   // ---------- the fact changes ----------
@@ -120,9 +171,9 @@ export class Engine {
     const before = parseRule(old?.text ?? ''); const after = parseRule(a.text);
     if (!before) throw new Error('The old memory does not hold a recall range.');
     if (!after) throw new Error('The new text does not hold a recall range we can read: one model, one week range, one year.');
-    if (before.model !== after.model) throw new Error('The new text is about a different model.');
+    if (!modelsOf(before).some((m) => modelsOf(after).includes(m))) throw new Error('The new text is about a different model.');
     if (sameRule(before, after)) throw new Error('The range has not changed.');
-    const conversation = await this.meko.conversation('recall_clerk', `change-${a.id}`, `Fact changed: ${after.model}`, { change: a.id });
+    const conversation = await this.meko.conversation('recall_clerk', `change-${a.id}`, `Fact changed: ${modelText(after)}`, { change: a.id });
     await this.db.q('insert into change(id,old_memory,new_text,notice,day,status,conversation) values($1,$2,$3,$4,$5,$6,$7)', [a.id, a.oldMemory, a.text, a.notice, a.day, 'proposed', conversation]);
     await this.meko.addTurn({ conversation, agent: 'recall_clerk', input: `Proposed change. Before: ${old.text}`, output: `After: ${a.text}`, reasoning: `Source: ${a.notice}. Waiting for a person to confirm.`, plan: ['confirm the change', 'find who relied on the old fact', 'check each answer again', 'approve messages', 'retire the old fact'], meta: { change: a.id }, seed: `${a.id}:proposed` });
     return { before, after };
@@ -217,6 +268,12 @@ export class Engine {
     if (!who) throw new NeedsApproval('A person has to approve replacing the shared fact.');
     const [c] = await this.db.q('select * from change where id=$1', [changeId]);
     if (c.status !== 'checked') throw new Error('Check the old answers before retiring the fact they rest on.');
+    // A person may bring an old range back. Then the note that forbids it has to go first.
+    for (const w of await this.withdrawn()) if (sameRule(w.rule, parseRule(c.new_text))) {
+      const [m] = await this.db.q('select * from memory_node where id=$1', [w.id]);
+      await this.meko.retire({ conversation: c.conversation, agent: m?.agent ?? 'recall_clerk', id: w.id, promoted: m?.promoted ?? true });
+      await this.db.q("update memory_node set status='retired', retired_how='brought back' where id=$1", [w.id]);
+    }
     const newId = await this.remember({ agent: 'parts_repair', text: c.new_text, kind: 'fact', day: c.day, session: `fact-${changeId}`, title: 'Recall range, updated', why: `New notice: ${c.notice}`, supersedes: c.old_memory });
     await this.promote(newId, who, c.day);
     const line = await this.db.q(LINEAGE, [[c.old_memory]]);
@@ -236,6 +293,10 @@ export class Engine {
       await this.db.q("insert into memory_node(id,kind,text,agent,conversation,day,status,superseded_by,retired_how) values($1,'document',$2,'parts_repair',$3,$4,'retired',$5,'done') on conflict do nothing", [d.source, d.text, c.conversation, c.day, newId]);
       line.push({ id: d.source, generation: 1, via: 'the notice document' });
     }
+    // Deleting is not enough: someone can write the old range down again. Leave a shared note that says it is gone, why, and what to use.
+    const [oldNode] = await this.db.q('select text from memory_node where id=$1', [c.old_memory]);
+    const withdrawnId = await this.remember({ agent: 'recall_clerk', text: withdrawnText({ old: parseRule(oldNode.text)!, day: c.day, why: `the range changed in ${c.notice}`, by: newId }), kind: 'withdrawn', day: c.day, session: `withdrawn-${changeId}`, title: 'Withdrawn fact', why: `Keep a note that memory ${c.old_memory} is withdrawn.` });
+    await this.promote(withdrawnId, who, c.day);
     const sheet = line.some((l) => l.via === 'weekly quick sheet') ? await this.weeklySheet(newId, c.day, `sheet-${changeId}`) : null;
     await this.db.q('update change set status=\'replaced\', new_memory=$2 where id=$1', [changeId, newId]);
     await this.approval('replace shared fact', changeId, who, 'approved', c.day);
@@ -245,7 +306,7 @@ export class Engine {
     const hash = await this.meko.putArtifact({ conversation: c.conversation, agent: 'recall_clerk', filename: `recall-notice-${changeId}.md`, text: report });
     await this.db.q('update change set report=$2 where id=$1', [changeId, hash]);
     await this.meko.addTurn({ conversation: c.conversation, agent: 'recall_clerk', input: `Approved by ${who}: replace the shared fact.`, output: `New memory ${newId}. Retired: ${line.map((l) => l.id).join(', ')}. Notice filed as artifact ${hash}.`, reasoning: manual.length ? `This server needs a person to delete ${manual.join(', ')} on the Collective Memory page. Until then our agents skip them.` : 'Old memories no longer come back from search.', plan: ['add new', 'share new', 'retire old', 'file the notice'], meta: { replaced: { newId, retired: line.map((l) => l.id), report: hash } }, seed: `${changeId}:replaced` });
-    return { newId, retired: line.map((l) => l.id), manual, stillFound, sheet: sheet?.id ?? null, report: hash };
+    return { newId, retired: line.map((l) => l.id), manual, stillFound, withdrawn: withdrawnId, sheet: sheet?.id ?? null, report: hash };
   }
 
   // ---------- reading it back ----------
@@ -287,7 +348,7 @@ export class Engine {
     if (v) {
       add('Then the fact changed', `"${v.new_text}" Source: ${v.notice}. Confirmed by ${v.approved_by} on ${longDay(v.changed)}.`, { change: v.change });
       add('We worked it out again', `Without the old note: ${words(v.without_conclusion)}. With the new one: ${words(v.new_conclusion)}. ${v.why}`, { via: v.via, generation: v.generation, message: v.message_id, conversation: v.change_conversation });
-      add(BUCKET_TITLE[v.bucket as Bucket], v.draft ? `"${v.draft}" Status: ${v.draft_status}. Nothing is sent in this demo.` : 'No message is needed.', { draft_by: v.draft_by });
+      add(BUCKET_TITLE[v.bucket as Bucket], v.draft ? `"${v.draft}" Status: ${v.draft_status}. Nothing is sent in this demo.` : v.bucket === 'needs_person' ? 'A person reads this chat before anything is decided. No message was written.' : 'No message is needed.', { draft_by: v.draft_by });
     }
     return { answer: answerId, customer: a.name, conclusion: a.conclusion, bucket: v?.bucket ?? null, receipt_found: !!r, steps };
   }
@@ -296,7 +357,7 @@ export class Engine {
     return {
       memories: await q('select * from memory_node order by day, id'), links: await q('select * from memory_edge'),
       answers: await q('select a.*, c.name, c.reach, (select json_agg(json_build_object(\'source\',s.source,\'label\',s.label,\'kind\',s.kind,\'shown\',s.shown,\'applied\',s.applied,\'text\',s.text) order by s.rank) from answer_source s where s.answer=a.id) as sources from answer a join customer c on c.id=a.customer order by a.day, a.id'),
-      changes: await q('select * from change order by id'), verdicts: await q('select * from verdict order by answer'), approvals: await q('select * from approval order by id'),
+      changes: await q('select * from change order by id'), verdicts: await q('select * from verdict order by answer'), approvals: await q('select * from approval order by id'), refusals: await q('select * from refusal order by day, id'),
     };
   }
 }

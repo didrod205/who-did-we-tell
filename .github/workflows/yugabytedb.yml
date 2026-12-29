@@ -1,0 +1,27 @@
+name: Tests and YugabyteDB
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Tests with embedded Postgres
+        run: npm test
+      - name: Start YugabyteDB
+        run: |
+          docker run -d --name yb -p 5433:5433 yugabytedb/yugabyte:latest bin/yugabyted start --background=false
+          for i in $(seq 1 60); do docker exec yb bash -c 'bin/ysqlsh -h $(hostname) -U yugabyte -c "select version()"' && break; sleep 3; done
+      - name: The app's tables, recursive query and stop and resume on YugabyteDB
+        env:
+          DATABASE_URL: postgresql://yugabyte:yugabyte@127.0.0.1:5433/yugabyte
+        run: node --test --test-reporter=spec test/yugabyte.test.ts

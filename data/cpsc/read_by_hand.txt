@@ -1,0 +1,95 @@
+# One line per notice that was read and accepted. Fields: notice | notice it widens | kinds | units added | basis | words in the notice that give the number | before | after
+# kinds: range (dates, serials, batches), models (models, brands, colours), remedy
+# basis: stated = the notice says these units are additional, or lists the earlier ones as additional; apart = the two scopes share no product; smaller = the count is below the earlier count, so it cannot contain all of it; not_stated = we do not count it
+10118|07228|models|37000|apart|About 37,000|Single ovens and combination models|Double ovens as well: C272B, C302B, SEC272, SEC302, SECD272, SECD302
+10236|10101|range|1800|stated|@11024 #10-236 with an additional 1,800 recalled steps|Date code 12/08|Date codes 12/08 and 10/08
+10240|09221|range|54000|smaller|About 54,000|Battery bar codes listed in May 2009|More battery bar codes
+11024|10236|range|22000|stated|adding 22,000 units|Date codes 12/08 and 10/08|Every step with an "08" date code
+11079|10015|range|-|not_stated|About 9,300|Standard model, sold June 2007 to July 2009|All Classic models made from early 2003 to May 2010
+11234|10240|range|162600|stated|About 162,600 additional batteries|Batteries listed in May 2010|Batteries that had been called not included in the earlier recalls
+11248|09302|range|-|not_stated|About 375,000|Date codes XJ0811, XJ0812, XJ0901, XJ0902|All Circo booster seats, back to 2005
+11311|11299|models|-|not_stated|About 341,000|Natural, natural and red, white and honey stools|Pink and blue stools as well
+11334|09304|models|1700000|stated|More than 1.7 million additional units|Workshop sets and trucks listed in 2009|11 more models of workshop and tool sets
+12043|11153|models|8000|apart|About 8,000 units|Built-in 30-inch refrigerators|Freestanding 30-inch refrigerators as well
+12096|11330|models|460|apart|About 460|2011 model year bicycles|2012 Tricross Sport and Tricross Comp as well
+12159|12129|range|13000|smaller|About 13,000|Date codes up to 1112|Date codes 1201 to 1203 as well
+12195|12089|models|-|not_stated|About 880,000|Gel packs sold with certain lunch boxes and food carriers|Six styles of gel pack, also sold on their own
+12227|12208|models|2400|apart|About 2,400 in the United States|King and queen size beds|Full and twin size beds as well
+12267|12063|models|65300|smaller|About 65,300|NI-CD battery packs|NI-MH battery packs as well
+12271|12151|models|100|smaller|About 100|Brake levers on 2010 and 2011 Shiv modules and 2012 Shiv TT modules|Brake levers on 2012 S-Works Shiv modules as well
+13107|12172|models|-|not_stated|About 120,000|Trampolines with brown netting|Trampolines with black netting as well
+13160|11028|models|41000|stated|67,500 additional freezers were recalled in November 2010|Freezers listed in November 2010|Models HNCM070E, ESNCM053E and BFE53
+13248|09242|models|31000|smaller|About 31,000|Refrigerators listed in 2009|36-inch models with bottom freezers, by serial number date
+13713|12722|range,models|-|not_stated|About 19,500|Two models, TRX420TE and TRX420TM|Eight models, and longer VIN ranges for the first two
+14089|12201|range|351000|apart|About 351,000 in the U.S.|Made October 14, 1997 to February 29, 2008|Made up to June 30, 2009
+14094|13266|range|3500|smaller|About 3,500|SNIGLAR beds with date stamps 1114 to 1318|SNIGLAR beds with date stamps 1049 to 1318
+14095|13283|models|350000|apart|About 350,000 in the United States|12 brands of dehumidifier|GE brand as well
+14156|11126|models|-|not_stated|About 800,000 batteries|Batteries in two monitor models|Batteries in more monitor models
+14161|14052|models|-|not_stated|About 3.5 million in the United States|SMILA lamps, eight designs|All the listed styles of children's wall lamp
+14178|12274|range|-|not_stated|About 46,000 in the U.S.|Made January 2011 to June 2012|Made January 2011 to December 2013
+14212|14044|models|175000|stated|an additional 48,000 previously recalled in December 2013|Models DXS-LRC, DXS-LRC-LA, DXS-LRP, DXS-LRW|Models DXS-62A, DXS-62A1 and DXS-64 as well
+15022|13146|models|30000|stated|an additional 110,000 were previously recalled in the U.S. in March 2013|Aqua Lung models listed in 2013|Apeks Black Ice, and handles fitted as the first repair
+15025|11240|range|108000|stated|an additional 77,500 previously recalled in March 2007, December 2007 and June 2011|Made 1996 to 2001|Made from January 2002, up to May 2008 or July 2009 by type
+15027|14254|models|-|not_stated|About 256,000|Candles in metal tins|Candles in glass jars as well
+15056|15027|range|168000|smaller|About 168,000|Candles sold up to the November 2014 notice|More candles of the same kinds
+15064|14199|range|-|not_stated|About 574 in the U.S.|Serial number ranges listed in June 2014|More serial number ranges, and sanders fitted with a new speed controller
+15092|14047|range|-|not_stated|About 1,900 in the United States|Sold June 2009 to July 2013|Sold June 2009 to July 2014
+15117|14142|models|-|not_stated|About 148,800 in the United States|Battery packs listed in March 2014|Battery packs for more ThinkPad models
+15730|14732|models|20000|stated|8,700 additional baby coveralls were recalled in May 2014|Styles listed in May 2014|More styles and order numbers
+15127|15059|models|131000|stated|This expansion includes about 131,000 SULTAN crib mattresses in the U.S.|VYSSA crib mattresses|SULTAN crib mattresses as well
+15210|12147|range|17300|stated|in addition about 1,300 were sold in Canada and about 2,000 were previously recalled in April 2012|Dishwashers listed in April 2012|All made before April 1, 2011
+15254|15220|models|570|apart|About 570 in the United States|Sightseer sandals|Katya sandals as well
+16002|15185|range|6000|stated|Bexco recalled an additional 11,600 Bexco cribs in July 2015|Serial numbers listed in July 2015|New serial numbers for the same four cribs
+16038|14155|range|81300|stated|an additional 10,200 were recalled in the U.S. on April 24, 2014|Bowls sold February to September 2013|Bowls sold March 2010 to September 2013
+16714|14741|models|19500|stated|an additional 11,000 were recalled for the same hazard in July 2014|2012 and 2013 Teryx4 vehicles|2014 to 2016 Teryx and Teryx4 800 as well
+16721|15736|models|-|not_stated|About 6,000|Five colours of stool|12 colours, and the replacement stools
+16102|14263|models|5300|stated|In addition, about 233,500 PTAC units were recalled|Units by serial number range|Room air conditioners, and any unit with a cord dated in the listed range
+16110|15213|models|57000|stated|In addition, about 12,500 were recalled in August 2015|Models WR-334-U and WR-334A-U|Models WR-333 and WR-333A as well
+16133|16096|models|8500|stated|in addition, about 28,000 were recalled in February 2016|Black heaters|White heaters as well
+16153|13231|range|220|stated|in addition, about 175 were recalled in June 2013|Sold January 2012 to May 2013|Sold January 2012 to April 2016
+16223|14089|range|453000|apart|About 453,000 in the U.S.|Made October 14, 1997 to June 30, 2009|Made up to April 30, 2011
+17011|16266|range|-|not_stated|This includes the 1 million Galaxy Note7s recalled on September 15, 2016|Phones sold before September 15, 2016|Every Galaxy Note7, replacement phones included
+17064|16131|range|83000|smaller|About 83,000|Battery packs listed in March 2016|Packs sold June 2011 to November 2016, some of them called not affected before
+17071|16202|range|101000|stated|An additional 41,000 batteries were previously recalled in June 2016|Bar codes listed in June 2016|Eight more bar code beginnings, some called not affected before
+17732|16197|range|700|stated|In addition, about 1,700 units were previously recalled on June 15, 2016|Battery packs listed in June 2016|Packs called not affected in June 2016
+17094|16065|models|94000|stated|in addition, about 285,000 were previously recalled in December 2015|Models 52CE, 52CQ, 52PE, 52PQ, 840, 841|Models 52PC, 52ME, 53MQ and 842 as well
+17100|16172|range|256000|stated|in addition, about 87,000 were previously recalled on May 24, 2016|Made May to December 2011|Made May 2011 to March 2014
+17182|17731|models|-|not_stated|This includes the 3,500 recalled in January 2017|Model 3746035|Four colours, eight model numbers
+18013|16003|range,models|408000|stated|149,000 additional units were previously recalled in October 2015|Made January 2008 to December 2013|Later serial numbers for the same models, and more models
+18186|17056|range|-|not_stated|About 1,370,000|Date codes 1039 to 1052 and 1101 to 1152|Made October 1, 2006 to December 31, 2012
+19079|18077|models|78500|stated|In addition 50,000 were previously recalled in the U.S. in January 2018|Batteries for the notebooks listed in January 2018|ProBook 4xx G4 series as well, sold up to April 2018
+19766|19745|models|-|not_stated|About 14,600|Model year 2017|Model year 2018 as well
+22100|20190|models|19000|smaller|About 19,000|2019 and 2020 Sirrus bicycles|2021 and 2022 Sirrus X 3.0 and 4.0 as well
+22193|22021|models|-|not_stated|About 298,300|Drain pans on condensing gas furnaces|Drain pans on some other brands' non-condensing furnaces as well
+23090|22096|range|2000|stated|an additional 2,000 2021 model year Honda Talon 1000|2021 S2 VINs up to M4202760, S4 up to M4102218|2021 S2 VINs up to M4203061, S4 up to M4102580
+23107|23083|models|-|not_stated|including the 28,000 ZLINE 30 and 36-inch gas ranges recalled in December 2022|30 and 36-inch ranges|48-inch ranges as well
+23161|23042|models|25390|apart|About 25,390|Single-to-Double strollers|Single strollers as well
+23176|23091|models|2000|apart|About 2,000|Models 2551, 2551W and 25519|Models 2551R and 25518 as well
+23755|23702|models|-|not_stated|About 12,500|Model year 2022|Model year 2021 as well
+24024|23159|range|14600|smaller|About 14,600|Date stamps up to 2105|Up to 2325 when the supplier number is 21944
+24050|23189|range|1750000|stated|Include Additional 1.75 Million|Date codes January 2008 to March 2017|All irons of models SF-717, SF-720 and SF-727
+24080|22193|range|3600|stated|about 3,600 additional units|Serial prefixes 1901 to 2101|Certain prefixes 1811 and 1812 as well, because units had been marked with the wrong year
+24181|23034|range,models,remedy|-|not_stated|About 1.6 million|Date codes 102ZJ to 210ZJ, with a free new upper assembly|All steamers, repaired ones too, with a full refund
+24743|22718|models|9700|smaller|About 9,700|T1X, T1xe, T3x and T3xh treadmills|T3xm treadmills as well
+24220|23287|models|200|stated|About 200 additional lawnmower replacement engines|Lawnmowers and pressure washer engines|Replacement engines as well
+24233|21159|models|-|not_stated|About 5,000|Colours listed in June 2021|Five more colours
+24276|18202|range|-|not_stated|105,000 of the 569,000 blending containers and blade bases were previously recalled|Certain containers and blade bases|All 8-ounce and 20-ounce containers and blade bases, repaired ones too
+25701|24709|models|-|not_stated|About 7,000|Model years 2022 and 2023|Model year 2024 as well
+25253|25136|models|130000|stated|About 130,000 additional coolers|Models listed in February 2025|More models
+25321|23772|models,remedy|-|not_stated|About 352,000|Four earlier recalls, by model year|Drive, Drive 2, Adventurer and UMAX vehicles, model years 2016 to 2024, with a new pedal spring
+26011|25437|models|19500|smaller|About 19,500|Models 2G520, 2G505B and 2G512B|Model 2G505 as well
+26066|26022|models|34730|apart|About 34,730 16-drawer dressers|12-drawer dressers|16-drawer dressers as well
+26166|24222|models,remedy|-|not_stated|About 60,250|Models listed in May 2024, with a dealer repair|New leaf vacuum models, with a new repair kit
+26199|25395|models|330000|stated|This is in addition to certain minifridges|Models EFMIS129, EFMIS137, EFMIS149, EFMIS175|Model EFMIS121 as well
+26203|24743|models|47000|apart|About 47,000|Matrix T1 and T3 series|Matrix Retail and Vision treadmills as well
+26378|26173|models|-|not_stated|About 36,500|Model number KDB504A01FT|Models 504E and 504Q
+26494|22127|models|16260|apart|About 16,260|Seven model numbers|Four more model numbers
+26576|24262|models|-|not_stated|About 14,700|Model LOMB2003PK|Model LOMB2004PK as well
+26654|26536|models|-|not_stated|which are included in the total of 404,000|Model 40041|Models 40003 and 16154 as well
+26657|26438|models|195|stated|an additional 195 Cpzzkq baby loungers|White, grayish blue, pink, zuma blue and brown|Green and purple as well
+26717|26601|models|1905805|stated|About 1,905,805 additional brushes|Eight model numbers|13 more model numbers, and all other Cuisinart wire bristle grill brushes
+26766|26466|models|-|not_stated|which are included in the total of 245,124|Light-up toys listed in May 2026|Five more toys
+26783|26040|range,remedy|-|not_stated|About 6,000|Rooms sold July to December 2024|Rooms sold up to July 2026, with a second repair because the first did not work
+27014|26165|models|-|not_stated|About 35,083 units|Models 2512, 2513 and 2516|Models AG-12011, 12014 and 12016 as well
+27112|26061|models|13299|apart|About 13,299|5-in-1 high chairs|4-in-1 high chairs as well
+27145|26484|models|-|not_stated|including about 94,000 that were previously recalled on May 14, 2026|Batteries listed in May 2026|More batteries

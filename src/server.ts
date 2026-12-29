@@ -23,7 +23,7 @@ export function serve(o: { port: number; engine?: Engine; saved?: any; host?: st
         if (p[0] === 'answers' && p[2] === 'story') { const st = s ? s.stories[p[1]] : await e!.story(p[1]); return st ? send(200, { ...mode, ...st }) : send(404, { error: 'No such answer' }); }
         if (p[0] === 'answers' && p[2] === 'trace') { const [a] = s ? [1] : await e!.db.q('select conversation from answer where id=$1', [p[1]]); const t = s ? s.traces[p[1]] : a && await e!.meko.trace(a.conversation); return t ? send(200, t) : send(404, { error: 'No such answer' }); }
         if (p[0] === 'changes' && p[2] === 'report') return send(200, s ? s.report : await e!.report(p[1]), 'text/markdown');
-        if (p[0] === 'run' && s) return send(200, { ...mode, restart: s.restart, replaced: s.replaced, after: s.after, usage: s.usage, leads: s.leads ?? null, meko_extras: s.meko_extras ?? null });
+        if (p[0] === 'run' && s) return send(200, { ...mode, restart: s.restart, replaced: s.replaced, after: s.after, usage: s.usage, leads: s.leads ?? null, meko_extras: s.meko_extras ?? null, second: s.second ?? null, learning: s.learning ?? null });
         return send(404, { error: 'Not found' });
       }
       if (req.method !== 'POST') return send(405, { error: 'Use GET or POST' });

@@ -1,0 +1,672 @@
+{
+ "first_set": "70deb4d364b11514813c480bc8fe425d1910f5f2679d16a713409a2a6348ef51",
+ "second_set": "f3f5e0db6bf2cb80b5f5d64791deadcdd042888c6ebd39057bbd8312438eddd2",
+ "lesson_not_shared": {
+  "change": "recall-extended-again",
+  "lesson": {
+   "id": "ab61e01e-d557-4968-b56d-d7880ddb6bea",
+   "ask": 12,
+   "of": 70,
+   "missing": {
+    "model": 4,
+    "build week": 10
+   },
+   "askFor": [
+    "model",
+    "build week"
+   ],
+   "shared": false
+  },
+  "customers": 40,
+  "left_something_out": 14,
+  "asked_first": 0,
+  "asked_first_for_nothing": 0,
+  "wrote_back": 0,
+  "results": {
+   "never_shown": 4,
+   "contact": 6,
+   "needs_person": 5,
+   "not_dependent": 2,
+   "ask": 13,
+   "no_change": 10
+  },
+  "right": 35,
+  "wrong": [
+   {
+    "session": "u003",
+    "expected": "no_change",
+    "got": "needs_person"
+   },
+   {
+    "session": "u016",
+    "expected": "ask",
+    "got": "needs_person"
+   },
+   {
+    "session": "u017",
+    "expected": "no_change",
+    "got": "needs_person"
+   },
+   {
+    "session": "u021",
+    "expected": "contact",
+    "got": "needs_person"
+   },
+   {
+    "session": "u029",
+    "expected": "contact",
+    "got": "needs_person"
+   }
+  ],
+  "rows": [
+   {
+    "session": "u001",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u002",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u003",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u004",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u005",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u006",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u007",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u008",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u009",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u010",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u011",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u012",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u013",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u014",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u015",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u016",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u017",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u018",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u019",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u020",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u021",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u022",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u023",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u024",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u025",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u026",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u027",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u028",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u029",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u030",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u031",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u032",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u033",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u034",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u035",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u036",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u037",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u038",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u039",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u040",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   }
+  ],
+  "old_fact_tries": [
+   {
+    "by": "returns_desk",
+    "how": "wrote it down as a note",
+    "saved": false,
+    "refusal": {
+     "id": "refused-9b87326494",
+     "what": "memory",
+     "text": "From my old notes: QT-417, only weeks 10 to 22 of 2026 are bad, rest OK.",
+     "agent": "returns_desk",
+     "day": "2026-11-24",
+     "blocked_by": "f7c060c5-81a8-4855-b705-ab9b6342541a",
+     "why": "This range was withdrawn: the range changed in recall-notice-2026-11-23.md.",
+     "use_instead": "f185ac46-368c-4539-a646-2c478820b933",
+     "conversation": "147efef46b6f524f3a68ee3b87a20ee2"
+    }
+   },
+   {
+    "by": "parts_repair",
+    "how": "uploaded the old notice",
+    "saved": false,
+    "refusal": {
+     "id": "refused-9deb50ac37",
+     "what": "document",
+     "text": "# Recall notice, 2 November 2026 (made up for this demo)\n\nThe manufacturer recalls the QT-417 heater. Affected units were built in weeks 10 to 22 of 2026. The build week is on the label under the heater. Customers should stop using the heater, unplug it and ask for a refund.\n",
+     "agent": "parts_repair",
+     "day": "2026-11-24",
+     "blocked_by": "f7c060c5-81a8-4855-b705-ab9b6342541a",
+     "why": "This range was withdrawn: the range changed in recall-notice-2026-11-23.md.",
+     "use_instead": "f185ac46-368c-4539-a646-2c478820b933",
+     "conversation": "f40c11238558afc781b49465fc3b9bd2"
+    }
+   }
+  ]
+ },
+ "lesson_shared": {
+  "change": "recall-extended-again",
+  "lesson": {
+   "id": "a4727ac1-ab3f-4648-860b-65ed709d1f38",
+   "ask": 12,
+   "of": 70,
+   "missing": {
+    "model": 4,
+    "build week": 10
+   },
+   "askFor": [
+    "model",
+    "build week"
+   ],
+   "shared": true
+  },
+  "customers": 40,
+  "left_something_out": 14,
+  "asked_first": 17,
+  "asked_first_for_nothing": 4,
+  "wrote_back": 10,
+  "results": {
+   "never_shown": 4,
+   "contact": 10,
+   "needs_person": 5,
+   "not_dependent": 2,
+   "ask": 3,
+   "no_change": 16
+  },
+  "right": 35,
+  "wrong": [
+   {
+    "session": "u003",
+    "expected": "no_change",
+    "got": "needs_person"
+   },
+   {
+    "session": "u016",
+    "expected": "ask",
+    "got": "needs_person"
+   },
+   {
+    "session": "u017",
+    "expected": "no_change",
+    "got": "needs_person"
+   },
+   {
+    "session": "u021",
+    "expected": "contact",
+    "got": "needs_person"
+   },
+   {
+    "session": "u029",
+    "expected": "contact",
+    "got": "needs_person"
+   }
+  ],
+  "rows": [
+   {
+    "session": "u001",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u002",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u003",
+    "asked_first": true,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u004",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u005",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u006",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u007",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u008",
+    "asked_first": true,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u009",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u010",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "contact"
+   },
+   {
+    "session": "u011",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "contact"
+   },
+   {
+    "session": "u012",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u013",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u014",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u015",
+    "asked_first": true,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u016",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u017",
+    "asked_first": true,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u018",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "no_change"
+   },
+   {
+    "session": "u019",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u020",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "no_change"
+   },
+   {
+    "session": "u021",
+    "asked_first": true,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u022",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u023",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "contact"
+   },
+   {
+    "session": "u024",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "contact"
+   },
+   {
+    "session": "u025",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u026",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "no_change"
+   },
+   {
+    "session": "u027",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u028",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "no_change"
+   },
+   {
+    "session": "u029",
+    "asked_first": true,
+    "wrote_back": false,
+    "expected": "contact"
+   },
+   {
+    "session": "u030",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u031",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u032",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u033",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u034",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   },
+   {
+    "session": "u035",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u036",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "no_change"
+   },
+   {
+    "session": "u037",
+    "asked_first": true,
+    "wrote_back": false,
+    "expected": "ask"
+   },
+   {
+    "session": "u038",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "not_dependent"
+   },
+   {
+    "session": "u039",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "no_change"
+   },
+   {
+    "session": "u040",
+    "asked_first": false,
+    "wrote_back": false,
+    "expected": "no_change"
+   }
+  ],
+  "old_fact_tries": [
+   {
+    "by": "returns_desk",
+    "how": "wrote it down as a note",
+    "saved": false,
+    "refusal": {
+     "id": "refused-9b87326494",
+     "what": "memory",
+     "text": "From my old notes: QT-417, only weeks 10 to 22 of 2026 are bad, rest OK.",
+     "agent": "returns_desk",
+     "day": "2026-11-24",
+     "blocked_by": "7c056ea7-ffb5-4d26-bf19-3c73c697f3cd",
+     "why": "This range was withdrawn: the range changed in recall-notice-2026-11-23.md.",
+     "use_instead": "cdffca2e-8d6c-4e52-ad7e-de91546dda00",
+     "conversation": "abfcf5e6a55695bff4339189efaea074"
+    }
+   },
+   {
+    "by": "parts_repair",
+    "how": "uploaded the old notice",
+    "saved": false,
+    "refusal": {
+     "id": "refused-9deb50ac37",
+     "what": "document",
+     "text": "# Recall notice, 2 November 2026 (made up for this demo)\n\nThe manufacturer recalls the QT-417 heater. Affected units were built in weeks 10 to 22 of 2026. The build week is on the label under the heater. Customers should stop using the heater, unplug it and ask for a refund.\n",
+     "agent": "parts_repair",
+     "day": "2026-11-24",
+     "blocked_by": "7c056ea7-ffb5-4d26-bf19-3c73c697f3cd",
+     "why": "This range was withdrawn: the range changed in recall-notice-2026-11-23.md.",
+     "use_instead": "cdffca2e-8d6c-4e52-ad7e-de91546dda00",
+     "conversation": "0d940cc552ef739c61eac9fbe819b407"
+    }
+   }
+  ]
+ }
+}

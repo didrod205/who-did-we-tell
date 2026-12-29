@@ -1,7 +1,7 @@
 // Built from src/reader.ts by scripts/build-web.mjs. Only the types are gone.
 // Code finds the model numbers and build weeks. The model answers two questions code cannot: is this about safety, and whose heater is it?
 // It never decides a conclusion.
-import { findCodes, normModel, ruleText, weekLabel,                                    } from './rule.js';
+import { findCodes, modelsOf, modelText, normModel, ruleText, weekLabel,                                                 } from './rule.js';
                                          
                             
 
@@ -52,11 +52,20 @@ const label = (u      ) => [u.model, u.code && weekLabel(u.code)].filter(Boolean
 export function safetyReply(rule             , units        , per          )         {
   if (!rule) return 'I could not find a recall record for this just now, so I cannot tell you whether it is safe. Please unplug it while a colleague checks.';
   const parts = (units.length ? units : [{ model: null, code: null }]).map((u, i) => {
-    if (per[i] === 'stop_using') return `Your ${label(u)} is part of the recall (${rule.model}, ${ruleText(rule)}). Please stop using it and unplug it. We will arrange a refund.`;
-    if (per[i] === 'safe_to_use') return u.model && u.model !== rule.model ? `The recall covers the ${rule.model} only. Your ${u.model} is not part of it, so you can keep using it.` : `Your ${label(u)} is not part of the recall, which covers ${ruleText(rule)}. You can keep using it.`;
-    return `The recall covers the ${rule.model} built in ${ruleText(rule)}. The build week is on the label under the heater, like 26W05. If yours is in that range, stop using it. Which model and build week do you have?`;
+    if (per[i] === 'stop_using') return `Your ${label(u)} is part of the recall (${modelText(rule)}, ${ruleText(rule)}). Please stop using it and unplug it. ${rule.remedy ? `We offer: ${rule.remedy}.` : 'We will arrange a refund.'}`;
+    if (per[i] === 'safe_to_use') return u.model && !modelsOf(rule).includes(u.model) ? `The recall covers the ${modelText(rule)} only. Your ${u.model} is not part of it, so you can keep using it.` : `Your ${label(u)} is not part of the recall, which covers ${ruleText(rule)}. You can keep using it.`;
+    return `The recall covers the ${modelText(rule)} built in ${ruleText(rule)}. The build week is on the label under the heater, like 26W05. If yours is in that range, stop using it. Which model and build week do you have?`;
   });
   return parts.join(' ');
+}
+/** What this customer has not told us yet, limited to what the shared note says to ask for. */
+export function stillMissing(units        , askFor          )           {
+  const us = units.length ? units : [{ model: null, code: null }];
+  return askFor.filter((k) => us.some((u) => (k === 'model' ? !u.model : !u.code)));
+}
+export function askFirstReply(missing          )         {
+  const q = missing.length > 1 ? 'which model is it, and what build week does it have' : missing[0] === 'model' ? 'which model is it' : 'what build week does it have';
+  return `Before I answer: ${q}? Both are on the label under the heater. A build week looks like 26W05. Please leave it unplugged until we know.`;
 }
 export async function plainReply(llm     , agentRole        , customerText        , sources          , onUsage        ) {
   return llm.ask({ system: `You are ${agentRole} at Quaymont Home. Answer the customer in one or two short sentences using only the notes. If the notes do not cover it, say a colleague will follow up. Never comment on recalls or safety.`, user: `Notes:\n${sources.join('\n')}\n\nCustomer:\n${customerText}`, maxTokens: 90, onUsage });
@@ -71,10 +80,15 @@ export const sheetTemplate = (r      ) => `Quick sheet: ${r.model} heaters built
 export function draftCorrection(a                                                                                                                                       )                                   {
   const changed = a.units.filter((_, i) => a.told[i] !== a.next[i]);
   const theirs = changed.map(label).join(' and '); const many = changed.length > 1;
-  const now = `the ${a.newRule.model} built in ${ruleText(a.newRule)}`;
+  const now = `the ${modelText(a.newRule)} built in ${ruleText(a.newRule)}`;
   const reach = 'Reply to this message or ask at any Quaymont Home desk';
+  // The answer itself still stands. Only what we offer has changed.
+  if (a.bucket === 'contact' && !changed.length) {
+    const own = a.units.filter((_, i) => a.next[i] === 'stop_using').map(label).join(' and ');
+    return { text: `Hi ${a.name}, this is Quaymont Home. On ${a.day} we told you to stop using your ${own}${a.oldRule.remedy ? ` and offered this: ${a.oldRule.remedy}` : ''}. Please keep it unplugged. We are sorry to come back to you: what we offer has changed. It is now: ${a.newRule.remedy ?? 'refund'}. ${reach} to arrange it.`, by: 'template' };
+  }
   const text = a.bucket === 'ask'
-    ? `Hi ${a.name}, this is Quaymont Home. On ${a.day} you asked us about the heater recall, and we told you it covered the ${a.oldRule.model} built in ${ruleText(a.oldRule)}. Sorry to come back to you: it has grown and now covers ${now}. We still do not know ${missingPart(a.units)}, so we cannot tell you whether yours is included. Please unplug it until you have checked the label underneath. ${reach} with the model and build week, and we will tell you.`
+    ? `Hi ${a.name}, this is Quaymont Home. On ${a.day} you asked us about the heater recall, and we told you it covered the ${modelText(a.oldRule)} built in ${ruleText(a.oldRule)}. Sorry to come back to you: it has grown and now covers ${now}. We still do not know ${missingPart(a.units)}, so we cannot tell you whether yours is included. Please unplug it until you have checked the label underneath. ${reach} with the model and build week, and we will tell you.`
     : a.next.includes('stop_using')
     ? `Hi ${a.name}, this is Quaymont Home. On ${a.day} we told you that your ${theirs} ${many ? 'were' : 'was'} not part of the heater recall and that you could keep using ${many ? 'them' : 'it'}. We are sorry, that is no longer right. The recall now covers ${now}, and ${many ? 'yours are' : 'yours is'} included. Please stop using ${many ? 'them and unplug them' : 'it and unplug it'} now. ${reach} and we will arrange your refund.`
     : `Hi ${a.name}, this is Quaymont Home. On ${a.day} we told you to stop using your ${theirs}. We are sorry, that is no longer right. The recall now covers ${now}, and ${many ? 'yours are' : 'yours is'} not included. You can use ${many ? 'them' : 'it'} again. ${reach} if you have a question.`;
@@ -83,10 +97,10 @@ export function draftCorrection(a                                               
 const missingPart = (us        ) => us.some((u) => u.model && !u.code) ? 'your build week' : us.some((u) => u.code && !u.model) ? 'your model' : 'your model or build week';
 /** A draft goes in front of a person only if it carries the right range, the right action, and no number we did not give it. */
 export function draftOk(text        , a                                                                                             , theirs        )          {
-  const allowed = new Set((`${a.newRule.model} ${ruleText(a.newRule)} ${a.oldRule ? ruleText(a.oldRule) : ''} ${theirs} ${a.day} ${a.name}`.match(/\d+/g) ?? []).map(Number));
+  const allowed = new Set((`${modelsOf(a.newRule).join(' ')} ${ruleText(a.newRule)} ${a.oldRule ? ruleText(a.oldRule) : ''} ${theirs} ${a.day} ${a.name}`.match(/\d+/g) ?? []).map(Number));
   const nums = (text.match(/\d+/g) ?? []).map(Number);
   const r = new RegExp(`${a.newRule.from.week}\\s*(?:to|through|-|\\u2013)\\s*(?:week\\s*)?${a.newRule.to.week}\\b`, 'i');
-  if (!r.test(text) || !text.includes(a.newRule.model) || nums.some((n) => !allowed.has(n)) || /https?:|www\.|[\u00b7]/.test(text)) return false;
+  if (!r.test(text) || !modelsOf(a.newRule).every((m) => text.includes(m)) || nums.some((n) => !allowed.has(n)) || /https?:|www\.|[\u00b7]/.test(text)) return false;
   if (a.bucket === 'contact') return /stop using/i.test(text) && /unplug/i.test(text) && (text.match(/\b(\d{2}W\d{2})\b/g) ?? []).every((c) => theirs.includes(c));
   return /unplug/i.test(text) && /label/i.test(text) && !/your (?:heater|unit|QT-?\d+)[^.]{0,30} (?:is|was|has been) (?:now )?(?:recalled|part of|included|affected|in the recall)/i.test(text);
 }

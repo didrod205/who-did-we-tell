@@ -26,6 +26,7 @@ create table if not exists verdict(
   change text not null references change(id), answer text not null references answer(id), bucket text not null,
   old_conclusion text not null, without_conclusion text, new_conclusion text, why text not null, second_reading jsonb,
   via text not null, generation int not null, draft text, draft_by text, draft_status text, message_id text, primary key(change, answer));
+create table if not exists refusal(id text primary key, what text not null, text text not null, agent text not null, day text not null, blocked_by text not null, why text not null, use_instead text not null, conversation text not null);
 create table if not exists approval(id serial primary key, what text not null, ref text not null, who text not null, decision text not null, day text not null, note text);
 `;
 // Follow a memory to everything written from it, then to every answer that was shown any of those.
@@ -42,7 +43,8 @@ export async function openDb(target = process.env.DATABASE_URL ?? 'memory'): Pro
     const { default: pg } = await import('pg');
     const pool = new pg.Pool({ connectionString: target, max: 4 });
     await pool.query(SCHEMA);
-    return { q: async (s, p) => (await pool.query(s, p as any[])).rows as any, close: () => pool.end(), label: 'Postgres (DATABASE_URL)' };
+    const yes = /-YB-/.test((await pool.query('select version() as v')).rows[0].v);
+    return { q: async (s, p) => (await pool.query(s, p as any[])).rows as any, close: () => pool.end(), label: yes ? 'YugabyteDB (DATABASE_URL)' : 'Postgres (DATABASE_URL)' };
   }
   const { PGlite } = await import('@electric-sql/pglite');
   if (target !== 'memory') mkdirSync(target, { recursive: true });

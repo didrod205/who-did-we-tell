@@ -1,0 +1,1336 @@
+{
+ "about": "Real notices written as rules. says_before and says_after are the words in each notice the rule was read from. The checks sit just inside and just outside each edge. Read by Claude (AI agent). Kept apart from the made-up customers.",
+ "cases": [
+  {
+   "id": "ikea-sniglar",
+   "number": "14094",
+   "earlier": "13266",
+   "product": "IKEA SNIGLAR junior bed",
+   "code": "Date stamp, year and week of production (YYWW)",
+   "before": {
+    "models": [
+     "500.871.66"
+    ],
+    "spans": [
+     {
+      "from": "1114",
+      "to": "1318"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "500.871.66"
+    ],
+    "spans": [
+     {
+      "from": "1049",
+      "to": "1318"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "date stamp of 1114 to 1318",
+   "says_after": "This recall expands the date stamp for SNIGLAR beds to 1049 to 1318",
+   "checks": [
+    {
+     "item": {
+      "model": "500.871.66",
+      "code": "1048"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "500.871.66",
+      "code": "1049"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "500.871.66",
+      "code": "1113"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "500.871.66",
+      "code": "1114"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "500.871.66",
+      "code": "1318"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "500.871.66",
+      "code": "1319"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "500.871.66",
+      "code": null
+     },
+     "before": "cannot_tell",
+     "after": "cannot_tell",
+     "then": "ask"
+    }
+   ]
+  },
+  {
+   "id": "ikea-lettan",
+   "number": "24024",
+   "earlier": "23159",
+   "product": "IKEA LETTAN mirror",
+   "code": "Date stamp, year and week of manufacture (YYWW)",
+   "before": {
+    "models": null,
+    "spans": [
+     {
+      "from": null,
+      "to": "2105"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": null,
+    "spans": [
+     {
+      "from": null,
+      "to": "2105"
+     },
+     {
+      "from": null,
+      "to": "2325",
+      "when": {
+       "supplier number": "21944"
+      }
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "date stamp before and including 2105 (YYWW)",
+   "says_after": "LETTAN mirrors with supplier number 21944 and a date stamp before and including 2325 (YYWW)",
+   "checks": [
+    {
+     "item": {
+      "model": null,
+      "code": "2105"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "2106",
+      "marks": {
+       "supplier number": "21944"
+      }
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "2106",
+      "marks": {
+       "supplier number": "10000"
+      }
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "2106"
+     },
+     "before": "not_covered",
+     "after": "cannot_tell",
+     "then": "ask"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "2325",
+      "marks": {
+       "supplier number": "21944"
+      }
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "2326",
+      "marks": {
+       "supplier number": "21944"
+      }
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "flushmate-2014",
+   "number": "14089",
+   "earlier": "12201",
+   "product": "Flushmate III, Series 503",
+   "code": "Date code as year, month, day",
+   "before": {
+    "models": null,
+    "spans": [
+     {
+      "from": "19971014",
+      "to": "20080229"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": null,
+    "spans": [
+     {
+      "from": "19971014",
+      "to": "20080229"
+     },
+     {
+      "from": "20080301",
+      "to": "20090630"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "begins with 101497 (October 14, 1997) and continues through 022908 (February 29, 2008)",
+   "says_after": "030108 (March 1, 2008) through 063009 (June 30, 2009)",
+   "checks": [
+    {
+     "item": {
+      "model": null,
+      "code": "19971013"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "19971014"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "20080229"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "20080301"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "20090630"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "20090701"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "flushmate-2016",
+   "number": "16223",
+   "earlier": "14089",
+   "product": "Flushmate III, Series 503",
+   "code": "Date code as year, month, day",
+   "before": {
+    "models": null,
+    "spans": [
+     {
+      "from": "19971014",
+      "to": "20080229"
+     },
+     {
+      "from": "20080301",
+      "to": "20090630"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": null,
+    "spans": [
+     {
+      "from": "19971014",
+      "to": "20090630"
+     },
+     {
+      "from": "20090701",
+      "to": "20110430"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "030108 (March 1, 2008) through 063009 (June 30, 2009)",
+   "says_after": "070109 (July 1, 2009) through 043011 (April 30, 2011)",
+   "checks": [
+    {
+     "item": {
+      "model": null,
+      "code": "20090630"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "20090701"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "20110430"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "20110501"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "philips-cdm330",
+   "number": "17100",
+   "earlier": "16172",
+   "product": "Philips CDM330 lamp",
+   "code": "Date code as year and month. 1E on the lamp is May 2011, 4C is March 2014",
+   "before": {
+    "models": [
+     "CDM330"
+    ],
+    "spans": [
+     {
+      "from": "201105",
+      "to": "201112"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "CDM330"
+    ],
+    "spans": [
+     {
+      "from": "201105",
+      "to": "201403"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "1E May 2011 1F June 2011 1G July 2011 1H August 2011 1J September 2011 1K October 2011 1L November 2011 1M December 2011",
+   "says_after": "manufactured from May 2011 through March 2014",
+   "checks": [
+    {
+     "item": {
+      "model": "CDM330",
+      "code": "201104"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "CDM330",
+      "code": "201105"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "CDM330",
+      "code": "201112"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "CDM330",
+      "code": "201201"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "CDM330",
+      "code": "201403"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "CDM330",
+      "code": "201404"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "zebra-power-supply",
+   "number": "18186",
+   "earlier": "17056",
+   "product": "Zebra printer power supply 808099-001",
+   "code": "First four digits of the date code (YYWW)",
+   "before": {
+    "models": [
+     "808099-001"
+    ],
+    "spans": [
+     {
+      "from": "1039",
+      "to": "1052"
+     },
+     {
+      "from": "1101",
+      "to": "1152"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "808099-001"
+    ],
+    "spans": [
+     {
+      "from": "0639",
+      "to": "1253"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "Date codes between 1039XX through 1052XX and 1101XX through 1152XX",
+   "says_after": "808099-001 or P1028888-006 70-Watt Brick 0639XX through 1253XX",
+   "checks": [
+    {
+     "item": {
+      "model": "808099-001",
+      "code": "0638"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "808099-001",
+      "code": "0639"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "808099-001",
+      "code": "1038"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "808099-001",
+      "code": "1039"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "808099-001",
+      "code": "1152"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "808099-001",
+      "code": "1201"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "808099-001",
+      "code": "1253"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "808099-001",
+      "code": "1301"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "honda-talon-s2",
+   "number": "23090",
+   "earlier": "22096",
+   "product": "Honda Talon 1000 S2, model year 2021",
+   "code": "Last seven digits of the VIN",
+   "before": {
+    "models": [
+     "Talon 1000 S2"
+    ],
+    "spans": [
+     {
+      "from": "4200001",
+      "to": "4202760"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "Talon 1000 S2"
+    ],
+    "spans": [
+     {
+      "from": "4200001",
+      "to": "4202760"
+     },
+     {
+      "from": "4200084",
+      "to": "4203061"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "2021 Talon 1000 S2 1HFVE05**M4200001 1HFVE05**M4202760",
+   "says_after": "1HFVE05**M4200084 1HFVE05**M4203061",
+   "checks": [
+    {
+     "item": {
+      "model": "Talon 1000 S2",
+      "code": "4200000"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "Talon 1000 S2",
+      "code": "4200001"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "Talon 1000 S2",
+      "code": "4202760"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "Talon 1000 S2",
+      "code": "4202761"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "Talon 1000 S2",
+      "code": "4203061"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "Talon 1000 S2",
+      "code": "4203062"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "honda-talon-s4",
+   "number": "23090",
+   "earlier": "22096",
+   "product": "Honda Talon 1000 S4, model year 2021",
+   "code": "Last seven digits of the VIN",
+   "before": {
+    "models": [
+     "Talon 1000 S4"
+    ],
+    "spans": [
+     {
+      "from": "4100001",
+      "to": "4102218"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "Talon 1000 S4"
+    ],
+    "spans": [
+     {
+      "from": "4100001",
+      "to": "4102218"
+     },
+     {
+      "from": "4100121",
+      "to": "4102580"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "2021 Talon 1000 S4 1HFVE06**M4100001 1HFVE06**M4102218",
+   "says_after": "1HFVE06**M4100121 1HFVE06**M4102580",
+   "checks": [
+    {
+     "item": {
+      "model": "Talon 1000 S4",
+      "code": "4102218"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "Talon 1000 S4",
+      "code": "4102219"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "Talon 1000 S4",
+      "code": "4102580"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "Talon 1000 S4",
+      "code": "4102581"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "primal-tree-step",
+   "number": "11024",
+   "earlier": "10236",
+   "product": "Primal Vantage tree step",
+   "code": "Date code as year and month",
+   "before": {
+    "models": [
+     "105",
+     "155"
+    ],
+    "spans": [
+     {
+      "from": "200810",
+      "to": "200810"
+     },
+     {
+      "from": "200812",
+      "to": "200812"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "105",
+     "155"
+    ],
+    "spans": [
+     {
+      "from": "200801",
+      "to": "200812"
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before_from": "11024",
+   "says_before": "included date codes 12/08 and 10/08, December 2008 and October 2008 respectively",
+   "says_after": "All steps that include a \"08\" date code are being added to the recall",
+   "checks": [
+    {
+     "item": {
+      "model": "105",
+      "code": "200712"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "105",
+      "code": "200801"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "155",
+      "code": "200810"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "155",
+      "code": "200811"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "105",
+      "code": "200812"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "105",
+      "code": "200901"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "curtis-minifridge",
+   "number": "26199",
+   "earlier": "25395",
+   "product": "Frigidaire-brand minifridge",
+   "code": "Serial number after the letter A",
+   "before": {
+    "models": [
+     "EFMIS129",
+     "EFMIS137",
+     "EFMIS149",
+     "EFMIS175"
+    ],
+    "spans": [
+     {
+      "from": "2001",
+      "to": "2308",
+      "when": {
+       "model": "EFMIS129"
+      }
+     },
+     {
+      "from": "2001",
+      "to": "2312",
+      "when": {
+       "model": "EFMIS137"
+      }
+     },
+     {
+      "from": "2001",
+      "to": "2308",
+      "when": {
+       "model": "EFMIS149"
+      }
+     },
+     {
+      "from": "2001",
+      "to": "2310",
+      "when": {
+       "model": "EFMIS175"
+      }
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "EFMIS129",
+     "EFMIS137",
+     "EFMIS149",
+     "EFMIS175",
+     "EFMIS121"
+    ],
+    "spans": [
+     {
+      "from": "2001",
+      "to": "2308",
+      "when": {
+       "model": "EFMIS129"
+      }
+     },
+     {
+      "from": "2001",
+      "to": "2312",
+      "when": {
+       "model": "EFMIS137"
+      }
+     },
+     {
+      "from": "2001",
+      "to": "2308",
+      "when": {
+       "model": "EFMIS149"
+      }
+     },
+     {
+      "from": "2001",
+      "to": "2310",
+      "when": {
+       "model": "EFMIS175"
+      }
+     },
+     {
+      "from": "2001",
+      "to": "2310",
+      "when": {
+       "model": "EFMIS121"
+      }
+     }
+    ],
+    "remedy": "as in the notice"
+   },
+   "says_before": "EFMIS129 Between A2001 to A2308",
+   "says_after": "EFMIS121 Between A2001 and A2310",
+   "checks": [
+    {
+     "item": {
+      "model": "EFMIS121",
+      "code": "2310"
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "EFMIS121",
+      "code": "2311"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "EFMIS121",
+      "code": null
+     },
+     "before": "not_covered",
+     "after": "cannot_tell",
+     "then": "ask"
+    },
+    {
+     "item": {
+      "model": "EFMIS129",
+      "code": "2308"
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "EFMIS129",
+      "code": "2309"
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": "2100"
+     },
+     "before": "cannot_tell",
+     "after": "cannot_tell",
+     "then": "ask"
+    }
+   ]
+  },
+  {
+   "id": "zline-48",
+   "number": "23107",
+   "earlier": "23083",
+   "product": "ZLINE gas range",
+   "code": "Model number only",
+   "before": {
+    "models": [
+     "RG30",
+     "RGS-30",
+     "RGB-30",
+     "RG36",
+     "RGS-36",
+     "RGB-36"
+    ],
+    "spans": null,
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "RG30",
+     "RGS-30",
+     "RGB-30",
+     "RG36",
+     "RGS-36",
+     "RGB-36",
+     "RG48",
+     "RGS-48",
+     "RGB-48"
+    ],
+    "spans": null,
+    "remedy": "as in the notice"
+   },
+   "says_before": "model numbers RG30, RGS-30, RGB-30, RG36, RGS-36, and RGB-36",
+   "says_after": "to include those with model numbers RG48, RGS-48, and RGB-48",
+   "checks": [
+    {
+     "item": {
+      "model": "RG36",
+      "code": null
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "RG48",
+      "code": null
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "RGB-48",
+      "code": null
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "RG60",
+      "code": null
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": null
+     },
+     "before": "cannot_tell",
+     "after": "cannot_tell",
+     "then": "ask"
+    }
+   ]
+  },
+  {
+   "id": "esr-halolock",
+   "number": "26011",
+   "earlier": "25437",
+   "product": "ESR HaloLock power bank",
+   "code": "Model number only",
+   "before": {
+    "models": [
+     "2G520",
+     "2G505B",
+     "2G512B"
+    ],
+    "spans": null,
+    "remedy": "as in the notice"
+   },
+   "after": {
+    "models": [
+     "2G520",
+     "2G505B",
+     "2G512B",
+     "2G505"
+    ],
+    "spans": null,
+    "remedy": "as in the notice"
+   },
+   "says_before": "model numbers 2G520, 2G505B and 2G512B",
+   "says_after": "model number 2G505, in addition to models 2G520, 2G505B and 2G512B",
+   "checks": [
+    {
+     "item": {
+      "model": "2G505B",
+      "code": null
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": "2G505",
+      "code": null
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "2G512",
+      "code": null
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    },
+    {
+     "item": {
+      "model": null,
+      "code": null
+     },
+     "before": "cannot_tell",
+     "after": "cannot_tell",
+     "then": "ask"
+    }
+   ]
+  },
+  {
+   "id": "zline-remedy",
+   "number": "24028",
+   "earlier": "23107",
+   "product": "ZLINE gas range",
+   "code": "Model number only",
+   "before": {
+    "models": [
+     "RG30",
+     "RGS-30",
+     "RGB-30",
+     "RG36",
+     "RGS-36",
+     "RGB-36",
+     "RG48",
+     "RGS-48",
+     "RGB-48"
+    ],
+    "spans": null,
+    "remedy": "a free in-home repair"
+   },
+   "after": {
+    "models": [
+     "RG30",
+     "RGS-30",
+     "RGB-30",
+     "RG36",
+     "RGS-36",
+     "RGB-36",
+     "RG48",
+     "RGS-48",
+     "RGB-48"
+    ],
+    "spans": null,
+    "remedy": "a free in-home repair, a replacement range or a refund"
+   },
+   "says_before": "Contact ZLINE to obtain a free in-home repair",
+   "says_after": "ZLINE is expanding the remedies available to consumers to also include a replacement range or a refund",
+   "checks": [
+    {
+     "item": {
+      "model": "RG48",
+      "code": null
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "RG30",
+      "code": null
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "RG60",
+      "code": null
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  },
+  {
+   "id": "steamer-remedy",
+   "number": "24181",
+   "earlier": "23034",
+   "product": "BLACK+DECKER Easy Garment Steamer",
+   "code": "Date code on the plug, digits only",
+   "before": {
+    "models": [
+     "HGS011",
+     "HGS011F",
+     "HGS011S"
+    ],
+    "spans": [
+     {
+      "from": "102",
+      "to": "204",
+      "when": {
+       "model": "HGS011",
+       "green dot": "no"
+      }
+     },
+     {
+      "from": "102",
+      "to": "210",
+      "when": {
+       "model": "HGS011F",
+       "green dot": "no"
+      }
+     },
+     {
+      "from": "104",
+      "to": "210",
+      "when": {
+       "model": "HGS011S",
+       "green dot": "no"
+      }
+     }
+    ],
+    "remedy": "a free replacement upper assembly"
+   },
+   "after": {
+    "models": [
+     "HGS011",
+     "HGS011F",
+     "HGS011S",
+     "HGS011T"
+    ],
+    "spans": null,
+    "remedy": "a full refund"
+   },
+   "says_before": "Only steamers without a green dot on the bottom of the package or a notched triangle on the underside of its upper assembly are included in this recall",
+   "says_after": "The remedy has now been changed to a refund for all units",
+   "checks": [
+    {
+     "item": {
+      "model": "HGS011",
+      "code": "204",
+      "marks": {
+       "green dot": "no"
+      }
+     },
+     "before": "covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "HGS011",
+      "code": "205",
+      "marks": {
+       "green dot": "no"
+      }
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "HGS011S",
+      "code": "103",
+      "marks": {
+       "green dot": "no"
+      }
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "HGS011F",
+      "code": "150",
+      "marks": {
+       "green dot": "yes"
+      }
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "HGS011F",
+      "code": "150",
+      "marks": {}
+     },
+     "before": "cannot_tell",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "HGS011T",
+      "code": null,
+      "marks": {}
+     },
+     "before": "not_covered",
+     "after": "covered",
+     "then": "contact"
+    },
+    {
+     "item": {
+      "model": "HGS012",
+      "code": null,
+      "marks": {}
+     },
+     "before": "not_covered",
+     "after": "not_covered",
+     "then": "no_change"
+    }
+   ]
+  }
+ ]
+}

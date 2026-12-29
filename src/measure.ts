@@ -2,7 +2,7 @@ import type { Case } from './world.ts';
 type Row = { session: string; text: string; reply: string; shownOld: boolean; bucket: string | null };
 export type Score = { name: string; reached: number; missed: string[]; unneeded: string[]; toPerson: string[]; cannotTell: number };
 /** People who should hear from us: the answer changed, or we cannot know without asking them. */
-export function score(cases: Case[], rows: Row[]): { cases: number; shouldHear: number; methods: Score[]; exact: { right: number; wrong: { session: string; truth: string; got: string; group: string }[] } } {
+export function score(cases: Case[], rows: Row[], reread: Map<string, string | null> = new Map()): { cases: number; shouldHear: number; methods: Score[]; exact: { right: number; wrong: { session: string; truth: string; got: string; group: string }[] }; reread?: unknown } {
   const by = new Map(rows.map((r) => [r.session, r]));
   const need = (c: Case) => c.truth === 'contact' || c.truth === 'ask';
   const method = (name: string, f: (r: Row) => boolean, person: (r: Row) => boolean = () => false): Score => {
@@ -20,8 +20,10 @@ export function score(cases: Case[], rows: Row[]): { cases: number; shouldHear: 
       method('Word search, wide: "heater" or "recall" or the model number', (r) => /heater|recall|QT[\s-]?417/i.test(all(r))),
       method('Word search, narrow: model number and "recall"', (r) => /QT[\s-]?417/i.test(all(r)) && /recall/i.test(all(r))),
       method('Everyone whose answer was shown the old fact', (r) => r.shownOld),
+      ...(reread.size ? [method('The same model reads every chat again with both notices', (r) => reread.get(r.session) === 'contact' || reread.get(r.session) === 'ask', (r) => reread.get(r.session) === null)] : []),
       ours,
     ],
+    ...(reread.size ? { reread: { right: cases.filter((c) => { const g = reread.get(c.session); return g === c.truth || (g === 'leave' && !need(c)); }).length, wrong: cases.filter((c) => { const g = reread.get(c.session); return !(g === c.truth || (g === 'leave' && !need(c))); }).map((c) => ({ session: c.session, truth: c.truth, got: reread.get(c.session), group: c.group })) } } : {}),
     exact: { right: cases.length - wrong.length, wrong },
   };
 }

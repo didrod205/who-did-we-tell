@@ -34,6 +34,8 @@ export class Meko implements ContextLayer {
   private session: string | null = null;
   private ready: Promise<void> | null = null;
   private setup = '';
+  /** How often each Meko tool was called. The Free plan has a limit for the life of the account. */
+  used: Record<string, number> = {};
   datapack = '';
   base: string;
   /** Meko Cloud serves its REST API from another host than its MCP server. */
@@ -71,6 +73,7 @@ export class Meko implements ContextLayer {
   private async tool(name: string, args: Record<string, unknown>): Promise<any> {
     await this.init();
     const clean = Object.fromEntries(Object.entries({ datapack_id: this.datapack || undefined, ...args }).filter(([, v]) => v !== undefined));
+    this.used[name] = (this.used[name] ?? 0) + 1;
     const r = await this.rpc('tools/call', { name, arguments: clean });
     const text = r.content?.[0]?.text ?? '{}';
     let out: any;
@@ -192,6 +195,19 @@ export class Meko implements ContextLayer {
     if (!await this.has('selflearning_status')) return null;
     return ((await this.tool('selflearning_status', { conversation_id: conversation })).todos ?? []).map((t: any) => ({ id: t.id, state: t.state, title: t.title }));
   }
+  /** The searches Meko's self-learning flagged as short of context. Cloud only. */
+  async flaggedSearches(conversation: string): Promise<{ log: string; query: string }[] | null> {
+    if (!await this.has('selflearning_shortfalls')) return null;
+    const out: { log: string; query: string }[] = [];
+    for (let page = 1; page <= 10; page++) {
+      const r = await this.tool('selflearning_shortfalls', { todo_id: 'add_context', page, conversation_id: conversation });
+      for (const s of r.searches ?? []) out.push({ log: s.log_id, query: s.query });
+      if (!r.has_more) break;
+    }
+    return out;
+  }
+  /** Save a flagged search as a test prompt and run it again, once something was added. Meko counts it as a search. */
+  async replaySearch(conversation: string, log: string) { await this.tool('selflearning_verify', { log_id: log, conversation_id: conversation }); }
   async getArtifact(conversation: string, hash: string) {
     return Buffer.from((await this.tool('artifact_get', { conversation_id: conversation, content_hash: hash })).content_base64, 'base64').toString();
   }
