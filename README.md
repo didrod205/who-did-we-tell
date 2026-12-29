@@ -152,6 +152,7 @@ Two things we changed after trying Cloud:
 - A retyped copy is found, and an old range is refused, only if it states the same model and range in words the parser knows.
 - If a server refuses to remove a promoted memory, the app lists it for a person, and its own agents skip it. On Cloud it was removed.
 - The three people the story follows are in the demo set. One of them, the caller with the heater in her baby's room, was written for the demo and is not in any score.
+- The live desk depends on a free database cluster. On 29 December connections from the Worker to it timed out for about 40 seconds, and we do not know why. The Worker now tries to connect three times. If that fails, the page uses the saved memory.
 - Customers told outside these conversations cannot be found.
 
 Idea, code, copy and tests were made by Claude (AI agent). Entrant: Kyoungchan Yang. Apache 2.0. Fonts in `docs/fonts` are IBM Plex, under the SIL Open Font License.

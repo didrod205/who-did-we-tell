@@ -18,8 +18,10 @@ export class Meter extends DurableObject {
 }
 /** One connection for each piece of work. The login can only read and write the desk's five tables. */
 const deskDb = (url: string, ca: string): DeskDb => ({ label: 'YugabyteDB AMP, serverless Postgres', async as(mark, work) {
-  const u = new URL(url); const c = new Client({ host: u.hostname, port: Number(u.port), user: u.username, password: decodeURIComponent(u.password), database: u.pathname.slice(1), stream: () => new PinnedSocket(ca) as any, connectionTimeoutMillis: 10_000, query_timeout: 15_000 });
-  c.on('error', () => {}); await c.connect(); try { return await asVisitor(c, mark, work); } finally { await c.end().catch(() => {}); }
+  const u = new URL(url); const make = () => new Client({ host: u.hostname, port: Number(u.port), user: u.username, password: decodeURIComponent(u.password), database: u.pathname.slice(1), stream: () => new PinnedSocket(ca) as any, connectionTimeoutMillis: 5_000, query_timeout: 15_000 });
+  // Connections from Workers once timed out for about 40 seconds. Only the connection is tried again, never the work.
+  let c = make(); for (let n = 1; ; n++) { c.on('error', () => {}); try { await c.connect(); break; } catch (e) { c.end().catch(() => {}); if (n === 3) throw e; c = make(); } }
+  try { return await asVisitor(c, mark, work); } finally { await c.end().catch(() => {}); }
 } });
 function desk(env: any, ctx: any): Desk {
   const meter = env.METER.get(env.METER.idFromName('desk'));
