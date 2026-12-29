@@ -15,7 +15,7 @@ On 1 October 2015 a real US recall covered about 149,000 dishwashers. A store's 
 | Use of Meko | [Ask the live desk](https://didrod205.github.io/who-did-we-tell/#ask): your question, the change, the notice and the next desk's answer are real Meko calls, with their ids |
 | Impact and usefulness | [92 US recalls were widened after the first notice](https://didrod205.github.io/who-did-we-tell/#how/real) |
 | Technical execution | [One recursive query](https://didrod205.github.io/who-did-we-tell/#how/database) on YugabyteDB AMP finds everyone who heard the old fact |
-| Innovation | [`src/rule.ts`](src/rule.ts) works each old answer out again, so only the people whose answer changed get a message |
+| Innovation | [`src/rule.ts`](src/rule.ts) works each old answer out again, so people whose answer still holds are left alone |
 | Presentation | [You are one of the customers](https://didrod205.github.io/who-did-we-tell/), from the first step to the last |
 
 ## What is real, and what is made up

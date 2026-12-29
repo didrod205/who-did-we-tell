@@ -89,7 +89,7 @@ node src/cli.ts seed --first 20
 node src/cli.ts serve
 ```
 
-**Meko Cloud**: set `MEKO_URL=https://mcp.mekodata.ai/mcp` and `MEKO_TOKEN` to an API key. The saved run was recorded this way, on the Free plan, on 29 December 2026. `src/meko.ts` is the only file that talks to Meko.
+**Meko Cloud**: set `MEKO_URL=https://mcp.mekodata.ai/mcp` and `MEKO_TOKEN` to an API key. The saved run was recorded this way, on the Free plan, on 29 December 2026. All Meko calls of this app go through `src/meko.ts`.
 
 The recorded run saved 176 conversation turns, and the Free plan has 1,000 for the life of the account. Try `seed --first 20` first.
 
