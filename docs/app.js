@@ -84,6 +84,7 @@ function receipt(y) {
   const used = y.notes.filter((n) => n.applied), rest = y.notes.filter((n) => !n.applied);
   return `<h2>What it had to go on</h2><ul class="notes">${used.map((n) => `<li class="used"><span>Used</span><span>${note(n.text)}</span></li>`).join('')}${used.length ? '' : '<li><span>Used</span><span>None</span></li>'}</ul>
   ${rest.length ? `<details><summary>${rest.length} more it got and did not use</summary><ul class="notes">${rest.map((n) => `<li><span>${n.s}</span><span>${note(n.text)}</span></li>`).join('')}</ul></details>` : ''}
+  ${y.live && y.setAside ? `<p class="small" style="margin-top:10px">${y.setAside} more came from outside the store's own notes, such as what Meko picked up from earlier visitors. The agent left ${y.setAside === 1 ? 'it' : 'them'} out.</p>` : ''}
   ${y.live ? `<table class="ids"><tbody><tr><th>Meko conversation</th><td class="id">${esc(y.conversation)}</td></tr><tr><th>Turn</th><td class="id">${esc(y.message)}</td></tr></tbody></table>` : ''}`;
 }
 function askPage() {
