@@ -70,3 +70,14 @@ test('when Meko cannot show a new turn yet, the copy in Postgres stands in and t
   t.go(new Date().toISOString()); const c = await t.ask('Is my QT-417 safe? The label says 26W27.', '4.4.4.4'); const real = t.meko.getConversation; t.meko.getConversation = async () => [];
   const r = (await t.call('/change', { conversation: c.conversation, key: c.key, to: 31, approved: true }, '4.4.4.4')).body; t.meko.getConversation = real; assert.equal(r.receipt.read_from, 'Postgres'); assert.equal(r.you.bucket, 'contact'); assert.equal(r.told, 73);
 });
+
+test('when context_search does not bring the new fact back, the desk asks memory_search inside the first conversation', async () => {
+  const u = await desk(); const b = await u.ask('Is my QT-417 safe? The label says 26W27.', '4.4.4.4'); const mine = { conversation: b.conversation, key: b.key }; const c = (await u.call('/change', { ...mine, to: 31, approved: true }, '4.4.4.4')).body;
+  const all = u.meko.search.bind(u.meko); u.meko.search = async () => { const r = await all(); return { ...r, hits: r.hits.filter((h) => h.id !== c.new_memory.id) }; };
+  const asked: any[] = []; const within = u.meko.searchWithin.bind(u.meko); u.meko.searchWithin = async (x: any) => { asked.push(x); return within(x); };
+  const r = (await u.call('/again', mine, '4.4.4.4')).body; assert.equal(r.found_by, 'memory_search with run_id'); assert.equal(r.conclusion, 'stop_using'); assert.deepEqual(asked.map((x) => x.conversation), [b.conversation]);
+});
+test('the real Meko client has that search and sends run_id', async () => {
+  const { Meko } = await import('../src/meko.ts'); const m: any = Object.create(Meko.prototype); const sent: any[] = []; m.tool = async (n: string, a: any) => { sent.push([n, a]); return { results: [{ id: 'i', memory: 't', agent_id: 'v' }] }; };
+  assert.deepEqual(await m.searchWithin({ conversation: 'c', agent: 'a', query: 'q' }), [{ id: 'i', text: 't', agent: 'v' }]); assert.equal(sent[0][0], 'memory_search'); assert.equal(sent[0][1].run_id, 'c');
+});

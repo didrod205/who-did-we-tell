@@ -200,7 +200,7 @@ async function again(b: any, d: Desk, visitor: string, origin: string) {
     const spent: { input: number; output: number }[] = [];
     const [found, reading] = await Promise.all([d.meko.search({ conversation, agent: OTHER, query: said, limit: 20 }), read(d.llm, said, 1, (input, output) => { spent.push({ input, output }); }).then((r) => oneHeater(r, said))]);
     let hits = found.hits.filter((h) => h.agent === mark && mine.has(h.id)), by = 'context_search';
-    if (!hits.some((h) => h.id === visit.new_memory) && d.meko.searchWithin && await d.meter.secondLook()) {
+    if (!hits.some((h) => h.id === visit.new_memory) && await d.meter.secondLook()) {
       by = 'memory_search with run_id'; hits = (await d.meko.searchWithin({ conversation: first, agent: OTHER, query: said })).filter((h) => h.agent === mark && mine.has(h.id)).map((h) => ({ ...h, kind: 'memory' as const }));
     }
     if (found.failed.length && !hits.length) throw new Error(`Search failed: ${found.failed.join(', ')}`);

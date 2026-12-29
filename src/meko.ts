@@ -17,7 +17,7 @@ export interface ContextLayer {
   listMemories(conversation: string, agent: string): Promise<{ id: string; text: string; agent: string | null }[]>;
   search(a: { conversation: string; agent: string; query: string; limit?: number }): Promise<{ hits: Hit[]; failed: string[]; pastConversations: number; setAside?: number }>;
   /** Meko's own filter: only memories written in this conversation. */
-  searchWithin?(a: { conversation: string; agent: string; query: string }): Promise<{ id: string; text: string; agent: string | null }[]>;
+  searchWithin(a: { conversation: string; agent: string; query: string }): Promise<{ id: string; text: string; agent: string | null }[]>;
   uploadDocument(a: { conversation: string; filename: string; text: string }): Promise<string>;
   putArtifact(a: { conversation: string; agent: string; filename: string; text: string; type?: string }): Promise<string>;
   getArtifact(conversation: string, hash: string): Promise<string>;
@@ -160,6 +160,11 @@ export class Meko implements ContextLayer {
     const add = (h?: Hit) => { const same = h && hits.find((x) => x.id === h.id); if (same) same.text += `\n${h.text}`; else if (h) hits.push(h); };
     for (let i = 0; i < Math.max(kb.length, mem.length); i++) { add(kb[i]); add(mem[i]); }
     return { hits, failed, pastConversations: b.conversation?.hits?.length ?? 0, setAside: found.length - ours.length };
+  }
+  /** Only memories saved in this one conversation: run_id limits the search, conversation_id does not. */
+  async searchWithin(a: { conversation: string; agent: string; query: string }) {
+    const r = await this.tool('memory_search', { conversation_id: a.conversation, agent_id: a.agent, query: a.query, run_id: a.conversation, limit: 20 });
+    return (r.results ?? []).map((m: any) => ({ id: m.id as string, text: m.memory as string, agent: (m.agent_id ?? null) as string | null }));
   }
   async uploadDocument(a: { conversation: string; filename: string; text: string }) {
     const bytes = Buffer.from(a.text);

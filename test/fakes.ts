@@ -15,6 +15,7 @@ export class FakeMeko implements ContextLayer {
   async retire(a: any) { const m = this.mem.get(a.id); if (!m || (!a.promoted && m.agent !== a.agent)) throw new Error('not_found'); if (a.promoted && !this.canRetireShared) return 'manual' as const; this.mem.delete(a.id); return 'done' as const; }
   async listMemories() { return [...this.mem].map(([id, m]) => ({ id, text: m.text, agent: m.agent })); }
   async search() { return { hits: [...this.mem].map(([id, m]): Hit => ({ id, kind: m.promoted ? 'collective' : 'memory', text: m.text, agent: m.agent })), failed: [] as string[], pastConversations: 0 }; }
+  async searchWithin(_a: { conversation: string }) { return (await this.listMemories()) as { id: string; text: string; agent: string | null }[]; }
   async retireDocument(_: string, id: string) { this.mem.delete(id); }
   async uploadDocument() { return 'k'; }
   async putArtifact(a: any) { const h = sha(a.text); this.art.set(h, a.text); return h; }
