@@ -8,7 +8,7 @@
 
 | Judging criterion | What to look at |
 |---|---|
-| Use of Meko | Your question, your change, your notice and the second desk's answer are real Meko calls. Open the ids on [step 2](https://didrod205.github.io/who-did-we-tell/#change), then [what Meko does here](https://didrod205.github.io/who-did-we-tell/#how/meko) and [`worker/desk.ts`](worker/desk.ts) |
+| Use of Meko | Your question, your change, your notice and the second desk's answer are real Meko calls. [Ask something](https://didrod205.github.io/who-did-we-tell/#ask), then open the ids on each step. Then [what Meko does here](https://didrod205.github.io/who-did-we-tell/#how/meko) and [`worker/desk.ts`](worker/desk.ts) |
 | Impact and usefulness | [92 real US recalls were widened after the first notice](https://didrod205.github.io/who-did-we-tell/#how/real). Fixing the shared memory does not reach the people who already have an answer |
 | Technical execution | [Two tests, with the numbers that go against us](https://didrod205.github.io/who-did-we-tell/#how/measured). 0 missed in both. Contacted for nothing: 0 with one product, 2 of 84 chats with rules from real notices. [One recursive query](https://didrod205.github.io/who-did-we-tell/#how/database) on YugabyteDB AMP finds everyone |
 | Innovation | It does not message everyone who heard the old fact. It works each answer out again and sorts people into contact, ask, leave alone, and a person reads it ([`src/rule.ts`](src/rule.ts)) |
