@@ -16,6 +16,8 @@ export interface ContextLayer {
   retireDocument(conversation: string, id: string): Promise<void>;
   listMemories(conversation: string, agent: string): Promise<{ id: string; text: string; agent: string | null }[]>;
   search(a: { conversation: string; agent: string; query: string; limit?: number }): Promise<{ hits: Hit[]; failed: string[]; pastConversations: number; setAside?: number }>;
+  /** Meko's own filter: only memories written in this conversation. */
+  searchWithin?(a: { conversation: string; agent: string; query: string }): Promise<{ id: string; text: string; agent: string | null }[]>;
   uploadDocument(a: { conversation: string; filename: string; text: string }): Promise<string>;
   putArtifact(a: { conversation: string; agent: string; filename: string; text: string; type?: string }): Promise<string>;
   getArtifact(conversation: string, hash: string): Promise<string>;

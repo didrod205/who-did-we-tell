@@ -12,10 +12,15 @@
     "test": "node --test test/*.test.ts",
     "cli": "node src/cli.ts",
     "replay": "node src/cli.ts serve --replay data/saved_run.json",
-    "build": "node scripts/build-web.mjs"
+    "build": "node scripts/build-web.mjs",
+    "worker": "node scripts/build-worker.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.3.0",
-    "pg": "^8.13.0"
+    "pg": "^8.13.0",
+    "subtls": "^0.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

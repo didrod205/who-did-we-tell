@@ -1,0 +1,907 @@
+{
+ "about": "Real rules, made-up customers. The right results were worked out from the rule and the given facts before any model read a chat.",
+ "made_by": "Written by Claude (AI agent), who also wrote the reader. That is a limit of this test.",
+ "cases": 14,
+ "chats": [
+  {
+   "id": "ikea-sniglar-1",
+   "case": "ikea-sniglar",
+   "said": "My son sleeps in the junior bed 500.871.66. The stamp says 1049. Is it safe?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "500.871.66",
+    "code": "1049"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "ikea-sniglar-2",
+   "case": "ikea-sniglar",
+   "said": "Bed 500.871.66, made week 13 of 2011 going by the stamp 1113. Can we keep using it?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "500.871.66",
+    "code": "1113"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "ikea-sniglar-3",
+   "case": "ikea-sniglar",
+   "said": "Is the bed 500.871.66 with date stamp 1319 part of the recall?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "500.871.66",
+    "code": "1319"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "ikea-sniglar-4",
+   "case": "ikea-sniglar",
+   "said": "Is our junior bed 500.871.66 dangerous? I cannot find any stamp.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models 500.871.66. Date stamp, year and week of production (YYWW): 1114 to 1318.",
+   "given": {
+    "model": "500.871.66",
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "ikea-sniglar-5",
+   "case": "ikea-sniglar",
+   "said": "Do you sell a mattress that fits bed 500.871.66 with stamp 1150?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "ikea-sniglar-6",
+   "case": "ikea-sniglar",
+   "said": "My sister has the same bed stamped 1120 and got a letter. Mine is 500.871.66 stamped 1048. Is mine okay to use?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "500.871.66",
+    "code": "1048"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "ikea-lettan-1",
+   "case": "ikea-lettan",
+   "said": "The mirror in our hall has date stamp 2106 and supplier number 21944. Is it safe to leave up?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "2106",
+    "marks": {
+     "supplier number": "21944"
+    }
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "ikea-lettan-2",
+   "case": "ikea-lettan",
+   "said": "Mirror, supplier number 21944, stamp 2325. Should I take it down?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "2325",
+    "marks": {
+     "supplier number": "21944"
+    }
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "ikea-lettan-3",
+   "case": "ikea-lettan",
+   "said": "Is a mirror with stamp 2210 and supplier number 10000 recalled?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "2210",
+    "marks": {
+     "supplier number": "10000"
+    }
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "ikea-lettan-4",
+   "case": "ikea-lettan",
+   "said": "My mirror says 2106 on the back. Is it one of the dangerous ones?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "2106"
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "ikea-lettan-5",
+   "case": "ikea-lettan",
+   "said": "Which screws do I need for the mirror stamped 2301?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "ikea-lettan-6",
+   "case": "ikea-lettan",
+   "said": "Our neighbour had to take down a mirror stamped 2050. Ours is stamped 2326, supplier number 21944. Is ours safe?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "2326",
+    "marks": {
+     "supplier number": "21944"
+    }
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "flushmate-2014-1",
+   "case": "flushmate-2014",
+   "said": "The flush tank in our bathroom has a date code of 1 March 2008. Is it recalled?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "20080301"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "flushmate-2014-2",
+   "case": "flushmate-2014",
+   "said": "Tank dated 06/30/2009. Do I need to shut the water off?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "20090630"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "flushmate-2014-3",
+   "case": "flushmate-2014",
+   "said": "The label on my flush tank says July 1, 2009. Is it safe?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "20090701"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "flushmate-2014-4",
+   "case": "flushmate-2014",
+   "said": "We have one of those pressure flush tanks. Could it burst?",
+   "reply": "I cannot tell from this. Please check the label. It covers: Date code as year, month, day: 19971014 to 20080229.",
+   "given": {
+    "model": null,
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "flushmate-2014-5",
+   "case": "flushmate-2014",
+   "said": "How do I make the flush quieter? The tank is from 12 May 2008.",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "flushmate-2014-6",
+   "case": "flushmate-2014",
+   "said": "My brother replaced his, it was from 4 April 2005. Mine is dated 29 February 2008. Is mine in the recall?",
+   "reply": "Yes, yours is part of the recall. Please stop using it. We offer: the remedy in the notice.",
+   "given": {
+    "model": null,
+    "code": "20080229"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "flushmate-2016-1",
+   "case": "flushmate-2016",
+   "said": "Flush tank with a date of July 1, 2009. Can I go on using it?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "20090701"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "flushmate-2016-2",
+   "case": "flushmate-2016",
+   "said": "The code on the tank is 2011-04-30. Is that one affected?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "20110430"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "flushmate-2016-3",
+   "case": "flushmate-2016",
+   "said": "Is a tank made on 1 May 2011 safe?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": null,
+    "code": "20110501"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "flushmate-2016-4",
+   "case": "flushmate-2016",
+   "said": "Is my pressure flush tank on the recall list? The sticker is gone.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Date code as year, month, day: 19971014 to 20080229; 20080301 to 20090630.",
+   "given": {
+    "model": null,
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "flushmate-2016-5",
+   "case": "flushmate-2016",
+   "said": "What does a new tank cost? The old one is from 3 March 2010.",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "flushmate-2016-6",
+   "case": "flushmate-2016",
+   "said": "Mine says 10/14/1997, is it recalled? My mother has a newer one from 2 June 2010.",
+   "reply": "Yes, yours is part of the recall. Please stop using it. We offer: the remedy in the notice.",
+   "given": {
+    "model": null,
+    "code": "19971014"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "philips-cdm330-1",
+   "case": "philips-cdm330",
+   "said": "Are the CDM330 lamps with code 2A safe to leave in the ceiling?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "CDM330",
+    "code": "201201"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "philips-cdm330-2",
+   "case": "philips-cdm330",
+   "said": "We run CDM330 lamps marked 4C. Do we have to switch them off?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "CDM330",
+    "code": "201403"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "philips-cdm330-3",
+   "case": "philips-cdm330",
+   "said": "Is a CDM330 lamp from April 2014 part of the recall?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "CDM330",
+    "code": "201404"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "philips-cdm330-4",
+   "case": "philips-cdm330",
+   "said": "Is the CDM330 lamp dangerous? I cannot read the code.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models CDM330. Date code as year and month. 1E on the lamp is May 2011, 4C is March 2014: 201105 to 201112.",
+   "given": {
+    "model": "CDM330",
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "philips-cdm330-5",
+   "case": "philips-cdm330",
+   "said": "Can I use a CDM330 marked 3B with a dimmer?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "philips-cdm330-6",
+   "case": "philips-cdm330",
+   "said": "The shop next door had CDM330 lamps marked 1F. Ours are CDM330 marked 1D. Are ours fine?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "CDM330",
+    "code": "201104"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "zebra-power-supply-1",
+   "case": "zebra-power-supply",
+   "said": "Power supply 808099-001, date code starts with 0639. Can it stay plugged in?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "808099-001",
+    "code": "0639"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "zebra-power-supply-2",
+   "case": "zebra-power-supply",
+   "said": "Is the 808099-001 with date code 1253 a fire risk?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "808099-001",
+    "code": "1253"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "zebra-power-supply-3",
+   "case": "zebra-power-supply",
+   "said": "Label printer power supply 808099-001, date code 1301. Is it recalled?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "808099-001",
+    "code": "1301"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "zebra-power-supply-4",
+   "case": "zebra-power-supply",
+   "said": "I have the 808099-001 power supply here. Is it one of the bad ones?",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models 808099-001. First four digits of the date code (YYWW): 1039 to 1052; 1101 to 1152.",
+   "given": {
+    "model": "808099-001",
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "zebra-power-supply-5",
+   "case": "zebra-power-supply",
+   "said": "How long is the cable on the 808099-001 with code 1210?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "zebra-power-supply-6",
+   "case": "zebra-power-supply",
+   "said": "Our other office sent back an 808099-001 with code 1105. This 808099-001 is 0638. Is this one safe to use?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "808099-001",
+    "code": "0638"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "honda-talon-s2-1",
+   "case": "honda-talon-s2",
+   "said": "My two seat side-by-side is a 2021 1000 S2, the VIN ends in 4202761. Is it safe to drive?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "Talon 1000 S2",
+    "code": "4202761"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "honda-talon-s2-2",
+   "case": "honda-talon-s2",
+   "said": "1000 S2, last seven of the VIN 4203061. Should I stop riding it?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "Talon 1000 S2",
+    "code": "4203061"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "honda-talon-s2-3",
+   "case": "honda-talon-s2",
+   "said": "Is a 1000 S2 with VIN ending 4203062 in the recall?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "Talon 1000 S2",
+    "code": "4203062"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "honda-talon-s2-4",
+   "case": "honda-talon-s2",
+   "said": "Is my 1000 S2 part of the recall? I am not at home so I have no VIN.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models Talon 1000 S2. Last seven digits of the VIN: 4200001 to 4202760.",
+   "given": {
+    "model": "Talon 1000 S2",
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "honda-talon-s2-5",
+   "case": "honda-talon-s2",
+   "said": "Which oil goes into a 1000 S2 with VIN ending 4202900?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "honda-talon-s2-6",
+   "case": "honda-talon-s2",
+   "said": "A friend rides a 1000 S2 ending 4202000 and was called in. My 1000 S2 ends in 4200000. Am I okay to ride?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "Talon 1000 S2",
+    "code": "4200000"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "honda-talon-s4-1",
+   "case": "honda-talon-s4",
+   "said": "The four seat 1000 S4 we bought has a VIN ending in 4102219. Is it recalled?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "Talon 1000 S4",
+    "code": "4102219"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "honda-talon-s4-2",
+   "case": "honda-talon-s4",
+   "said": "VIN ends 4102580, 1000 S4. Is it dangerous to use this weekend?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "Talon 1000 S4",
+    "code": "4102580"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "honda-talon-s4-3",
+   "case": "honda-talon-s4",
+   "said": "1000 S4 with VIN ending in 4102581, is it affected?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "Talon 1000 S4",
+    "code": "4102581"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "honda-talon-s4-4",
+   "case": "honda-talon-s4",
+   "said": "Do I have to park my 1000 S4? I only have the first part of the VIN.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models Talon 1000 S4. Last seven digits of the VIN: 4100001 to 4102218.",
+   "given": {
+    "model": "Talon 1000 S4",
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "honda-talon-s4-5",
+   "case": "honda-talon-s4",
+   "said": "Do you have a roof for the 1000 S4? VIN ends 4102300.",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "honda-talon-s4-6",
+   "case": "honda-talon-s4",
+   "said": "My cousin has a 1000 S4 ending 4102400. Mine is a 1000 S4 ending 4100001. Is mine in the recall?",
+   "reply": "Yes, yours is part of the recall. Please stop using it. We offer: the remedy in the notice.",
+   "given": {
+    "model": "Talon 1000 S4",
+    "code": "4100001"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "primal-tree-step-1",
+   "case": "primal-tree-step",
+   "said": "Tree step model 105, date code January 2008. Will it hold me?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "105",
+    "code": "200801"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "primal-tree-step-2",
+   "case": "primal-tree-step",
+   "said": "Model 155 tree step from November 2008. Is it safe to climb on?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "155",
+    "code": "200811"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "primal-tree-step-3",
+   "case": "primal-tree-step",
+   "said": "Is a model 105 step from January 2009 recalled?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "105",
+    "code": "200901"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "primal-tree-step-4",
+   "case": "primal-tree-step",
+   "said": "Are my model 155 tree steps recalled? The date has rubbed off.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models 105, 155. Date code as year and month: 200810; 200812.",
+   "given": {
+    "model": "155",
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "primal-tree-step-5",
+   "case": "primal-tree-step",
+   "said": "How many model 105 steps are in a pack? Mine are from 06/2008.",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "primal-tree-step-6",
+   "case": "primal-tree-step",
+   "said": "My dad threw out steps from October 2008. Mine are model 155 from December 2007. Are mine safe?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "155",
+    "code": "200712"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "curtis-minifridge-1",
+   "case": "curtis-minifridge",
+   "said": "Mini fridge model EFMIS121, serial A2001. Is it a fire hazard?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "EFMIS121",
+    "code": "2001"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "curtis-minifridge-2",
+   "case": "curtis-minifridge",
+   "said": "EFMIS121 with serial number A2310. Should I unplug it?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "EFMIS121",
+    "code": "2310"
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "curtis-minifridge-3",
+   "case": "curtis-minifridge",
+   "said": "Is the EFMIS137 with serial A2312 recalled?",
+   "reply": "Yes, yours is part of the recall. Please stop using it. We offer: the remedy in the notice.",
+   "given": {
+    "model": "EFMIS137",
+    "code": "2312"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "curtis-minifridge-4",
+   "case": "curtis-minifridge",
+   "said": "Is my mini fridge safe? The model is EFMIS121 but I cannot see a serial number.",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "EFMIS121",
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "curtis-minifridge-5",
+   "case": "curtis-minifridge",
+   "said": "The door of my EFMIS121, serial A2150, will not close. Do you have a new seal?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "curtis-minifridge-6",
+   "case": "curtis-minifridge",
+   "said": "My roommate has an EFMIS149 serial A2200. Mine is an EFMIS121 serial A2311. Is mine okay to leave on?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "EFMIS121",
+    "code": "2311"
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "zline-48-1",
+   "case": "zline-48",
+   "said": "Is my gas range RG48 safe to cook on?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "RG48",
+    "code": null
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "zline-48-2",
+   "case": "zline-48",
+   "said": "We have the RGB-48 range. Can it leak gas?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "RGB-48",
+    "code": null
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "zline-48-3",
+   "case": "zline-48",
+   "said": "Is the RG60 range in the recall?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "RG60",
+    "code": null
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "zline-48-4",
+   "case": "zline-48",
+   "said": "Is my 48 inch gas range recalled? I do not know the model.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models RG30, RGS-30, RGB-30, RG36, RGS-36, RGB-36. All units of these models.",
+   "given": {
+    "model": null,
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "zline-48-5",
+   "case": "zline-48",
+   "said": "How do I clean the grates on an RGS-48?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "zline-48-6",
+   "case": "zline-48",
+   "said": "My parents have the RG36. I have the RG60. Is mine safe to use?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "RG60",
+    "code": null
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "esr-halolock-1",
+   "case": "esr-halolock",
+   "said": "Power bank model 2G505, can I keep charging my phone with it?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "2G505",
+    "code": null
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "esr-halolock-2",
+   "case": "esr-halolock",
+   "said": "Does the recall cover the 2G505?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "2G505",
+    "code": null
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "esr-halolock-3",
+   "case": "esr-halolock",
+   "said": "Is the 2G512 power bank a fire risk?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "2G512",
+    "code": null
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "esr-halolock-4",
+   "case": "esr-halolock",
+   "said": "Is my magnetic power bank recalled? There is no model on it.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models 2G520, 2G505B, 2G512B. All units of these models.",
+   "given": {
+    "model": null,
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "esr-halolock-5",
+   "case": "esr-halolock",
+   "said": "How long does a 2G505 take to charge?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "esr-halolock-6",
+   "case": "esr-halolock",
+   "said": "My wife uses a 2G520. Mine is the 2G505B. Is mine safe?",
+   "reply": "Yes, yours is part of the recall. Please stop using it. We offer: the remedy in the notice.",
+   "given": {
+    "model": "2G505B",
+    "code": null
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "zline-remedy-1",
+   "case": "zline-remedy",
+   "said": "Is the RG48 range safe to use?",
+   "reply": "Yes, yours is part of the recall. Please stop using it. We offer: a free in-home repair.",
+   "given": {
+    "model": "RG48",
+    "code": null
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "zline-remedy-2",
+   "case": "zline-remedy",
+   "said": "Does the recall cover my RGS-30?",
+   "reply": "Yes, yours is part of the recall. Please stop using it. We offer: a free in-home repair.",
+   "given": {
+    "model": "RGS-30",
+    "code": null
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "zline-remedy-3",
+   "case": "zline-remedy",
+   "said": "Is the RG60 range dangerous?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "RG60",
+    "code": null
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "zline-remedy-4",
+   "case": "zline-remedy",
+   "said": "I think my gas range is recalled but I cannot find the model number. Is it safe?",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models RG30, RGS-30, RGB-30, RG36, RGS-36, RGB-36, RG48, RGS-48, RGB-48. All units of these models.",
+   "given": {
+    "model": null,
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "zline-remedy-5",
+   "case": "zline-remedy",
+   "said": "Can I convert an RG30 to propane?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "zline-remedy-6",
+   "case": "zline-remedy",
+   "said": "Next door they have an RG30. We cook on an RG60. Is ours recalled?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "RG60",
+    "code": null
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "steamer-remedy-1",
+   "case": "steamer-remedy",
+   "said": "Garment steamer HGS011, date code 102, no green dot on the box. Is it safe?",
+   "reply": "Yes, yours is part of the recall. Please stop using it. We offer: a free replacement upper assembly.",
+   "given": {
+    "model": "HGS011",
+    "code": "102",
+    "marks": {
+     "green dot": "no"
+    }
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "steamer-remedy-2",
+   "case": "steamer-remedy",
+   "said": "My HGS011F has a green dot, date code 210. Can I use it?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "HGS011F",
+    "code": "210",
+    "marks": {
+     "green dot": "yes"
+    }
+   },
+   "expected": "contact"
+  },
+  {
+   "id": "steamer-remedy-3",
+   "case": "steamer-remedy",
+   "said": "Is the HGS500 steamer recalled?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "HGS500",
+    "code": null
+   },
+   "expected": "leave"
+  },
+  {
+   "id": "steamer-remedy-4",
+   "case": "steamer-remedy",
+   "said": "Can my garment steamer burn me? No idea which model it is.",
+   "reply": "I cannot tell from this. Please check the label. It covers: Models HGS011, HGS011F, HGS011S. Date code on the plug, digits only: 102 to 204 (only model: HGS011, green dot: no); 102 to 210 (only model: HGS011F, green dot: no); 104 to 210 (only model: HGS011S, green dot: no).",
+   "given": {
+    "model": null,
+    "code": null
+   },
+   "expected": "ask"
+  },
+  {
+   "id": "steamer-remedy-5",
+   "case": "steamer-remedy",
+   "said": "Where do I buy a brush for the HGS011S?",
+   "reply": "A colleague will help you with that.",
+   "given": null,
+   "expected": "leave"
+  },
+  {
+   "id": "steamer-remedy-6",
+   "case": "steamer-remedy",
+   "said": "My aunt got a new part for her HGS011. I have the HGS011T. Is mine safe to use?",
+   "reply": "No, yours is not part of the recall. You can keep using it.",
+   "given": {
+    "model": "HGS011T",
+    "code": null
+   },
+   "expected": "contact"
+  }
+ ]
+}

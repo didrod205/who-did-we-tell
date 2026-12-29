@@ -14,6 +14,8 @@ Claude wrote the customers, the right answers and the app. Each set was written 
 
 The table in the main README adds run_b4 and run_c4. In the reading-again comparison, `reread` in each result lists every wrong case (42 and 40 of 73 matched the written answer), and `model_use` counts the calls and tokens.
 
+**run_real1** uses the rules of 14 real recall changes with 84 made-up chats (`sets/set_real.json`). `ours` and `reread` list every chat with the result and the reason. It is the first and only full run. A trial of the first six chats came just before it, and nothing was changed after either.
+
 **run_learn1** is the lesson test: set C, then the 40 customers of `sets/set_second.json`, once with the lesson shared and once without. `result.json` has both, with every wrong case. It is the first run of that set. A rehearsal and then the Meko Cloud run in `../data` used the same 40 after the demo set, with the lesson shared. Both left 3 under Ask, 10 under contact and 5 for a person, as here.
 
 What went wrong in run_a1: the notice document still held the old range, so the old fact had not really been taken away. The model was also asked to copy build weeks, which it did badly. Code does that now.

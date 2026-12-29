@@ -2,9 +2,11 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { ContextLayer, Hit } from '../src/meko.ts';
 import type { Ask, Llm } from '../src/llm.ts';
-import type { Reading } from '../src/rule.ts';
 import { read } from '../src/reader.ts';
 import { answerLive, cleanText, MAX_CHARS, oneHeater, type Note } from '../src/live.ts';
+import { parseRule, weekLabel, withdrawnText, type Reading } from '../src/rule.ts';
+import { checkAgain, count, factText, notice, statesOld, widened, type Checked, type Told } from '../src/change.ts';
+import { LEFT, TOLD, type DeskDb, type Rows } from '../src/desk-db.ts';
 import type { Turn } from './limits.ts';
 
 export interface Meter { take(visitor: string, free?: boolean): Promise<Turn>; giveBack(visitor: string): Promise<void>; secondLook(): Promise<boolean>; mayRead(visitor: string): Promise<boolean>; counts(): Promise<object> }
@@ -12,9 +14,11 @@ export type Desk = {
   meko: ContextLayer; llm: Llm; meter: Meter; secret: string; origins: string[];
   /** The only memories and documents an answer may use: id to kind. Anything else, such as notes Meko made from other visitors, is left out. */
   seeds: Record<string, string>;
+  /** Who rested on what. Without it a visitor can still ask, and the page works out the rest from the saved run. */
+  db?: DeskDb;
   now?: () => Date; id?: () => string; later?: (p: Promise<unknown>) => void;
 };
-const AGENT = 'store_chat';
+const AGENT = 'store_chat', OTHER = 'returns_desk';
 const LOOKUP = 'Heater recall: which build weeks are recalled, stop using, unplug';
 const mac = (secret: string, s: string) => createHmac('sha256', secret).update(s).digest('hex').slice(0, 40);
 const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
@@ -32,6 +36,9 @@ export async function handle(req: Request, d: Desk): Promise<Response> {
   const visitor = mac(d.secret, `${req.headers.get('cf-connecting-ip') ?? 'none'}|${(d.now?.() ?? new Date()).toISOString().slice(0, 10)}`).slice(0, 16);
   if (path === '/ask') return ask(body, d, visitor, owner, origin);
   if (path === '/find') return find(body, d, visitor, origin);
+  if (path === '/change') return change(body, d, visitor, origin);
+  if (path === '/again') return again(body, d, visitor, origin);
+  if (path === '/approve') return approve(body, d, visitor, origin);
   if (path === '/counts' && owner) return reply(200, await d.meter.counts(), origin);
   return reply(404, { error: 'No such call' }, origin);
 }
@@ -59,11 +66,13 @@ async function ask(b: any, d: Desk, visitor: string, owner: boolean, origin: str
     // A search that failed is not "no recall found". Say the desk is resting instead.
     if (a.conclusion === 'no_basis' && failed.length) throw new Error(`Search failed: ${failed.join(', ')}`);
     const received = notes.map((n, i) => ({ s: `S${i + 1}`, id: n.id, kind: n.kind, shown: true, applied: n.id === a.applied }));
-    const receipt = { live: true, story_day: day, label: { model, week }, reading: first, second_reading: second, conclusion: a.conclusion, per_unit: a.per_unit, rule: a.rule, received, set_aside: dropped, looked_twice: twice };
+    const receipt = { live: true, story_day: day, asked_at: (d.now?.() ?? new Date()).toISOString(), label: { model, week }, reading: first, second_reading: second, conclusion: a.conclusion, per_unit: a.per_unit, rule: a.rule, received, set_aside: dropped, looked_twice: twice };
     saving = true;
     const message = await d.meko.addTurn({ conversation, agent: AGENT, input: said, output: a.reply, reasoning: `${a.applied ? `Used ${a.applied}. ` : 'Used no memory. '}Conclusion by rule: ${a.conclusion}.`, plan: ['context_search', 'read the customer twice', 'apply the recall rule', 'reply'], meta: { receipt }, seed: session });
     const tokens = (async () => { for (const s of spent) await d.meko.trackTokens?.({ conversation, agent: AGENT, model: d.llm.name, ...s }); })().catch(() => {});
     d.later ? d.later(tokens) : await tokens;
+    const link = keepLink(d, markOf(d, conversation), { conversation, message, said, reply: a.reply, receipt: { ...receipt, received: received.map((r) => ({ ...r, text: notes.find((n) => n.id === r.id)!.text })) } }).catch((e) => console.log('link:', String(e?.message).slice(0, 160))); // tried again at /change
+    d.later ? d.later(link) : await link;
     return reply(200, { live: true, day, said, reply: a.reply, reading: first, second_reading: second, conclusion: a.conclusion, notes: received.map((r) => ({ ...r, text: notes.find((n) => n.id === r.id)!.text })), set_aside: dropped, conversation, message, key: mac(d.secret, conversation), model: d.llm.name, left: turn.left }, origin);
   } catch (e) {
     if (!saving) await d.meter.giveBack(visitor);
@@ -86,6 +95,155 @@ async function find(b: any, d: Desk, visitor: string, origin: string) {
     }
     return reply(404, { error: 'Not readable yet' }, origin);
   } catch { return reply(503, { resting: true, why: 'error' }, origin); }
+}
+
+// ---------- the visitor's own change ----------
+// A visitor's memories carry the visitor's mark as their agent. Meko searches across agents, so the mark is checked on every hit, against the ids Postgres holds for this visitor.
+const markOf = (d: Desk, conversation: string) => `visitor-${mac(d.secret, `mark|${conversation}`).slice(0, 16)}`;
+const HOURS = 12;
+type Visit = { to_week: number; old_memory: string; new_memory: string | null; withdrawn_memory: string | null; asked_again: boolean; notice_hash: string | null; approved: boolean };
+const factOf = (d: Desk) => Object.keys(d.seeds).find((k) => d.seeds[k] === 'fact')!;
+
+/** The answer and what it rested on, as rows only this visitor can see. */
+async function keepLink(d: Desk, mark: string, a: { conversation: string; message: string; said: string; reply: string; receipt: any }) {
+  await d.db?.as(mark, (db) => writeLink(db, mark, `you-${a.message}`, 'live chat', AGENT, a));
+}
+async function writeLink(db: Rows, mark: string, id: string, channel: string, agent: string, a: { conversation: string; message: string; said: string; reply: string; receipt: any }) {
+  const r = a.receipt;
+  await db.q(`insert into answer(id, owner, customer, channel, agent, day, said, thread, reading, second_reading, conclusion, reply, conversation, message_id) values ($1,$2,'You',$3,$4,$5,$6,$6,$7,$8,$9,$10,$11,$12) on conflict do nothing`,
+    [id, mark, channel, agent, r.story_day, a.said, JSON.stringify(r.reading), r.second_reading && JSON.stringify(r.second_reading), r.conclusion, a.reply, a.conversation, a.message]);
+  const rows = r.received as { id: string; kind: string; applied: boolean; text: string }[]; if (!rows.length) return;
+  await db.q(`insert into answer_source(answer, source, owner, kind, rank, shown, applied, text) select $1, x.source, $2, x.kind, x.rank, true, x.applied, x.text from json_to_recordset($3) as x(source text, kind text, rank int, applied boolean, text text) on conflict do nothing`,
+    [id, mark, JSON.stringify(rows.map((x, i) => ({ source: x.id, kind: x.kind, rank: i, applied: x.applied, text: x.text })))]);
+}
+type Open = { conversation: string; mark: string };
+async function open(b: any, d: Desk, visitor: string, origin: string): Promise<Open | Response> {
+  const conversation = String(b?.conversation ?? ''), key = String(b?.key ?? '');
+  if (!/^[a-f0-9-]{16,64}$/.test(conversation) || !same(key, mac(d.secret, conversation))) return reply(403, { error: 'Not your conversation' }, origin);
+  if (!d.db) return reply(503, { resting: true, why: 'error' }, origin);
+  if (!await d.meter.mayRead(visitor)) return reply(429, { resting: true, why: 'you' }, origin);
+  return { conversation, mark: markOf(d, conversation) };
+}
+async function receiptOf(d: Desk, conversation: string) {
+  for (let i = 0; i < 4; i++) { const t = (await d.meko.getConversation(conversation, AGENT)).find((x) => x.meta?.receipt?.live); if (t) return t; await new Promise((r) => setTimeout(r, 1200)); }
+  return null;
+}
+const visitOf = async (db: Rows) => (await db.q<Visit>("select * from visit where owner = current_setting('desk.visitor', true)"))[0];
+/** One recursive query finds everyone who was told, then the rule runs again for each. */
+async function checkEveryone(d: Desk, db: Rows, to: number) {
+  const fact = factOf(d); const [f] = await db.q<{ text: string }>('select text from memory_node where id = $1', [fact]); const old = parseRule(f.text)!, now = widened(old, to);
+  const told = await db.q<Told>(TOLD, [fact]); const people = told.filter((t) => t.agent !== OTHER || !t.you).map((t) => checkAgain(t, old, now));
+  return { fact, oldText: f.text, old, now, people };
+}
+const shown = (people: Checked[]) => people.map(({ id, you, name, channel, day, bucket, next, why, via, generation, draft }) => ({ id, you, name, channel, day, bucket, next, why, via, generation, draft }));
+
+/** The visitor sets the last week and approves it. A new fact goes into Meko, the old one is withdrawn for this visitor only, and everyone who was told is checked again. */
+async function change(b: any, d: Desk, visitor: string, origin: string) {
+  const to = Number(b?.to); if (!Number.isInteger(to) || to < 10 || to > 53 || to === 22) return reply(400, { error: 'Pick a last week from 10 to 53, other than 22.' }, origin);
+  if (b?.approved !== true) return reply(403, { error: 'A person has to approve a change to a shared fact.' }, origin);
+  const o = await open(b, d, visitor, origin); if (o instanceof Response) return o; const { conversation, mark } = o;
+  const made: string[] = []; let claimed = false;
+  try {
+    const now = d.now?.() ?? new Date();
+    // The receipt is read back from Meko. A new turn can take some seconds to show up there, and then the copy in Postgres stands in. The page is told which one it was.
+    let t: { id: string; input: string; output: string; meta: any } | null = await receiptOf(d, conversation); const readFrom = t ? 'Meko' : 'Postgres';
+    if (!t) { const [a] = await d.db!.as(mark, (db) => db.q("select a.*, (select json_agg(json_build_object('id', x.source, 'kind', x.kind, 'applied', x.applied) order by x.rank) from answer_source x where x.answer = a.id) as received from answer a where a.owner = current_setting('desk.visitor', true) and a.agent = $1", [AGENT]));
+      if (!a) return reply(404, { error: 'Not readable yet' }, origin); t = { id: a.message_id, input: a.said, output: a.reply, meta: { receipt: { asked_at: new Date(a.written).toISOString(), story_day: a.day, reading: a.reading, second_reading: a.second_reading, conclusion: a.conclusion, received: a.received ?? [] } } }; }
+    if (now.getTime() - Date.parse(t.meta.receipt.asked_at ?? 0) > HOURS * 3600_000) return reply(410, { error: 'This chat is from another day. Ask again to start a new one.' }, origin);
+    const received = t.meta.receipt.received.map((r: any) => ({ ...r }));
+    const start = await d.db!.as(mark, async (db) => {
+      claimed = (await db.q('insert into visit(owner, conversation, to_week, old_memory) values ($1,$2,$3,$4) on conflict do nothing returning owner', [mark, conversation, to, factOf(d)])).length > 0;
+      const texts = new Map((await db.q<{ id: string; text: string }>("select id, text from memory_node where owner = ''")).map((x) => [x.id, x.text]));
+      // The receipt keeps ids. The words come from the shared rows, which hold the same notes.
+      await writeLink(db, mark, `you-${t.id}`, 'live chat', AGENT, { conversation, message: t.id, said: t.input, reply: t.output, receipt: { ...t.meta.receipt, received: received.map((r: any) => ({ ...r, text: texts.get(r.id) ?? '' })) } });
+      return { visit: await visitOf(db), fact: texts.get(factOf(d))! };
+    });
+    let visit = start.visit;
+    if (!claimed && !visit.new_memory) return reply(409, { error: 'This change is still being made.' }, origin);
+    const old = parseRule(start.fact)!, day = now.toISOString().slice(0, 10);
+    if (claimed) {
+      const text = factText(widened(old, to));
+      const add = async (text: string, kind: string) => { const id = await d.meko.addMemory({ conversation, agent: mark, text, meta: { kind, visitor: mark, replaces: factOf(d) } }); made.push(id); return id; };
+      const fact = await add(text, 'fact'); const why = `the visitor set the last build week to ${weekLabel(widened(old, to).to)}`;
+      const left = await add(withdrawnText({ old, day, why, by: fact }), 'withdrawn');
+      visit = await d.db!.as(mark, async (db) => {
+        await db.q("insert into memory_node(id, owner, kind, text, agent, day) values ($1,$2,'fact',$3,$2,$4), ($5,$2,'withdrawn',$6,$2,$4)", [fact, mark, text, day, left, withdrawnText({ old, day, why, by: fact })]);
+        await db.q("update visit set new_memory = $1, withdrawn_memory = $2 where owner = current_setting('desk.visitor', true)", [fact, left]); return visitOf(db);
+      });
+    }
+    const done = await d.db!.as(mark, async (db) => ({ all: await checkEveryone(d, db, visit.to_week), gone: await db.q<{ id: string }>(LEFT, [factOf(d)]), mine: await db.q<{ id: string; text: string }>('select id, text from memory_node where owner = $1', [mark]) }));
+    const { people } = done.all; const text = (id: string | null) => ({ id, text: done.mine.find((m) => m.id === id)?.text ?? null });
+    return reply(200, { live: true, already: !claimed, to: visit.to_week, day, new_memory: text(visit.new_memory), withdrawn: text(visit.withdrawn_memory), old_memory: { id: done.all.fact, text: done.all.oldText }, no_longer_seen: done.gone.map((x) => x.id), mark, receipt: { conversation, message: t.id, read_from: readFrom },
+      counts: count(people), told: people.length, you: shown(people).find((p) => p.you) ?? null, people: shown(people), sql: { text: TOLD.trim(), params: [done.all.fact], rows: people.length, ran_on: d.db!.label } }, origin);
+  } catch (e) {
+    // Half a change is worse than none: take back what was written, so the visitor can try again.
+    if (claimed) { for (const id of made) await d.meko.retire({ conversation, agent: mark, id, promoted: false }).catch(() => {}); await d.db!.as(mark, (db) => db.q("delete from visit where owner = current_setting('desk.visitor', true)")).catch(() => {}); }
+    console.log('change:', String((e as Error).message).slice(0, 200)); return reply(503, { resting: true, why: 'error' }, origin);
+  }
+}
+
+/** Another agent gets the same question. It searches Meko itself and has to come up with the new answer by what it finds. */
+async function again(b: any, d: Desk, visitor: string, origin: string) {
+  const o = await open(b, d, visitor, origin); if (o instanceof Response) return o; const { conversation: first, mark } = o; let saving = false, claimed = false;
+  try {
+    const got = await d.db!.as(mark, async (db) => {
+      const visit = await visitOf(db); if (!visit?.new_memory) return null;
+      claimed = (await db.q("update visit set asked_again = true where owner = current_setting('desk.visitor', true) and not asked_again returning owner")).length > 0;
+      const [q] = await db.q<{ said: string }>("select said from answer where owner = current_setting('desk.visitor', true) and agent = $1", [AGENT]);
+      const [old] = await db.q<{ text: string }>('select text from memory_node where id = $1', [visit.old_memory]);
+      return { visit, said: q.said, old: parseRule(old.text)!, gone: new Set((await db.q<{ id: string }>(LEFT, [visit.old_memory])).map((x) => x.id)) };
+    });
+    if (!got) return reply(409, { error: 'Change the fact first.' }, origin);
+    if (!claimed) return reply(409, { error: 'The returns desk has already answered this one.' }, origin);
+    const { visit, said, old, gone } = got; const mine = new Set([visit.new_memory, visit.withdrawn_memory]); const day = (d.now?.() ?? new Date()).toISOString().slice(0, 10);
+    const conversation = await d.meko.conversation(OTHER, `again-${mark}`, 'Live desk: the same question at returns', { live: true, day, visitor: mark });
+    const spent: { input: number; output: number }[] = [];
+    const [found, reading] = await Promise.all([d.meko.search({ conversation, agent: OTHER, query: said, limit: 20 }), read(d.llm, said, 1, (input, output) => { spent.push({ input, output }); }).then((r) => oneHeater(r, said))]);
+    let hits = found.hits.filter((h) => h.agent === mark && mine.has(h.id)), by = 'context_search';
+    if (!hits.some((h) => h.id === visit.new_memory) && d.meko.searchWithin && await d.meter.secondLook()) {
+      by = 'memory_search with run_id'; hits = (await d.meko.searchWithin({ conversation: first, agent: OTHER, query: said })).filter((h) => h.agent === mark && mine.has(h.id)).map((h) => ({ ...h, kind: 'memory' as const }));
+    }
+    if (found.failed.length && !hits.length) throw new Error(`Search failed: ${found.failed.join(', ')}`);
+    const shared = found.hits.filter((h) => d.seeds[h.id]); const kept = shared.filter((h) => !gone.has(h.id) && !statesOld(h.text, old)); const oldOnes = shared.filter((h) => !kept.includes(h));
+    const others = found.hits.length - shared.length - found.hits.filter((h) => h.agent === mark && mine.has(h.id)).length + (found.setAside ?? 0);
+    const notes: Note[] = [...hits.map((h) => ({ id: h.id, kind: h.id === visit.new_memory ? 'fact' : 'withdrawn', text: h.text })), ...kept.map((h) => ({ id: h.id, kind: d.seeds[h.id], text: h.text }))];
+    const a = answerLive(said, reading, notes.filter((n) => n.kind !== 'withdrawn'));
+    const received = notes.map((n, i) => ({ s: `S${i + 1}`, id: n.id, kind: n.kind, shown: true, applied: n.id === a.applied, text: n.text }));
+    const receipt = { live: true, again: true, visitor: mark, first, story_day: day, reading, second_reading: null, conclusion: a.conclusion, per_unit: a.per_unit, rule: a.rule, received: received.map(({ text, ...r }) => r), withdrawn_for_you: oldOnes.map((h) => h.id), set_aside: others, found_by: by };
+    saving = true;
+    const message = await d.meko.addTurn({ conversation, agent: OTHER, input: said, output: a.reply, reasoning: `${a.applied ? `Used ${a.applied}. ` : 'Used no memory. '}Left out ${oldOnes.length} withdrawn. Conclusion by rule: ${a.conclusion}.`, plan: ['context_search', 'leave out what was withdrawn', 'read the customer', 'apply the recall rule', 'reply'], meta: { receipt }, seed: `again-${mark}` });
+    const rest = (async () => { for (const s of spent) await d.meko.trackTokens?.({ conversation, agent: OTHER, model: d.llm.name, name: 'read the customer', ...s }); await d.db!.as(mark, (db) => writeLink(db, mark, `you-again-${message}`, 'returns', OTHER, { conversation, message, said, reply: a.reply, receipt: { ...receipt, received } })); })().catch((e) => console.log('after again:', String(e?.message).slice(0, 160)));
+    d.later ? d.later(rest) : await rest;
+    return reply(200, { live: true, agent: OTHER, day, said, reply: a.reply, conclusion: a.conclusion, reading, notes: received, withdrawn_for_you: oldOnes.map((h) => ({ id: h.id, text: h.text })), set_aside: others, found_by: by, conversation, message }, origin);
+  } catch (e) {
+    if (claimed && !saving) await d.db!.as(mark, (db) => db.q("update visit set asked_again = false where owner = current_setting('desk.visitor', true)")).catch(() => {});
+    console.log('again:', String((e as Error).message).slice(0, 200)); return reply(503, { resting: true, why: 'error' }, origin);
+  }
+}
+
+/** The visitor approves the message written for them. The notice is filed in Meko with their line in it, and read back. */
+async function approve(b: any, d: Desk, visitor: string, origin: string) {
+  if (b?.approved !== true) return reply(403, { error: 'Only a person can approve a message.' }, origin);
+  const o = await open(b, d, visitor, origin); if (o instanceof Response) return o; const { conversation, mark } = o;
+  try {
+    const r = await d.db!.as(mark, async (db) => { const visit = await visitOf(db); if (!visit?.new_memory) return null; const all = await checkEveryone(d, db, visit.to_week); const [now] = await db.q<{ text: string; day: string }>('select text, day from memory_node where id = $1', [visit.new_memory]); return { visit, all, now }; });
+    if (!r) return reply(409, { error: 'Change the fact first.' }, origin);
+    const text = notice({ old: r.all.oldText, now: r.now.text, newId: r.visit.new_memory!, day: r.now.day, rows: r.all.people, approved: true });
+    const hash = await d.meko.putArtifact({ conversation, agent: mark, filename: `recall-notice-${mark}.md`, text }); const back = await d.meko.getArtifact(conversation, hash);
+    await d.db!.as(mark, (db) => db.q("update visit set approved = true, notice_hash = $1 where owner = current_setting('desk.visitor', true)", [hash]));
+    return reply(200, { live: true, notice: back, artifact: hash, same_as_sent: back === text, counts: count(r.all.people), told: r.all.people.length, you: shown(r.all.people).find((p) => p.you) ?? null }, origin);
+  } catch (e) { console.log('approve:', String((e as Error).message).slice(0, 200)); return reply(503, { resting: true, why: 'error' }, origin); }
+}
+
+/** Runs every hour. One SELECT shows the database is in use, and what visitors added a day ago leaves Meko and Postgres. Their chats stay. */
+export async function sweep(d: Desk, most = 8): Promise<{ answers: number; removed: number }> {
+  const { answers, old } = await d.db!.as('', async (db) => ({ answers: (await db.q<{ n: number }>('select count(*)::int as n from answer'))[0].n, old: await db.q<{ owner: string; conversation: string; memories: string[] }>('select * from old_visits($1)', [most]) }));
+  let removed = 0;
+  for (const v of old) {
+    let gone = true; for (const id of v.memories) await d.meko.retire({ conversation: v.conversation, agent: v.owner, id, promoted: false }).then(() => { removed++; }, (e) => { if (!/not.?found/i.test(String(e?.message))) gone = false; });
+    if (gone) await d.db!.as(v.owner, async (db) => { for (const t of ['answer_source', 'answer', 'memory_node', 'visit']) await db.q(`delete from ${t} where owner = current_setting('desk.visitor', true)`); });
+  }
+  return { answers, removed };
 }
 
 export type AiRun = (model: string, input: object) => Promise<any>;

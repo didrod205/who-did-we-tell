@@ -10,10 +10,12 @@ The store, products and customers are made up. Nothing is ever sent.
 
 ## What is live, and what is saved
 
-- **Live:** your question. A small Worker (`worker/`) opens a Meko conversation, calls `context_search`, lets a model fill in a form about your message twice, applies the rule in code, and saves the answer with its receipt as one turn. When the recall grows, the receipt is read back from Meko, and the same rule places you.
+- **Live, your question.** A small Worker (`worker/`) opens a Meko conversation, calls `context_search`, lets a model fill in a form about your message twice, applies the rule in code, and saves the answer with its receipt as one turn. 
+- **Live, your change.** You set the last recalled week and approve it. The Worker saves your new fact in Meko and a note that the old one is withdrawn, for you only. One recursive query on YugabyteDB AMP finds every answer that rested on the old fact, yours included, and the rule runs again for each. The response carries the SQL and the ids.
+- **Live, another desk.** The returns agent gets your question again. It runs its own `context_search`, leaves out what was withdrawn for you, and answers from the fact you saved. Then you approve your message, and the notice is filed as a Meko artifact with your line in it.
 - **Saved:** the 74 other people, recorded on Meko Cloud on 29 December 2026.
-- **Limits:** three live questions a day for each visitor, and a daily total, because Meko's Free plan has 1,000 turns for the life of the account. When a limit is reached or something fails, the page says the live desk is resting and uses the saved memory in your browser. The whole path still works.
-- **What is kept:** the label and your question, in our Meko account. Only the key handed to your browser opens your conversation. Notes that Meko makes from other visitors' messages are never used in your answer. Visitors are counted by a keyed hash of their address that changes daily. Old counts are deleted when the next day's first question comes in.
+- **Limits:** in judging week, one visit a day for each address and 27 a day in all. A visit can use two of the 1,000 turns Meko's Free plan has for the life of the account, and both are set aside when it starts (`worker/limits.ts`). When a limit is reached or something fails, the page says the live desk is resting and uses the saved memory in your browser. The whole path still works.
+- **What is kept:** the label and your question, in our Meko account. Only the key handed to your browser opens your conversation. The facts you save are deleted from Meko and Postgres about a day later, the chat and the filed notice stay. Notes that Meko makes from other visitors' messages, and facts other visitors saved, are never used in your answer. Visitors are counted by a keyed hash of their address that changes daily. Old counts are deleted when the next day's first question comes in.
 - **A message cannot talk the desk into an answer.** The model only fills in a form. If it says "not about safety" and the words say otherwise, a person reads the chat. `test/live.test.ts` has the attempts we tried.
 
 ## Recalls really do grow
@@ -42,6 +44,21 @@ The model never decides whether a heater is safe. It answers two things code can
 
 ## Results
 
+### Rules from real recalls, made-up customers
+
+The 14 real cases above, six invented chats for each: just inside the part that was added, outside it, something missing, off topic, and one that names someone else's product. 84 chats, 43 of which need a message or a question. The right results came from the rule and were fixed before any model read a chat. Both ways use the same large model (Llama 3.3 70B).
+
+| | Needs a message, left alone | Contacted for nothing | Wrong kind of message | Handed to a person | Right | Model calls | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| The large model reads every chat again with both notices | 3 of 43 | 16 | 3 | 0 | 62 of 84 | 84 | 28,526 |
+| **Who Did We Tell? Read twice, then the rule** | **0 of 43** | **2** | 0 | 3 | **79 of 84** | 168 | 41,855 |
+
+- Our way costs more calls and tokens here, because it reads each chat twice. What it buys is the rule in code. The large model, going by the reasons it wrote, often had the right number and then placed it on the wrong side of a range.
+- Our two needless questions have one cause. In "a friend rides one ending in 4202000, mine ends in 4200000" the reader gave the shared model name to the friend. We left it as it is, because changing the reader after seeing the result would be fitting it to the test.
+- This was one run, with one prompt for the large model, not tuned. Claude wrote the chats, the reader and the prompt. The makers' names are left out of the chats, and the notices are linked from [data/real_expansions.json](data/real_expansions.json). Every chat and both results are in [data/real_measure.json](data/real_measure.json).
+
+### One made-up product, a small model
+
 Two test sets of 73 made-up customers each. The customers and the right answer for each were written and hashed before any run. A first set was used to fix the app and is not counted here. In each set, 32 people should hear from the store.
 
 | | Should hear, not reached | Contacted for nothing | Handed to a person |
@@ -55,7 +72,7 @@ Two test sets of 73 made-up customers each. The customers and the right answer f
 - Of the 64, 57 were found directly. The other 7 are among the 9 handed to a person, because the two readings disagreed.
 - 24 of the 57 are "ask", not "contact". A word search cannot tell those apart.
 - Word search misses nobody here. Its cost is the extra messages, and that it cannot say what to write.
-- Reading every chat again used the same small model (Qwen3-4B) and one prompt, written once and not tuned. A larger model may do better. It took 146 model calls and 62,111 tokens over the two sets. Our second check took 138 calls and 41,936 tokens, after the receipts were already there.
+- Reading every chat again used the same small model (Qwen3-4B) and one prompt, written once and not tuned. For a large model, see the table above. It took 146 model calls and 62,111 tokens over the two sets. Our second check took 138 calls and 41,936 tokens, after the receipts were already there.
 
 **Does the lesson help?** After the first change, 40 more made-up customers write in, and then the range moves again. Same customers, with and without the shared lesson:
 
@@ -96,11 +113,13 @@ node src/cli.ts serve
 
 The recorded run, with both changes, saved 260 conversation turns, and the Free plan has 1,000 for the life of the account. Try `seed --first 20` first.
 
-**Live desk**: `worker/desk.ts` is plain TypeScript and runs in the tests as it is. `worker/index.ts` adds Cloudflare: Workers AI (Llama 3.3 70B) and one Durable Object that counts. `scripts/seed-live.ts` fills its datapack with the store as it was before the recall grew. Without a desk, `npm run replay` shows the resting path.
+**Live desk**: `worker/desk.ts` is plain TypeScript and runs in the tests as it is. `worker/index.ts` adds Cloudflare: Workers AI (Llama 3.3 70B), one Durable Object that counts, the database, and an hourly job. `scripts/seed-live.ts` fills its datapack with the store as it was before the recall grew, `scripts/seed-desk-db.ts` makes its tables, and `npm run worker` bundles it. Without a desk, `npm run replay` shows the resting path.
 
 **Tests**: `npm test` needs no server. It runs the whole flow against stand-ins, including a run stopped half way.
 
-**YugabyteDB**: set `DATABASE_URL`. [Every push](https://github.com/didrod205/who-did-we-tell/actions/workflows/yugabytedb.yml) starts a YugabyteDB container in GitHub Actions and runs the tables, the recursive query, a stop and a resume on it with 73 customers. The results have to equal those from embedded Postgres. The first try failed: two equal links came back in another order, and we fixed the query. Meko and the model are stand-ins in that test.
+**YugabyteDB**: set `DATABASE_URL`. [Every push](https://github.com/didrod205/who-did-we-tell/actions/workflows/yugabytedb.yml) starts a YugabyteDB container in GitHub Actions and runs the tables, the recursive query, a stop and a resume on it with 73 customers. The results have to equal those from embedded Postgres. The first try failed: two equal links came back in another order, and we fixed the query. Meko and the model are stand-ins in that test. The live desk's own tables, query and access rules run there too.
+
+**YugabyteDB AMP**: the live desk uses a free serverless Postgres cluster there (PostgreSQL 19). Its certificate is signed by the service's own authority, which Workers' built-in TLS does not accept, so `worker/pgsocket.ts` runs the handshake in JavaScript with [subtls](https://github.com/jawj/subtls), which its author calls a proof of concept. It accepts that one authority and that host name. We checked that a wrong authority and a wrong name are both refused. The cluster takes connections from any address, because Workers have no fixed one. It holds only made-up customers, visitors' questions about a made-up heater, and a login that can touch five tables and one function.
 
 ## How it uses Meko
 
@@ -116,9 +135,11 @@ The recorded run, with both changes, saved 260 conversation turns, and the Free 
 | Resume | Each re-check is saved to Meko before the next starts. If the run stops and Postgres loses the results, it reads them back and carries on. In the saved run 8 of 10 came back and 2 were checked again, with nothing stored twice |
 | Token usage (Cloud) | Each real model call is recorded on the trace of the turn it was for |
 | Learnings, self-learning (Cloud) | Our proposed lesson showed up in Meko's Learnings list before a person shared it. Self-learning had flagged 26 searches as short of context, and 5 of them were questions from our own Ask group. After sharing the lesson, the app replayed 3 of those 5 with `selflearning_verify` |
-| Postgres | Which answer rested on which memory. One recursive query goes from a changed fact to every person who heard it |
+| Postgres (YugabyteDB AMP on the live desk) | Which answer rested on which memory. One recursive query goes from a changed fact to every person who heard it. Row level security shows a visitor the shared rows and their own |
 
-The links live in embedded Postgres (PGlite) unless `DATABASE_URL` points somewhere else. Tested on YugabyteDB in CI. The hosted demo uses embedded Postgres: open source Meko has no Postgres of its own, and our Free Cloud account was given no connection string for the one its docs describe.
+The live desk keeps its links on YugabyteDB AMP. The saved run and `npm test` use embedded Postgres (PGlite) unless `DATABASE_URL` points somewhere else. We made our own AMP cluster because our Free Meko account was given no connection string for the database its docs describe.
+
+**Keeping visitors apart.** Meko's docs say a search covers all agents under one key, and `agent_id` only records who wrote a memory. So a visitor's facts are saved under an agent name made for that visitor, and the desk uses a hit only if the name matches and Postgres lists its id for that visitor. If the new fact does not come back from `context_search`, the desk asks `memory_search` with `run_id`, which Meko limits to that conversation. We ran two visitors at the same time on the live desk with different weeks. Neither the other's fact, week nor id showed up in the second one's three responses.
 
 Two things we changed after trying Cloud:
 
@@ -127,7 +148,7 @@ Two things we changed after trying Cloud:
 
 ## Limits
 
-- The store's notes are read by a small parser: models, one range of build weeks in one year, and what is offered. The real notices, with other date codes, serial numbers and marks, were written out as rules by hand.
+- The store's notes are read by a small parser: models, one range of build weeks in one year, and what is offered. For real notices, `src/items.ts` reads dates, months, serial numbers, VIN endings, marks and lists of models from what a customer writes. The notices themselves were turned into rules by hand.
 - A retyped copy is found, and an old range is refused, only if it states the same model and range in words the parser knows.
 - If a server refuses to remove a promoted memory, the app lists it for a person, and its own agents skip it. On Cloud it was removed.
 - The three people the story follows are in the demo set. One of them, the caller with the heater in her baby's room, was written for the demo and is not in any score.

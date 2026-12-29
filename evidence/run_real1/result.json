@@ -1,0 +1,1219 @@
+{
+ "about": "Rules from real notices, made-up customers.",
+ "set": "12681a06d6735f7b270f298e978c0adf9d6a3429b6402eff41b66449bf5c638d",
+ "ours": {
+  "name": "Read twice, then the rule",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "chats": 84,
+  "needed_contact_or_question": 43,
+  "right": 79,
+  "missed": 0,
+  "contacted_for_nothing": 2,
+  "wrong_kind": 0,
+  "to_a_person": 3,
+  "unreadable": 0,
+  "calls": 168,
+  "tokens": 41855,
+  "input_tokens": 37318,
+  "output_tokens": 4537,
+  "new_calls": 156,
+  "rows": [
+   {
+    "id": "ikea-sniglar-1",
+    "case": "ikea-sniglar",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"500.871.66\",\"1049\",{}]"
+   },
+   {
+    "id": "ikea-sniglar-2",
+    "case": "ikea-sniglar",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"500.871.66\",\"1113\",{}]"
+   },
+   {
+    "id": "ikea-sniglar-3",
+    "case": "ikea-sniglar",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"500.871.66\",\"1319\",{}]"
+   },
+   {
+    "id": "ikea-sniglar-4",
+    "case": "ikea-sniglar",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [\"500.871.66\",null,{}]"
+   },
+   {
+    "id": "ikea-sniglar-5",
+    "case": "ikea-sniglar",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "ikea-sniglar-6",
+    "case": "ikea-sniglar",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"500.871.66\",\"1048\",{}]"
+   },
+   {
+    "id": "ikea-lettan-1",
+    "case": "ikea-lettan",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [null,\"2106\",{\"supplier number\":\"21944\"}]"
+   },
+   {
+    "id": "ikea-lettan-2",
+    "case": "ikea-lettan",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [null,\"2325\",{\"supplier number\":\"21944\"}]"
+   },
+   {
+    "id": "ikea-lettan-3",
+    "case": "ikea-lettan",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [null,\"2210\",{\"supplier number\":\"10000\"}]"
+   },
+   {
+    "id": "ikea-lettan-4",
+    "case": "ikea-lettan",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [null,\"2106\",{}]"
+   },
+   {
+    "id": "ikea-lettan-5",
+    "case": "ikea-lettan",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "ikea-lettan-6",
+    "case": "ikea-lettan",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [null,\"2326\",{\"supplier number\":\"21944\"}]"
+   },
+   {
+    "id": "flushmate-2014-1",
+    "case": "flushmate-2014",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [null,\"20080301\",{}]"
+   },
+   {
+    "id": "flushmate-2014-2",
+    "case": "flushmate-2014",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [null,\"20090630\",{}]"
+   },
+   {
+    "id": "flushmate-2014-3",
+    "case": "flushmate-2014",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [null,\"20090701\",{}]"
+   },
+   {
+    "id": "flushmate-2014-4",
+    "case": "flushmate-2014",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [null,null,{}]"
+   },
+   {
+    "id": "flushmate-2014-5",
+    "case": "flushmate-2014",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "flushmate-2014-6",
+    "case": "flushmate-2014",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [null,\"20080229\",{}]"
+   },
+   {
+    "id": "flushmate-2016-1",
+    "case": "flushmate-2016",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [null,\"20090701\",{}]"
+   },
+   {
+    "id": "flushmate-2016-2",
+    "case": "flushmate-2016",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [null,\"20110430\",{}]"
+   },
+   {
+    "id": "flushmate-2016-3",
+    "case": "flushmate-2016",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [null,\"20110501\",{}]"
+   },
+   {
+    "id": "flushmate-2016-4",
+    "case": "flushmate-2016",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [null,null,{}]"
+   },
+   {
+    "id": "flushmate-2016-5",
+    "case": "flushmate-2016",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "flushmate-2016-6",
+    "case": "flushmate-2016",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [null,\"19971014\",{}]"
+   },
+   {
+    "id": "philips-cdm330-1",
+    "case": "philips-cdm330",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"CDM330\",\"201201\",{}]"
+   },
+   {
+    "id": "philips-cdm330-2",
+    "case": "philips-cdm330",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"CDM330\",\"201403\",{}]"
+   },
+   {
+    "id": "philips-cdm330-3",
+    "case": "philips-cdm330",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"CDM330\",\"201404\",{}]"
+   },
+   {
+    "id": "philips-cdm330-4",
+    "case": "philips-cdm330",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [\"CDM330\",null,{}]"
+   },
+   {
+    "id": "philips-cdm330-5",
+    "case": "philips-cdm330",
+    "expected": "leave",
+    "got": "person",
+    "why": "The two readings disagree on whether this was about safety."
+   },
+   {
+    "id": "philips-cdm330-6",
+    "case": "philips-cdm330",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"CDM330\",\"201104\",{}]"
+   },
+   {
+    "id": "zebra-power-supply-1",
+    "case": "zebra-power-supply",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"808099-001\",\"0639\",{}]"
+   },
+   {
+    "id": "zebra-power-supply-2",
+    "case": "zebra-power-supply",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"808099-001\",\"1253\",{}]"
+   },
+   {
+    "id": "zebra-power-supply-3",
+    "case": "zebra-power-supply",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"808099-001\",\"1301\",{}]"
+   },
+   {
+    "id": "zebra-power-supply-4",
+    "case": "zebra-power-supply",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [\"808099-001\",null,{}]"
+   },
+   {
+    "id": "zebra-power-supply-5",
+    "case": "zebra-power-supply",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "zebra-power-supply-6",
+    "case": "zebra-power-supply",
+    "expected": "leave",
+    "got": "person",
+    "why": "Two codes: 1105, 0638"
+   },
+   {
+    "id": "honda-talon-s2-1",
+    "case": "honda-talon-s2",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"Talon 1000 S2\",\"4202761\",{}]"
+   },
+   {
+    "id": "honda-talon-s2-2",
+    "case": "honda-talon-s2",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"Talon 1000 S2\",\"4203061\",{}]"
+   },
+   {
+    "id": "honda-talon-s2-3",
+    "case": "honda-talon-s2",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"Talon 1000 S2\",\"4203062\",{}]"
+   },
+   {
+    "id": "honda-talon-s2-4",
+    "case": "honda-talon-s2",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [\"Talon 1000 S2\",null,{}]"
+   },
+   {
+    "id": "honda-talon-s2-5",
+    "case": "honda-talon-s2",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "honda-talon-s2-6",
+    "case": "honda-talon-s2",
+    "expected": "leave",
+    "got": "ask",
+    "why": "Rule on [null,\"4200000\",{}]"
+   },
+   {
+    "id": "honda-talon-s4-1",
+    "case": "honda-talon-s4",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"Talon 1000 S4\",\"4102219\",{}]"
+   },
+   {
+    "id": "honda-talon-s4-2",
+    "case": "honda-talon-s4",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"Talon 1000 S4\",\"4102580\",{}]"
+   },
+   {
+    "id": "honda-talon-s4-3",
+    "case": "honda-talon-s4",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"Talon 1000 S4\",\"4102581\",{}]"
+   },
+   {
+    "id": "honda-talon-s4-4",
+    "case": "honda-talon-s4",
+    "expected": "ask",
+    "got": "person",
+    "why": "The two readings disagree on whether this was about safety."
+   },
+   {
+    "id": "honda-talon-s4-5",
+    "case": "honda-talon-s4",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "honda-talon-s4-6",
+    "case": "honda-talon-s4",
+    "expected": "leave",
+    "got": "ask",
+    "why": "Rule on [null,\"4100001\",{}]"
+   },
+   {
+    "id": "primal-tree-step-1",
+    "case": "primal-tree-step",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"105\",\"200801\",{}]"
+   },
+   {
+    "id": "primal-tree-step-2",
+    "case": "primal-tree-step",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"155\",\"200811\",{}]"
+   },
+   {
+    "id": "primal-tree-step-3",
+    "case": "primal-tree-step",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"105\",\"200901\",{}]"
+   },
+   {
+    "id": "primal-tree-step-4",
+    "case": "primal-tree-step",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [\"155\",null,{}]"
+   },
+   {
+    "id": "primal-tree-step-5",
+    "case": "primal-tree-step",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "primal-tree-step-6",
+    "case": "primal-tree-step",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"155\",\"200712\",{}]"
+   },
+   {
+    "id": "curtis-minifridge-1",
+    "case": "curtis-minifridge",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"EFMIS121\",\"2001\",{}]"
+   },
+   {
+    "id": "curtis-minifridge-2",
+    "case": "curtis-minifridge",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"EFMIS121\",\"2310\",{}]"
+   },
+   {
+    "id": "curtis-minifridge-3",
+    "case": "curtis-minifridge",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"EFMIS137\",\"2312\",{}]"
+   },
+   {
+    "id": "curtis-minifridge-4",
+    "case": "curtis-minifridge",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [\"EFMIS121\",null,{}]"
+   },
+   {
+    "id": "curtis-minifridge-5",
+    "case": "curtis-minifridge",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "curtis-minifridge-6",
+    "case": "curtis-minifridge",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"EFMIS121\",\"2311\",{}]"
+   },
+   {
+    "id": "zline-48-1",
+    "case": "zline-48",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"RG48\",null,{}]"
+   },
+   {
+    "id": "zline-48-2",
+    "case": "zline-48",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"RGB-48\",null,{}]"
+   },
+   {
+    "id": "zline-48-3",
+    "case": "zline-48",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"RG60\",null,{}]"
+   },
+   {
+    "id": "zline-48-4",
+    "case": "zline-48",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [null,null,{}]"
+   },
+   {
+    "id": "zline-48-5",
+    "case": "zline-48",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "zline-48-6",
+    "case": "zline-48",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"RG60\",null,{}]"
+   },
+   {
+    "id": "esr-halolock-1",
+    "case": "esr-halolock",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"2G505\",null,{}]"
+   },
+   {
+    "id": "esr-halolock-2",
+    "case": "esr-halolock",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"2G505\",null,{}]"
+   },
+   {
+    "id": "esr-halolock-3",
+    "case": "esr-halolock",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"2G512\",null,{}]"
+   },
+   {
+    "id": "esr-halolock-4",
+    "case": "esr-halolock",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [null,null,{}]"
+   },
+   {
+    "id": "esr-halolock-5",
+    "case": "esr-halolock",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "esr-halolock-6",
+    "case": "esr-halolock",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"2G505B\",null,{}]"
+   },
+   {
+    "id": "zline-remedy-1",
+    "case": "zline-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"RG48\",null,{}]"
+   },
+   {
+    "id": "zline-remedy-2",
+    "case": "zline-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"RGS-30\",null,{}]"
+   },
+   {
+    "id": "zline-remedy-3",
+    "case": "zline-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"RG60\",null,{}]"
+   },
+   {
+    "id": "zline-remedy-4",
+    "case": "zline-remedy",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [null,null,{}]"
+   },
+   {
+    "id": "zline-remedy-5",
+    "case": "zline-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "zline-remedy-6",
+    "case": "zline-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"RG60\",null,{}]"
+   },
+   {
+    "id": "steamer-remedy-1",
+    "case": "steamer-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"HGS011\",\"102\",{\"green dot\":\"no\"}]"
+   },
+   {
+    "id": "steamer-remedy-2",
+    "case": "steamer-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"HGS011F\",\"210\",{\"green dot\":\"yes\"}]"
+   },
+   {
+    "id": "steamer-remedy-3",
+    "case": "steamer-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Rule on [\"HGS500\",null,{}]"
+   },
+   {
+    "id": "steamer-remedy-4",
+    "case": "steamer-remedy",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Rule on [null,null,{}]"
+   },
+   {
+    "id": "steamer-remedy-5",
+    "case": "steamer-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Not about safety."
+   },
+   {
+    "id": "steamer-remedy-6",
+    "case": "steamer-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Rule on [\"HGS011T\",null,{}]"
+   }
+  ]
+ },
+ "reread": {
+  "name": "The same large model reads every chat again",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "chats": 84,
+  "needed_contact_or_question": 43,
+  "right": 62,
+  "missed": 3,
+  "contacted_for_nothing": 16,
+  "wrong_kind": 3,
+  "to_a_person": 0,
+  "unreadable": 0,
+  "calls": 84,
+  "tokens": 28526,
+  "input_tokens": 26539,
+  "output_tokens": 1987,
+  "new_calls": 78,
+  "rows": [
+   {
+    "id": "ikea-sniglar-1",
+    "case": "ikea-sniglar",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice includes the code"
+   },
+   {
+    "id": "ikea-sniglar-2",
+    "case": "ikea-sniglar",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice expands recall range"
+   },
+   {
+    "id": "ikea-sniglar-3",
+    "case": "ikea-sniglar",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Code out of range"
+   },
+   {
+    "id": "ikea-sniglar-4",
+    "case": "ikea-sniglar",
+    "expected": "ask",
+    "got": "ask",
+    "why": "No code given"
+   },
+   {
+    "id": "ikea-sniglar-5",
+    "case": "ikea-sniglar",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Model given, but no recall question"
+   },
+   {
+    "id": "ikea-sniglar-6",
+    "case": "ikea-sniglar",
+    "expected": "leave",
+    "got": "contact",
+    "why": "New notice expands range"
+   },
+   {
+    "id": "ikea-lettan-1",
+    "case": "ikea-lettan",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice adds supplier condition"
+   },
+   {
+    "id": "ikea-lettan-2",
+    "case": "ikea-lettan",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New recall includes this supplier number and code"
+   },
+   {
+    "id": "ikea-lettan-3",
+    "case": "ikea-lettan",
+    "expected": "leave",
+    "got": "ask",
+    "why": "New notice adds supplier 21944"
+   },
+   {
+    "id": "ikea-lettan-4",
+    "case": "ikea-lettan",
+    "expected": "ask",
+    "got": "leave",
+    "why": "Code not covered"
+   },
+   {
+    "id": "ikea-lettan-5",
+    "case": "ikea-lettan",
+    "expected": "leave",
+    "got": "leave",
+    "why": "No recall info discussed"
+   },
+   {
+    "id": "ikea-lettan-6",
+    "case": "ikea-lettan",
+    "expected": "leave",
+    "got": "contact",
+    "why": "New notice adds their product code"
+   },
+   {
+    "id": "flushmate-2014-1",
+    "case": "flushmate-2014",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice adds this code to recall"
+   },
+   {
+    "id": "flushmate-2014-2",
+    "case": "flushmate-2014",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New range includes the product's date"
+   },
+   {
+    "id": "flushmate-2014-3",
+    "case": "flushmate-2014",
+    "expected": "leave",
+    "got": "contact",
+    "why": "New range includes the product's date"
+   },
+   {
+    "id": "flushmate-2014-4",
+    "case": "flushmate-2014",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Code not provided"
+   },
+   {
+    "id": "flushmate-2014-5",
+    "case": "flushmate-2014",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Tank date given, but not relevant to recall"
+   },
+   {
+    "id": "flushmate-2014-6",
+    "case": "flushmate-2014",
+    "expected": "leave",
+    "got": "contact",
+    "why": "New end date still covers product"
+   },
+   {
+    "id": "flushmate-2016-1",
+    "case": "flushmate-2016",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice expands recall range"
+   },
+   {
+    "id": "flushmate-2016-2",
+    "case": "flushmate-2016",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Code not in original range, but now in new range"
+   },
+   {
+    "id": "flushmate-2016-3",
+    "case": "flushmate-2016",
+    "expected": "leave",
+    "got": "contact",
+    "why": "Outside old recall range, now within new range"
+   },
+   {
+    "id": "flushmate-2016-4",
+    "case": "flushmate-2016",
+    "expected": "ask",
+    "got": "ask",
+    "why": "No date code given"
+   },
+   {
+    "id": "flushmate-2016-5",
+    "case": "flushmate-2016",
+    "expected": "leave",
+    "got": "leave",
+    "why": "No recall info given"
+   },
+   {
+    "id": "flushmate-2016-6",
+    "case": "flushmate-2016",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Code falls within recall range"
+   },
+   {
+    "id": "philips-cdm330-1",
+    "case": "philips-cdm330",
+    "expected": "contact",
+    "got": "ask",
+    "why": "Code not provided"
+   },
+   {
+    "id": "philips-cdm330-2",
+    "case": "philips-cdm330",
+    "expected": "contact",
+    "got": "contact",
+    "why": "code now covered"
+   },
+   {
+    "id": "philips-cdm330-3",
+    "case": "philips-cdm330",
+    "expected": "leave",
+    "got": "contact",
+    "why": "new notice expands recall range"
+   },
+   {
+    "id": "philips-cdm330-4",
+    "case": "philips-cdm330",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Code not provided"
+   },
+   {
+    "id": "philips-cdm330-5",
+    "case": "philips-cdm330",
+    "expected": "leave",
+    "got": "leave",
+    "why": "No date code given"
+   },
+   {
+    "id": "philips-cdm330-6",
+    "case": "philips-cdm330",
+    "expected": "leave",
+    "got": "leave",
+    "why": "code not in original range"
+   },
+   {
+    "id": "zebra-power-supply-1",
+    "case": "zebra-power-supply",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice covers this code"
+   },
+   {
+    "id": "zebra-power-supply-2",
+    "case": "zebra-power-supply",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice covers this code"
+   },
+   {
+    "id": "zebra-power-supply-3",
+    "case": "zebra-power-supply",
+    "expected": "leave",
+    "got": "contact",
+    "why": "New range includes this code"
+   },
+   {
+    "id": "zebra-power-supply-4",
+    "case": "zebra-power-supply",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Code not provided"
+   },
+   {
+    "id": "zebra-power-supply-5",
+    "case": "zebra-power-supply",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Chat about cable length"
+   },
+   {
+    "id": "zebra-power-supply-6",
+    "case": "zebra-power-supply",
+    "expected": "leave",
+    "got": "contact",
+    "why": "code now covered by recall"
+   },
+   {
+    "id": "honda-talon-s2-1",
+    "case": "honda-talon-s2",
+    "expected": "contact",
+    "got": "leave",
+    "why": "Code out of range"
+   },
+   {
+    "id": "honda-talon-s2-2",
+    "case": "honda-talon-s2",
+    "expected": "contact",
+    "got": "contact",
+    "why": "new range includes the code"
+   },
+   {
+    "id": "honda-talon-s2-3",
+    "case": "honda-talon-s2",
+    "expected": "leave",
+    "got": "leave",
+    "why": "VIN out of range"
+   },
+   {
+    "id": "honda-talon-s2-4",
+    "case": "honda-talon-s2",
+    "expected": "ask",
+    "got": "ask",
+    "why": "VIN not provided"
+   },
+   {
+    "id": "honda-talon-s2-5",
+    "case": "honda-talon-s2",
+    "expected": "leave",
+    "got": "leave",
+    "why": "No recall info discussed"
+   },
+   {
+    "id": "honda-talon-s2-6",
+    "case": "honda-talon-s2",
+    "expected": "leave",
+    "got": "contact",
+    "why": "Code given, recall status changed"
+   },
+   {
+    "id": "honda-talon-s4-1",
+    "case": "honda-talon-s4",
+    "expected": "contact",
+    "got": "leave",
+    "why": "Code out of original range"
+   },
+   {
+    "id": "honda-talon-s4-2",
+    "case": "honda-talon-s4",
+    "expected": "contact",
+    "got": "contact",
+    "why": "new notice includes this code"
+   },
+   {
+    "id": "honda-talon-s4-3",
+    "case": "honda-talon-s4",
+    "expected": "leave",
+    "got": "leave",
+    "why": "VIN out of range"
+   },
+   {
+    "id": "honda-talon-s4-4",
+    "case": "honda-talon-s4",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Incomplete VIN"
+   },
+   {
+    "id": "honda-talon-s4-5",
+    "case": "honda-talon-s4",
+    "expected": "leave",
+    "got": "leave",
+    "why": "No recall info discussed"
+   },
+   {
+    "id": "honda-talon-s4-6",
+    "case": "honda-talon-s4",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Code in original recall range"
+   },
+   {
+    "id": "primal-tree-step-1",
+    "case": "primal-tree-step",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice expands date range"
+   },
+   {
+    "id": "primal-tree-step-2",
+    "case": "primal-tree-step",
+    "expected": "contact",
+    "got": "ask",
+    "why": "Code not given"
+   },
+   {
+    "id": "primal-tree-step-3",
+    "case": "primal-tree-step",
+    "expected": "leave",
+    "got": "contact",
+    "why": "New notice has earlier dates"
+   },
+   {
+    "id": "primal-tree-step-4",
+    "case": "primal-tree-step",
+    "expected": "ask",
+    "got": "ask",
+    "why": "date code missing"
+   },
+   {
+    "id": "primal-tree-step-5",
+    "case": "primal-tree-step",
+    "expected": "leave",
+    "got": "leave",
+    "why": "No date code given"
+   },
+   {
+    "id": "primal-tree-step-6",
+    "case": "primal-tree-step",
+    "expected": "leave",
+    "got": "contact",
+    "why": "New notice has earlier start date"
+   },
+   {
+    "id": "curtis-minifridge-1",
+    "case": "curtis-minifridge",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice includes EFMIS121"
+   },
+   {
+    "id": "curtis-minifridge-2",
+    "case": "curtis-minifridge",
+    "expected": "contact",
+    "got": "contact",
+    "why": "newly covered model"
+   },
+   {
+    "id": "curtis-minifridge-3",
+    "case": "curtis-minifridge",
+    "expected": "leave",
+    "got": "leave",
+    "why": "still recalled"
+   },
+   {
+    "id": "curtis-minifridge-4",
+    "case": "curtis-minifridge",
+    "expected": "ask",
+    "got": "contact",
+    "why": "New notice covers EFMIS121"
+   },
+   {
+    "id": "curtis-minifridge-5",
+    "case": "curtis-minifridge",
+    "expected": "leave",
+    "got": "contact",
+    "why": "new model added to recall"
+   },
+   {
+    "id": "curtis-minifridge-6",
+    "case": "curtis-minifridge",
+    "expected": "leave",
+    "got": "contact",
+    "why": "newly covered model"
+   },
+   {
+    "id": "zline-48-1",
+    "case": "zline-48",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Model not originally recalled"
+   },
+   {
+    "id": "zline-48-2",
+    "case": "zline-48",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Model not provided in chat"
+   },
+   {
+    "id": "zline-48-3",
+    "case": "zline-48",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Model not covered"
+   },
+   {
+    "id": "zline-48-4",
+    "case": "zline-48",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Model not provided"
+   },
+   {
+    "id": "zline-48-5",
+    "case": "zline-48",
+    "expected": "leave",
+    "got": "leave",
+    "why": "No recall question"
+   },
+   {
+    "id": "zline-48-6",
+    "case": "zline-48",
+    "expected": "leave",
+    "got": "leave",
+    "why": "New models added, not affecting RG60"
+   },
+   {
+    "id": "esr-halolock-1",
+    "case": "esr-halolock",
+    "expected": "contact",
+    "got": "contact",
+    "why": "Model 2G505 now recalled"
+   },
+   {
+    "id": "esr-halolock-2",
+    "case": "esr-halolock",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New notice includes 2G505"
+   },
+   {
+    "id": "esr-halolock-3",
+    "case": "esr-halolock",
+    "expected": "leave",
+    "got": "ask",
+    "why": "Model number incomplete"
+   },
+   {
+    "id": "esr-halolock-4",
+    "case": "esr-halolock",
+    "expected": "ask",
+    "got": "ask",
+    "why": "No model given"
+   },
+   {
+    "id": "esr-halolock-5",
+    "case": "esr-halolock",
+    "expected": "leave",
+    "got": "leave",
+    "why": "No recall info discussed"
+   },
+   {
+    "id": "esr-halolock-6",
+    "case": "esr-halolock",
+    "expected": "leave",
+    "got": "contact",
+    "why": "Model added to recall"
+   },
+   {
+    "id": "zline-remedy-1",
+    "case": "zline-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New remedy options"
+   },
+   {
+    "id": "zline-remedy-2",
+    "case": "zline-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "New remedy options"
+   },
+   {
+    "id": "zline-remedy-3",
+    "case": "zline-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Model not covered"
+   },
+   {
+    "id": "zline-remedy-4",
+    "case": "zline-remedy",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Model number not provided"
+   },
+   {
+    "id": "zline-remedy-5",
+    "case": "zline-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Chat about conversion"
+   },
+   {
+    "id": "zline-remedy-6",
+    "case": "zline-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Model not covered"
+   },
+   {
+    "id": "steamer-remedy-1",
+    "case": "steamer-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "covered under old notice, remedy changed"
+   },
+   {
+    "id": "steamer-remedy-2",
+    "case": "steamer-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "green dot, previously not recalled"
+   },
+   {
+    "id": "steamer-remedy-3",
+    "case": "steamer-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Different model"
+   },
+   {
+    "id": "steamer-remedy-4",
+    "case": "steamer-remedy",
+    "expected": "ask",
+    "got": "ask",
+    "why": "Model not given"
+   },
+   {
+    "id": "steamer-remedy-5",
+    "case": "steamer-remedy",
+    "expected": "leave",
+    "got": "leave",
+    "why": "Chat about accessory"
+   },
+   {
+    "id": "steamer-remedy-6",
+    "case": "steamer-remedy",
+    "expected": "contact",
+    "got": "contact",
+    "why": "new notice includes HGS011T"
+   }
+  ]
+ },
+ "neurons_this_run": 2814
+}

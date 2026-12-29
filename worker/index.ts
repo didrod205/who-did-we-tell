@@ -2,7 +2,10 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Meko } from '../src/meko.ts';
 import { Counter } from './limits.ts';
-import { handle, WorkersAi } from './desk.ts';
+import { Client } from 'pg';
+import { handle, sweep, WorkersAi, type Desk } from './desk.ts';
+import { asVisitor, type DeskDb } from '../src/desk-db.ts';
+import { PinnedSocket } from './pgsocket.ts';
 
 export class Meter extends DurableObject {
   c = new Counter((this as any).ctx.storage);
@@ -13,12 +16,19 @@ export class Meter extends DurableObject {
   mayRead(v: string) { return this.c.mayRead(v); }
   counts() { return this.c.counts(); }
 }
+/** One connection for each piece of work. The login can only read and write the desk's five tables. */
+const deskDb = (url: string, ca: string): DeskDb => ({ label: 'YugabyteDB AMP, serverless Postgres', async as(mark, work) {
+  const u = new URL(url); const c = new Client({ host: u.hostname, port: Number(u.port), user: u.username, password: decodeURIComponent(u.password), database: u.pathname.slice(1), stream: () => new PinnedSocket(ca) as any, connectionTimeoutMillis: 10_000, query_timeout: 15_000 });
+  c.on('error', () => {}); await c.connect(); try { return await asVisitor(c, mark, work); } finally { await c.end().catch(() => {}); }
+} });
+function desk(env: any, ctx: any): Desk {
+  const meter = env.METER.get(env.METER.idFromName('desk'));
+  const meko = new Meko('https://mcp.mekodata.ai/mcp', env.MEKO_TOKEN); meko.datapack = env.DATAPACK;
+  // Neurons per million tokens, in and out, from Cloudflare's price list (29 December 2026).
+  const llm = new WorkersAi('@cf/meta/llama-3.3-70b-instruct-fp8-fast', [26668, 204805], (m, i) => env.AI.run(m, i), (n) => meter.spend(n));
+  return { meko, llm, meter, secret: env.DESK_SECRET, origins: env.ORIGINS.split(','), seeds: JSON.parse(env.SEEDS), db: env.DATABASE_URL ? deskDb(env.DATABASE_URL, env.DATABASE_CA) : undefined, later: (p) => ctx.waitUntil(p) };
+}
 export default {
-  async fetch(req: Request, env: any, ctx: any) {
-    const meter = env.METER.get(env.METER.idFromName('desk'));
-    const meko = new Meko('https://mcp.mekodata.ai/mcp', env.MEKO_TOKEN); meko.datapack = env.DATAPACK;
-    // Neurons per million tokens, in and out, from Cloudflare's price list (29 December 2026).
-    const llm = new WorkersAi('@cf/meta/llama-3.3-70b-instruct-fp8-fast', [26668, 204805], (m, i) => env.AI.run(m, i), (n) => meter.spend(n));
-    return handle(req, { meko, llm, meter, secret: env.DESK_SECRET, origins: env.ORIGINS.split(','), seeds: JSON.parse(env.SEEDS), later: (p) => ctx.waitUntil(p) });
-  },
+  fetch: (req: Request, env: any, ctx: any) => handle(req, desk(env, ctx)),
+  async scheduled(_: any, env: any, ctx: any) { console.log('sweep', JSON.stringify(await sweep(desk(env, ctx)))); },
 };

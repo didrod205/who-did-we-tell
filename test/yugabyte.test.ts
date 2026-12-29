@@ -23,3 +23,14 @@ test('every table, the recursive query, stop and resume: the server gives what e
   const plan = await pg.q(`explain ${LINEAGE.replace('$1', "array['x']::text[]")}`); console.log(plan.map((r: any) => r['QUERY PLAN'].replace(/\(cost=[^)]*\)/, '').trimEnd()).join('\n'));
   await pg.close(); await small.close();
 });
+test('the live desk\'s tables, its one query and the rules that keep visitors apart, on the same server', { skip }, async () => {
+  const { default: pg } = await import('pg'); const { asVisitor, deskRole, TOLD } = await import('../src/desk-db.ts'); const { seedDesk } = await import('../scripts/seed-desk-db.ts');
+  const first = new pg.Client({ connectionString: url }); await first.connect(); await first.query('create database desk'); await first.end();
+  const u = new URL(url!); u.pathname = '/desk'; const c = new pg.Client({ connectionString: u.href }); await c.connect();
+  try {
+    await seedDesk((s, p) => c.query(s, p as any[]), (s) => c.query(s), { f1: 'fact' }); await c.query('create role desk_worker'); await c.query(deskRole('desk_worker')); await c.query('set role desk_worker');
+    const add = "insert into memory_node(id, owner, kind, text, agent, day) values ($1, $2, 'fact', 'x', 'x', 'x')"; await asVisitor(c, 'one', (db) => db.q(add, ['m1', 'one']));
+    assert.equal((await asVisitor(c, 'one', (db) => db.q(TOLD, ['f1']))).length, 72); assert.equal((await asVisitor(c, 'one', (db) => db.q("select 1 from memory_node where id = 'm1'"))).length, 1); assert.equal((await asVisitor(c, 'two', (db) => db.q("select 1 from memory_node where id = 'm1'"))).length, 0);
+    await assert.rejects(asVisitor(c, 'two', (db) => db.q(add, ['m2', 'one'])), /row-level security/);
+  } finally { await c.end(); }
+});

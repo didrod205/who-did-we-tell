@@ -30,7 +30,7 @@ function secondRound(s) {
 /** The real recalls, for the screen: the count, the list, and the 14 cases written out as rules. */
 export function recallData() {
   const { recalls, headline, counts, covers, source, downloaded, read_by, remedy_only } = JSON.parse(read('data/real_expansions.json'));
-  return { source, downloaded, read_by, covers, headline, counts, remedy_only, recalls, cases: JSON.parse(read('data/cpsc/rules.json')).cases };
+  return { source, downloaded, read_by, covers, headline, counts, remedy_only, recalls, cases: JSON.parse(read('data/cpsc/rules.json')).cases, measured: JSON.parse(read('data/real_measure.json')) };
 }
 const LINKS = {
   answer: ['src/engine.ts', 'const messageId = await this.meko.addTurn({ conversation, agent: agent.id'], search: ['src/engine.ts', 'const found = await this.meko.search('],
@@ -38,6 +38,7 @@ const LINKS = {
   trace: ['src/meko.ts', 'async trace('], artifact: ['src/engine.ts', "filename: `recall-notice-"], resume: ['src/engine.ts', 'const restored = await this.restore('],
   tokens: ['src/meko.ts', 'async trackTokens('], learnings: ['src/meko.ts', 'async learnings('], lineage: ['src/db.ts', 'export const LINEAGE'],
   compare: ['src/rule.ts', 'export function compare('], copies: ['src/engine.ts', 'async findCopies('], retire: ['src/engine.ts', 'async replaceFact('], approve: ['src/engine.ts', 'async reviewDraft('], withdrawn: ['src/engine.ts', 'async refuseOldFact('], lesson: ['src/engine.ts', 'async proposeLesson('], live: ['worker/desk.ts', 'async function ask('], find: ['worker/desk.ts', 'async function find('],
+  change: ['worker/desk.ts', 'async function change('], again: ['worker/desk.ts', 'async function again('], file: ['worker/desk.ts', 'async function approve('], told: ['src/desk-db.ts', 'export const TOLD'], apart: ['src/desk-db.ts', 'const OWNED'], items: ['src/items.ts', 'export async function readItem('],
 };
 export function codeLinks() {
   return Object.fromEntries(Object.entries(LINKS).map(([k, [file, text]]) => {
