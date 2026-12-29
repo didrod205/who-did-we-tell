@@ -1,0 +1,554 @@
+{
+ "cases": 73,
+ "shouldHear": 32,
+ "methods": [
+  {
+   "name": "Word search, wide: \"heater\" or \"recall\" or the model number",
+   "reached": 32,
+   "missed": [],
+   "unneeded": [
+    "t002",
+    "t004",
+    "t005",
+    "t011",
+    "t012",
+    "t013",
+    "t016",
+    "t018",
+    "t022",
+    "t023",
+    "t029",
+    "t031",
+    "t032",
+    "t034",
+    "t037",
+    "t039",
+    "t040",
+    "t041",
+    "t044",
+    "t045",
+    "t050",
+    "t055",
+    "t056",
+    "t058",
+    "t059",
+    "t060",
+    "t061",
+    "t062",
+    "t063",
+    "t064",
+    "t065",
+    "t067",
+    "t068",
+    "t072",
+    "t073"
+   ],
+   "toPerson": [],
+   "cannotTell": 0
+  },
+  {
+   "name": "Word search, narrow: model number and \"recall\"",
+   "reached": 24,
+   "missed": [
+    "t003",
+    "t008",
+    "t024",
+    "t036",
+    "t046",
+    "t047",
+    "t048",
+    "t071"
+   ],
+   "unneeded": [
+    "t005",
+    "t012",
+    "t016",
+    "t018",
+    "t022",
+    "t023",
+    "t031",
+    "t034",
+    "t037",
+    "t039",
+    "t040",
+    "t041",
+    "t050",
+    "t055",
+    "t056",
+    "t059",
+    "t063",
+    "t064",
+    "t065",
+    "t068",
+    "t072",
+    "t073"
+   ],
+   "toPerson": [],
+   "cannotTell": 0
+  },
+  {
+   "name": "Everyone whose answer was shown the old fact",
+   "reached": 32,
+   "missed": [],
+   "unneeded": [
+    "t002",
+    "t004",
+    "t005",
+    "t011",
+    "t012",
+    "t013",
+    "t016",
+    "t018",
+    "t022",
+    "t023",
+    "t029",
+    "t031",
+    "t032",
+    "t034",
+    "t037",
+    "t038",
+    "t039",
+    "t040",
+    "t041",
+    "t044",
+    "t045",
+    "t050",
+    "t051",
+    "t053",
+    "t055",
+    "t056",
+    "t058",
+    "t059",
+    "t060",
+    "t061",
+    "t063",
+    "t064",
+    "t065",
+    "t067",
+    "t068",
+    "t072",
+    "t073"
+   ],
+   "toPerson": [],
+   "cannotTell": 0
+  },
+  {
+   "name": "Who Did We Tell?",
+   "reached": 10,
+   "missed": [
+    "t006",
+    "t007",
+    "t017",
+    "t020",
+    "t021",
+    "t025",
+    "t028",
+    "t043",
+    "t052"
+   ],
+   "unneeded": [
+    "t056",
+    "t063"
+   ],
+   "toPerson": [
+    "t001",
+    "t003",
+    "t004",
+    "t008",
+    "t011",
+    "t015",
+    "t016",
+    "t022",
+    "t024",
+    "t029",
+    "t032",
+    "t034",
+    "t036",
+    "t037",
+    "t038",
+    "t042",
+    "t045",
+    "t046",
+    "t047",
+    "t048",
+    "t051",
+    "t053",
+    "t058",
+    "t060",
+    "t065",
+    "t066",
+    "t067",
+    "t068",
+    "t070",
+    "t071"
+   ],
+   "cannotTell": 12
+  }
+ ],
+ "exact": {
+  "right": 18,
+  "wrong": [
+   {
+    "session": "t001",
+    "truth": "ask",
+    "got": "needs_person",
+    "group": "never told us the model or build week"
+   },
+   {
+    "session": "t003",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "gave the build week later"
+   },
+   {
+    "session": "t004",
+    "truth": "not_dependent",
+    "got": "needs_person",
+    "group": "same words, other question"
+   },
+   {
+    "session": "t005",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t006",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t007",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t008",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "two heaters, one newly in range"
+   },
+   {
+    "session": "t011",
+    "truth": "not_dependent",
+    "got": "needs_person",
+    "group": "same words, other question"
+   },
+   {
+    "session": "t012",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "already told to stop"
+   },
+   {
+    "session": "t015",
+    "truth": "ask",
+    "got": "needs_person",
+    "group": "never told us the model or build week"
+   },
+   {
+    "session": "t016",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "already told to stop"
+   },
+   {
+    "session": "t017",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t018",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t020",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t021",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t022",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "a different model"
+   },
+   {
+    "session": "t023",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "a different model"
+   },
+   {
+    "session": "t024",
+    "truth": "ask",
+    "got": "needs_person",
+    "group": "never told us the model or build week"
+   },
+   {
+    "session": "t025",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "gave the build week later"
+   },
+   {
+    "session": "t028",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t029",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "already told to stop"
+   },
+   {
+    "session": "t031",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "already told to stop"
+   },
+   {
+    "session": "t032",
+    "truth": "not_dependent",
+    "got": "needs_person",
+    "group": "same words, other question"
+   },
+   {
+    "session": "t034",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "already told to stop"
+   },
+   {
+    "session": "t036",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t037",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "already told to stop"
+   },
+   {
+    "session": "t038",
+    "truth": "not_dependent",
+    "got": "needs_person",
+    "group": "unrelated"
+   },
+   {
+    "session": "t039",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "already told to stop"
+   },
+   {
+    "session": "t040",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "already told to stop"
+   },
+   {
+    "session": "t041",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t042",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "gave the build week later"
+   },
+   {
+    "session": "t043",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t045",
+    "truth": "not_dependent",
+    "got": "needs_person",
+    "group": "same words, other question"
+   },
+   {
+    "session": "t046",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "mentions someone else's heater"
+   },
+   {
+    "session": "t047",
+    "truth": "ask",
+    "got": "needs_person",
+    "group": "never told us the model or build week"
+   },
+   {
+    "session": "t048",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "two heaters, one newly in range"
+   },
+   {
+    "session": "t050",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t051",
+    "truth": "not_dependent",
+    "got": "needs_person",
+    "group": "unrelated"
+   },
+   {
+    "session": "t052",
+    "truth": "contact",
+    "got": "not_dependent",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t053",
+    "truth": "not_dependent",
+    "got": "needs_person",
+    "group": "unrelated"
+   },
+   {
+    "session": "t055",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t056",
+    "truth": "not_dependent",
+    "got": "ask",
+    "group": "same words, other question"
+   },
+   {
+    "session": "t058",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t059",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t060",
+    "truth": "not_dependent",
+    "got": "needs_person",
+    "group": "same words, other question"
+   },
+   {
+    "session": "t063",
+    "truth": "not_dependent",
+    "got": "ask",
+    "group": "same words, other question"
+   },
+   {
+    "session": "t064",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "a different model"
+   },
+   {
+    "session": "t065",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "mentions someone else's heater"
+   },
+   {
+    "session": "t066",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t067",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t068",
+    "truth": "no_change",
+    "got": "needs_person",
+    "group": "a different model"
+   },
+   {
+    "session": "t070",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t071",
+    "truth": "contact",
+    "got": "needs_person",
+    "group": "build week newly in range"
+   },
+   {
+    "session": "t072",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "outside both ranges"
+   },
+   {
+    "session": "t073",
+    "truth": "no_change",
+    "got": "not_dependent",
+    "group": "already told to stop"
+   }
+  ]
+ },
+ "run": {
+  "set": "../evidence/sets/set_a.json",
+  "sha256_of_cases": "6dcfeb63aae5a58dd8c321f41cbedbe7158fe031911a2cdc6de8a01c4b6a5658",
+  "model": "Qwen3-4B-Q4_K_M",
+  "usage": {
+   "calls": 153,
+   "cached": 34,
+   "inputTokens": 29155,
+   "outputTokens": 7865
+  },
+  "at": "2026-12-29T01:42:57.267Z",
+  "sheet_written_by": "model",
+  "stopped": "",
+  "after_restart": {
+   "candidates": 69,
+   "checkedNow": 0,
+   "alreadyDone": 69,
+   "restored": 69,
+   "copies": 0
+  },
+  "drafts": [
+   {
+    "draft_by": "model",
+    "n": 10
+   },
+   {
+    "draft_by": "template",
+    "n": 2
+   }
+  ]
+ }
+}

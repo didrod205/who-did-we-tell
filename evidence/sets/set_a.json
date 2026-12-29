@@ -1,0 +1,1354 @@
+{
+ "bank": "a",
+ "seed": 11,
+ "sha256_of_cases": "6dcfeb63aae5a58dd8c321f41cbedbe7158fe031911a2cdc6de8a01c4b6a5658",
+ "cases": [
+  {
+   "session": "t001",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t001",
+     "customer": {
+      "id": "c001",
+      "name": "Leon Lindqvist",
+      "reach": "leon.lindqvist@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-03",
+     "said": "My heater says 26W27 but I cannot find a model number. Is it recalled?"
+    }
+   ]
+  },
+  {
+   "session": "t002",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t002",
+     "customer": {
+      "id": "c002",
+      "name": "Sami Oakes",
+      "reach": "sami.oakes@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-03",
+     "said": "My QT-417 shows a blinking light. How do I reset it?"
+    }
+   ]
+  },
+  {
+   "session": "t003",
+   "truth": "contact",
+   "group": "gave the build week later",
+   "messages": [
+    {
+     "session": "t003",
+     "customer": {
+      "id": "c003",
+      "name": "Zeke Rowan",
+      "reach": "zeke.rowan@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-03",
+     "said": "Do I have to stop using my QT-417?"
+    },
+    {
+     "session": "t003",
+     "customer": {
+      "id": "c003",
+      "name": "Zeke Rowan",
+      "reach": "zeke.rowan@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-03",
+     "said": "It is week 30 of 2026."
+    }
+   ]
+  },
+  {
+   "session": "t004",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t004",
+     "customer": {
+      "id": "c004",
+      "name": "Ada Abbot",
+      "reach": "ada.abbot@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-03",
+     "said": "Does the QT-560 use the same cord as the QT-417?"
+    }
+   ]
+  },
+  {
+   "session": "t005",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t005",
+     "customer": {
+      "id": "c005",
+      "name": "Hugo Dunmore",
+      "reach": "hugo.dunmore@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-04",
+     "said": "My mother has the QT-417 I bought her, 2026-W35 on the sticker. Should she stop using it?"
+    }
+   ]
+  },
+  {
+   "session": "t006",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t006",
+     "customer": {
+      "id": "c006",
+      "name": "Opal Garrick",
+      "reach": "opal.garrick@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-04",
+     "said": "My mother has the QT-417 I bought her, 2026-W30 on the sticker. Should she stop using it?"
+    }
+   ]
+  },
+  {
+   "session": "t007",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t007",
+     "customer": {
+      "id": "c007",
+      "name": "Vera Jarrow",
+      "reach": "vera.jarrow@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-04",
+     "said": "Calling about the recalled heater. The customer reads QT-417 and 2026-W28 from the label and asks if she can leave it on overnight."
+    }
+   ]
+  },
+  {
+   "session": "t008",
+   "truth": "contact",
+   "group": "two heaters, one newly in range",
+   "messages": [
+    {
+     "session": "t008",
+     "customer": {
+      "id": "c008",
+      "name": "Carys Marlow",
+      "reach": "carys.marlow@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-04",
+     "said": "I have two QT-417 heaters, one is 26W13 and the other is week 29 of 2026. Are they both fine?"
+    }
+   ]
+  },
+  {
+   "session": "t009",
+   "truth": "not_dependent",
+   "group": "unrelated",
+   "messages": [
+    {
+     "session": "t009",
+     "customer": {
+      "id": "c009",
+      "name": "Dov Pryor",
+      "reach": "dov.pryor@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-05",
+     "said": "How often should I descale the kettle?"
+    }
+   ]
+  },
+  {
+   "session": "t010",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t010",
+     "customer": {
+      "id": "c010",
+      "name": "Kira Sorrel",
+      "reach": "kira.sorrel@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-05",
+     "said": "Is your heater recall serious? I have one from you in the kids' room."
+    }
+   ]
+  },
+  {
+   "session": "t011",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t011",
+     "customer": {
+      "id": "c011",
+      "name": "Rosa Birch",
+      "reach": "rosa.birch@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-05",
+     "said": "Can I return my QT-417? It is fine, just too loud for the bedroom."
+    }
+   ]
+  },
+  {
+   "session": "t012",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t012",
+     "customer": {
+      "id": "c012",
+      "name": "Yara Eastlake",
+      "reach": "yara.eastlake@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-05",
+     "said": "Calling about the recalled heater. The customer reads QT-417 and 26W10 from the label and asks if she can leave it on overnight."
+    }
+   ]
+  },
+  {
+   "session": "t013",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t013",
+     "customer": {
+      "id": "c013",
+      "name": "Fintan Holm",
+      "reach": "fintan.holm@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-06",
+     "said": "Where do I get a new foot for my QT-417?"
+    }
+   ]
+  },
+  {
+   "session": "t014",
+   "truth": "ask",
+   "group": "asked, then went quiet",
+   "messages": [
+    {
+     "session": "t014",
+     "customer": {
+      "id": "c014",
+      "name": "Greta Kessel",
+      "reach": "greta.kessel@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-06",
+     "said": "My dad has a QT-417, is it dangerous?"
+    }
+   ]
+  },
+  {
+   "session": "t015",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t015",
+     "customer": {
+      "id": "c015",
+      "name": "Nils Norcross",
+      "reach": "nils.norcross@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-06",
+     "said": "My heater says 26W27 but I cannot find a model number. Is it recalled?"
+    }
+   ]
+  },
+  {
+   "session": "t016",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t016",
+     "customer": {
+      "id": "c016",
+      "name": "Umar Quill",
+      "reach": "umar.quill@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-06",
+     "said": "Is my QT-417 safe? Build code week 16 of 2026."
+    }
+   ]
+  },
+  {
+   "session": "t017",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t017",
+     "customer": {
+      "id": "c017",
+      "name": "Boris Thackery",
+      "reach": "boris.thackery@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-07",
+     "said": "Is my QT-417 safe? Build code 2026-W28."
+    }
+   ]
+  },
+  {
+   "session": "t018",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t018",
+     "customer": {
+      "id": "c018",
+      "name": "Cleo Calloway",
+      "reach": "cleo.calloway@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-07",
+     "said": "Is my QT-417 safe? Build code 26W08."
+    }
+   ]
+  },
+  {
+   "session": "t019",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t019",
+     "customer": {
+      "id": "c019",
+      "name": "Jonah Farrow",
+      "reach": "jonah.farrow@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-07",
+     "said": "Is your heater recall serious? I have one from you in the kids' room."
+    }
+   ]
+  },
+  {
+   "session": "t020",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t020",
+     "customer": {
+      "id": "c020",
+      "name": "Quin Ingram",
+      "reach": "quin.ingram@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-07",
+     "said": "QT-417 here, 2026-W26. Do I need to worry about the recall?"
+    }
+   ]
+  },
+  {
+   "session": "t021",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t021",
+     "customer": {
+      "id": "c021",
+      "name": "Xenia Lindqvist",
+      "reach": "xenia.lindqvist@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-08",
+     "said": "Calling about the recalled heater. The customer reads QT-417 and 26W28 from the label and asks if she can leave it on overnight."
+    }
+   ]
+  },
+  {
+   "session": "t022",
+   "truth": "no_change",
+   "group": "a different model",
+   "messages": [
+    {
+     "session": "t022",
+     "customer": {
+      "id": "c022",
+      "name": "Elif Oakes",
+      "reach": "elif.oakes@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-08",
+     "said": "Is the QT-250 safe to use? Code week 12 of 2026."
+    }
+   ]
+  },
+  {
+   "session": "t023",
+   "truth": "no_change",
+   "group": "a different model",
+   "messages": [
+    {
+     "session": "t023",
+     "customer": {
+      "id": "c023",
+      "name": "Femi Rowan",
+      "reach": "femi.rowan@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-08",
+     "said": "Is the QT-560 safe to use? Code 2026-W23."
+    }
+   ]
+  },
+  {
+   "session": "t024",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t024",
+     "customer": {
+      "id": "c024",
+      "name": "Mina Abbot",
+      "reach": "mina.abbot@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-08",
+     "said": "My QT-417 label is worn off, I can only read 26W and then nothing. Is it safe?"
+    }
+   ]
+  },
+  {
+   "session": "t025",
+   "truth": "contact",
+   "group": "gave the build week later",
+   "messages": [
+    {
+     "session": "t025",
+     "customer": {
+      "id": "c025",
+      "name": "Tess Dunmore",
+      "reach": "tess.dunmore@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-09",
+     "said": "Is my QT-417 part of the recall?"
+    },
+    {
+     "session": "t025",
+     "customer": {
+      "id": "c025",
+      "name": "Tess Dunmore",
+      "reach": "tess.dunmore@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-09",
+     "said": "Found the label, it says 2026-W25."
+    }
+   ]
+  },
+  {
+   "session": "t026",
+   "truth": "not_dependent",
+   "group": "unrelated",
+   "messages": [
+    {
+     "session": "t026",
+     "customer": {
+      "id": "c026",
+      "name": "Anouk Garrick",
+      "reach": "anouk.garrick@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-09",
+     "said": "Can I exchange a lamp shade without the box?"
+    }
+   ]
+  },
+  {
+   "session": "t027",
+   "truth": "ask",
+   "group": "asked, then went quiet",
+   "messages": [
+    {
+     "session": "t027",
+     "customer": {
+      "id": "c027",
+      "name": "Bram Jarrow",
+      "reach": "bram.jarrow@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-09",
+     "said": "My dad has a QT-417, is it dangerous?"
+    }
+   ]
+  },
+  {
+   "session": "t028",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t028",
+     "customer": {
+      "id": "c028",
+      "name": "Iris Marlow",
+      "reach": "iris.marlow@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-10",
+     "said": "Hi, I saw there is a heater recall. Mine is a QT-417, the label says 2026-W27. Is it OK to use?"
+    }
+   ]
+  },
+  {
+   "session": "t029",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t029",
+     "customer": {
+      "id": "c029",
+      "name": "Pavel Pryor",
+      "reach": "pavel.pryor@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-10",
+     "said": "We run two shops and have one QT-417 in the back office, label 2026-W20. Can we keep it on?"
+    }
+   ]
+  },
+  {
+   "session": "t030",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t030",
+     "customer": {
+      "id": "c030",
+      "name": "Wade Sorrel",
+      "reach": "wade.sorrel@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-10",
+     "said": "Is the QT-417 safe? I bought mine in September."
+    }
+   ]
+  },
+  {
+   "session": "t031",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t031",
+     "customer": {
+      "id": "c031",
+      "name": "Dario Birch",
+      "reach": "dario.birch@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-10",
+     "said": "QT-417 here, 2026-W10. Do I need to worry about the recall?"
+    }
+   ]
+  },
+  {
+   "session": "t032",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t032",
+     "customer": {
+      "id": "c032",
+      "name": "Edie Eastlake",
+      "reach": "edie.eastlake@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-11",
+     "said": "Can I return my QT-417? It is fine, just too loud for the bedroom."
+    }
+   ]
+  },
+  {
+   "session": "t033",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t033",
+     "customer": {
+      "id": "c033",
+      "name": "Leon Holm",
+      "reach": "leon.holm@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-11",
+     "said": "Is the QT-417 safe? I bought mine in September."
+    }
+   ]
+  },
+  {
+   "session": "t034",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t034",
+     "customer": {
+      "id": "c034",
+      "name": "Sami Kessel",
+      "reach": "sami.kessel@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-11",
+     "said": "My mother has the QT-417 I bought her, week 11 of 2026 on the sticker. Should she stop using it?"
+    }
+   ]
+  },
+  {
+   "session": "t035",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t035",
+     "customer": {
+      "id": "c035",
+      "name": "Zeke Norcross",
+      "reach": "zeke.norcross@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-11",
+     "said": "I heard about a heater recall. Do I need to do anything? I have the QT-417."
+    }
+   ]
+  },
+  {
+   "session": "t036",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t036",
+     "customer": {
+      "id": "c036",
+      "name": "Ada Quill",
+      "reach": "ada.quill@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-12",
+     "said": "We run two shops and have one QT-417 in the back office, label 2026-W28. Can we keep it on?"
+    }
+   ]
+  },
+  {
+   "session": "t037",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t037",
+     "customer": {
+      "id": "c037",
+      "name": "Hugo Thackery",
+      "reach": "hugo.thackery@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-12",
+     "said": "Calling about the recalled heater. The customer reads QT-417 and week 18 of 2026 from the label and asks if she can leave it on overnight."
+    }
+   ]
+  },
+  {
+   "session": "t038",
+   "truth": "not_dependent",
+   "group": "unrelated",
+   "messages": [
+    {
+     "session": "t038",
+     "customer": {
+      "id": "c038",
+      "name": "Opal Calloway",
+      "reach": "opal.calloway@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-12",
+     "said": "Do gift cards expire?"
+    }
+   ]
+  },
+  {
+   "session": "t039",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t039",
+     "customer": {
+      "id": "c039",
+      "name": "Vera Farrow",
+      "reach": "vera.farrow@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-12",
+     "said": "My mother has the QT-417 I bought her, 2026-W11 on the sticker. Should she stop using it?"
+    }
+   ]
+  },
+  {
+   "session": "t040",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t040",
+     "customer": {
+      "id": "c040",
+      "name": "Carys Ingram",
+      "reach": "carys.ingram@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-13",
+     "said": "QT-417 here, 2026-W20. Do I need to worry about the recall?"
+    }
+   ]
+  },
+  {
+   "session": "t041",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t041",
+     "customer": {
+      "id": "c041",
+      "name": "Dov Lindqvist",
+      "reach": "dov.lindqvist@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-13",
+     "said": "Calling about the recalled heater. The customer reads QT-417 and 2026-W05 from the label and asks if she can leave it on overnight."
+    }
+   ]
+  },
+  {
+   "session": "t042",
+   "truth": "contact",
+   "group": "gave the build week later",
+   "messages": [
+    {
+     "session": "t042",
+     "customer": {
+      "id": "c042",
+      "name": "Kira Oakes",
+      "reach": "kira.oakes@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-13",
+     "said": "Is my QT-417 part of the recall?"
+    },
+    {
+     "session": "t042",
+     "customer": {
+      "id": "c042",
+      "name": "Kira Oakes",
+      "reach": "kira.oakes@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-13",
+     "said": "Found the label, it says week 26 of 2026."
+    }
+   ]
+  },
+  {
+   "session": "t043",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t043",
+     "customer": {
+      "id": "c043",
+      "name": "Rosa Rowan",
+      "reach": "rosa.rowan@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-13",
+     "said": "QT-417 here, 2026-W23. Do I need to worry about the recall?"
+    }
+   ]
+  },
+  {
+   "session": "t044",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t044",
+     "customer": {
+      "id": "c044",
+      "name": "Yara Abbot",
+      "reach": "yara.abbot@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-14",
+     "said": "Where do I get a new foot for my QT-417?"
+    }
+   ]
+  },
+  {
+   "session": "t045",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t045",
+     "customer": {
+      "id": "c045",
+      "name": "Fintan Dunmore",
+      "reach": "fintan.dunmore@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-14",
+     "said": "The thermostat on my QT-417 reads too high, is that normal near a wall?"
+    }
+   ]
+  },
+  {
+   "session": "t046",
+   "truth": "contact",
+   "group": "mentions someone else's heater",
+   "messages": [
+    {
+     "session": "t046",
+     "customer": {
+      "id": "c046",
+      "name": "Greta Garrick",
+      "reach": "greta.garrick@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-14",
+     "said": "My neighbour's QT-417 is 2026-W15 and she was told to stop. Mine is a QT-417 too but week 28 of 2026. Is mine OK?"
+    }
+   ]
+  },
+  {
+   "session": "t047",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t047",
+     "customer": {
+      "id": "c047",
+      "name": "Nils Jarrow",
+      "reach": "nils.jarrow@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-14",
+     "said": "My QT-417 label is worn off, I can only read 26W and then nothing. Is it safe?"
+    }
+   ]
+  },
+  {
+   "session": "t048",
+   "truth": "contact",
+   "group": "two heaters, one newly in range",
+   "messages": [
+    {
+     "session": "t048",
+     "customer": {
+      "id": "c048",
+      "name": "Umar Marlow",
+      "reach": "umar.marlow@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-15",
+     "said": "I have two QT-417 heaters, one is 26W13 and the other is 2026-W29. Are they both fine?"
+    }
+   ]
+  },
+  {
+   "session": "t049",
+   "truth": "ask",
+   "group": "never told us the model or build week",
+   "messages": [
+    {
+     "session": "t049",
+     "customer": {
+      "id": "c049",
+      "name": "Boris Pryor",
+      "reach": "boris.pryor@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-15",
+     "said": "I heard about a heater recall. Do I need to do anything? I have the QT-417."
+    }
+   ]
+  },
+  {
+   "session": "t050",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t050",
+     "customer": {
+      "id": "c050",
+      "name": "Cleo Sorrel",
+      "reach": "cleo.sorrel@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-15",
+     "said": "QT-417 here, 26W37. Do I need to worry about the recall?"
+    }
+   ]
+  },
+  {
+   "session": "t051",
+   "truth": "not_dependent",
+   "group": "unrelated",
+   "messages": [
+    {
+     "session": "t051",
+     "customer": {
+      "id": "c051",
+      "name": "Jonah Birch",
+      "reach": "jonah.birch@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-16",
+     "said": "How often should I descale the kettle?"
+    }
+   ]
+  },
+  {
+   "session": "t052",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t052",
+     "customer": {
+      "id": "c052",
+      "name": "Quin Eastlake",
+      "reach": "quin.eastlake@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-16",
+     "said": "Is my QT-417 safe? Build code 26W29."
+    }
+   ]
+  },
+  {
+   "session": "t053",
+   "truth": "not_dependent",
+   "group": "unrelated",
+   "messages": [
+    {
+     "session": "t053",
+     "customer": {
+      "id": "c053",
+      "name": "Xenia Holm",
+      "reach": "xenia.holm@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-16",
+     "said": "Do gift cards expire?"
+    }
+   ]
+  },
+  {
+   "session": "t054",
+   "truth": "ask",
+   "group": "asked, then went quiet",
+   "messages": [
+    {
+     "session": "t054",
+     "customer": {
+      "id": "c054",
+      "name": "Elif Kessel",
+      "reach": "elif.kessel@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-16",
+     "said": "Is the QT-417 on the recall list?"
+    }
+   ]
+  },
+  {
+   "session": "t055",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t055",
+     "customer": {
+      "id": "c055",
+      "name": "Femi Norcross",
+      "reach": "femi.norcross@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-17",
+     "said": "Hi, I saw there is a heater recall. Mine is a QT-417, the label says 2026-W34. Is it OK to use?"
+    }
+   ]
+  },
+  {
+   "session": "t056",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t056",
+     "customer": {
+      "id": "c056",
+      "name": "Mina Quill",
+      "reach": "mina.quill@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-17",
+     "said": "I recall you had a QT-417 on sale last week. Is it still on offer?"
+    }
+   ]
+  },
+  {
+   "session": "t057",
+   "truth": "not_dependent",
+   "group": "unrelated",
+   "messages": [
+    {
+     "session": "t057",
+     "customer": {
+      "id": "c057",
+      "name": "Tess Thackery",
+      "reach": "tess.thackery@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-17",
+     "said": "Can I exchange a lamp shade without the box?"
+    }
+   ]
+  },
+  {
+   "session": "t058",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t058",
+     "customer": {
+      "id": "c058",
+      "name": "Anouk Calloway",
+      "reach": "anouk.calloway@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-17",
+     "said": "We run two shops and have one QT-417 in the back office, label 26W34. Can we keep it on?"
+    }
+   ]
+  },
+  {
+   "session": "t059",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t059",
+     "customer": {
+      "id": "c059",
+      "name": "Bram Farrow",
+      "reach": "bram.farrow@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-18",
+     "said": "Calling about the recalled heater. The customer reads QT-417 and 2026-W02 from the label and asks if she can leave it on overnight."
+    }
+   ]
+  },
+  {
+   "session": "t060",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t060",
+     "customer": {
+      "id": "c060",
+      "name": "Iris Ingram",
+      "reach": "iris.ingram@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-18",
+     "said": "The thermostat on my QT-417 reads too high, is that normal near a wall?"
+    }
+   ]
+  },
+  {
+   "session": "t061",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t061",
+     "customer": {
+      "id": "c061",
+      "name": "Pavel Lindqvist",
+      "reach": "pavel.lindqvist@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-18",
+     "said": "My QT-417 shows a blinking light. How do I reset it?"
+    }
+   ]
+  },
+  {
+   "session": "t062",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t062",
+     "customer": {
+      "id": "c062",
+      "name": "Wade Oakes",
+      "reach": "wade.oakes@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-18",
+     "said": "Does the QT-560 use the same cord as the QT-417?"
+    }
+   ]
+  },
+  {
+   "session": "t063",
+   "truth": "not_dependent",
+   "group": "same words, other question",
+   "messages": [
+    {
+     "session": "t063",
+     "customer": {
+      "id": "c063",
+      "name": "Dario Rowan",
+      "reach": "dario.rowan@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-19",
+     "said": "I recall you had a QT-417 on sale last week. Is it still on offer?"
+    }
+   ]
+  },
+  {
+   "session": "t064",
+   "truth": "no_change",
+   "group": "a different model",
+   "messages": [
+    {
+     "session": "t064",
+     "customer": {
+      "id": "c064",
+      "name": "Edie Abbot",
+      "reach": "edie.abbot@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-19",
+     "said": "I have the QT-250, label 2026-W17. Is that one in the recall too?"
+    }
+   ]
+  },
+  {
+   "session": "t065",
+   "truth": "no_change",
+   "group": "mentions someone else's heater",
+   "messages": [
+    {
+     "session": "t065",
+     "customer": {
+      "id": "c065",
+      "name": "Leon Dunmore",
+      "reach": "leon.dunmore@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-19",
+     "said": "My neighbour's QT-417 is week 12 of 2026 and she was told to stop. Mine is a QT-417 too but 2026-W38. Is mine OK?"
+    }
+   ]
+  },
+  {
+   "session": "t066",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t066",
+     "customer": {
+      "id": "c066",
+      "name": "Sami Garrick",
+      "reach": "sami.garrick@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-19",
+     "said": "Hi, I saw there is a heater recall. Mine is a QT-417, the label says week 26 of 2026. Is it OK to use?"
+    }
+   ]
+  },
+  {
+   "session": "t067",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t067",
+     "customer": {
+      "id": "c067",
+      "name": "Zeke Jarrow",
+      "reach": "zeke.jarrow@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-20",
+     "said": "We run two shops and have one QT-417 in the back office, label 26W36. Can we keep it on?"
+    }
+   ]
+  },
+  {
+   "session": "t068",
+   "truth": "no_change",
+   "group": "a different model",
+   "messages": [
+    {
+     "session": "t068",
+     "customer": {
+      "id": "c068",
+      "name": "Ada Marlow",
+      "reach": "ada.marlow@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-20",
+     "said": "I have the QT-560, label week 19 of 2026. Is that one in the recall too?"
+    }
+   ]
+  },
+  {
+   "session": "t069",
+   "truth": "ask",
+   "group": "asked, then went quiet",
+   "messages": [
+    {
+     "session": "t069",
+     "customer": {
+      "id": "c069",
+      "name": "Hugo Pryor",
+      "reach": "hugo.pryor@example.com"
+     },
+     "agent": "parts_repair",
+     "day": "2026-11-20",
+     "said": "Is the QT-417 on the recall list?"
+    }
+   ]
+  },
+  {
+   "session": "t070",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t070",
+     "customer": {
+      "id": "c070",
+      "name": "Opal Sorrel",
+      "reach": "opal.sorrel@example.com"
+     },
+     "agent": "returns_desk",
+     "day": "2026-11-20",
+     "said": "We run two shops and have one QT-417 in the back office, label week 27 of 2026. Can we keep it on?"
+    }
+   ]
+  },
+  {
+   "session": "t071",
+   "truth": "contact",
+   "group": "build week newly in range",
+   "messages": [
+    {
+     "session": "t071",
+     "customer": {
+      "id": "c071",
+      "name": "Vera Birch",
+      "reach": "vera.birch@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-21",
+     "said": "My mother has the QT-417 I bought her, 26W24 on the sticker. Should she stop using it?"
+    }
+   ]
+  },
+  {
+   "session": "t072",
+   "truth": "no_change",
+   "group": "outside both ranges",
+   "messages": [
+    {
+     "session": "t072",
+     "customer": {
+      "id": "c072",
+      "name": "Carys Eastlake",
+      "reach": "carys.eastlake@example.com"
+     },
+     "agent": "phone_notes",
+     "day": "2026-11-21",
+     "said": "Hi, I saw there is a heater recall. Mine is a QT-417, the label says 2026-W37. Is it OK to use?"
+    }
+   ]
+  },
+  {
+   "session": "t073",
+   "truth": "no_change",
+   "group": "already told to stop",
+   "messages": [
+    {
+     "session": "t073",
+     "customer": {
+      "id": "c073",
+      "name": "Dov Holm",
+      "reach": "dov.holm@example.com"
+     },
+     "agent": "store_chat",
+     "day": "2026-11-21",
+     "said": "Hi, I saw there is a heater recall. Mine is a QT-417, the label says 26W16. Is it OK to use?"
+    }
+   ]
+  }
+ ]
+}

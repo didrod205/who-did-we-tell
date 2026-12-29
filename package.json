@@ -1,0 +1,21 @@
+{
+  "name": "who-did-we-tell",
+  "version": "0.1.0",
+  "description": "When a fact your AI agents shared changes, find the people who were already told the old one.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "cli": "node src/cli.ts",
+    "replay": "node src/cli.ts serve --replay data/saved_run.json",
+    "build": "node scripts/build-web.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "pg": "^8.13.0"
+  }
+}

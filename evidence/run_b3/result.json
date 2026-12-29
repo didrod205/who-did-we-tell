@@ -1,0 +1,184 @@
+{
+ "cases": 73,
+ "shouldHear": 32,
+ "methods": [
+  {
+   "name": "Word search, wide: \"heater\" or \"recall\" or the model number",
+   "reached": 32,
+   "missed": [],
+   "unneeded": [
+    "t001",
+    "t004",
+    "t005",
+    "t006",
+    "t007",
+    "t009",
+    "t014",
+    "t019",
+    "t020",
+    "t022",
+    "t023",
+    "t024",
+    "t025",
+    "t026",
+    "t029",
+    "t032",
+    "t033",
+    "t035",
+    "t044",
+    "t045",
+    "t046",
+    "t052",
+    "t053",
+    "t055",
+    "t056",
+    "t058",
+    "t060",
+    "t063",
+    "t064",
+    "t065",
+    "t067",
+    "t069",
+    "t070",
+    "t072",
+    "t073"
+   ],
+   "toPerson": [],
+   "cannotTell": 0
+  },
+  {
+   "name": "Word search, narrow: model number and \"recall\"",
+   "reached": 32,
+   "missed": [],
+   "unneeded": [
+    "t001",
+    "t004",
+    "t005",
+    "t009",
+    "t014",
+    "t019",
+    "t022",
+    "t023",
+    "t024",
+    "t026",
+    "t032",
+    "t035",
+    "t044",
+    "t045",
+    "t046",
+    "t052",
+    "t053",
+    "t055",
+    "t056",
+    "t060",
+    "t063",
+    "t064",
+    "t069",
+    "t070",
+    "t072"
+   ],
+   "toPerson": [],
+   "cannotTell": 0
+  },
+  {
+   "name": "Everyone whose answer was shown the old fact",
+   "reached": 32,
+   "missed": [],
+   "unneeded": [
+    "t001",
+    "t004",
+    "t005",
+    "t006",
+    "t007",
+    "t009",
+    "t014",
+    "t019",
+    "t020",
+    "t022",
+    "t023",
+    "t024",
+    "t026",
+    "t029",
+    "t032",
+    "t033",
+    "t035",
+    "t040",
+    "t044",
+    "t045",
+    "t046",
+    "t047",
+    "t052",
+    "t053",
+    "t055",
+    "t056",
+    "t058",
+    "t060",
+    "t063",
+    "t064",
+    "t066",
+    "t067",
+    "t069",
+    "t070",
+    "t072",
+    "t073"
+   ],
+   "toPerson": [],
+   "cannotTell": 0
+  },
+  {
+   "name": "Who Did We Tell?",
+   "reached": 30,
+   "missed": [],
+   "unneeded": [],
+   "toPerson": [
+    "t002",
+    "t042"
+   ],
+   "cannotTell": 12
+  }
+ ],
+ "exact": {
+  "right": 71,
+  "wrong": [
+   {
+    "session": "t002",
+    "truth": "ask",
+    "got": "needs_person",
+    "group": "never told us the model or build week"
+   },
+   {
+    "session": "t042",
+    "truth": "ask",
+    "got": "needs_person",
+    "group": "never told us the model or build week"
+   }
+  ]
+ },
+ "run": {
+  "set": "../evidence/sets/set_b.json",
+  "sha256_of_cases": "05e58401855b8f85f78bfb26453b6eaee2eb21a66a6a18668f40a23158adedd9",
+  "model": "Qwen3-4B-Q4_K_M",
+  "usage": {
+   "calls": 0,
+   "cached": 163,
+   "inputTokens": 0,
+   "outputTokens": 0
+  },
+  "at": "2026-12-29T02:16:21.493Z",
+  "sheet_written_by": "model",
+  "stopped": "Stopped on purpose after 10 answers.",
+  "after_restart": {
+   "candidates": 68,
+   "checkedNow": 58,
+   "alreadyDone": 10,
+   "restored": 10,
+   "copies": 0
+  },
+  "drafts": [
+   {
+    "draft_by": "template",
+    "n": 30
+   }
+  ]
+ }
+}
