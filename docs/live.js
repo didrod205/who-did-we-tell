@@ -7,7 +7,7 @@ import { factText, notice } from './engine/change.js';
 import { REAL_END, widened, WIDER } from './engine/notices.js';
 
 const V = new URL(import.meta.url).search;
-/** One real visit, answered by the live desk on 29 December 2026 and kept as it came back. It is shown, with that label, when the desk rests. */
+/** One real visit, answered by the live desk on 29 December 2026 and kept as it came back. The page offers it, says it is recorded, and never calls that visitor "you". */
 export const RECORDED = await (await fetch(`recorded_visit.json${V}`)).json();
 
 const DESK = /\.github\.io$/.test(location.hostname) ? 'https://who-did-we-tell.gdode2080.workers.dev' : '/desk';
@@ -25,10 +25,10 @@ export const newRule = widened;
 export const ready = async () => { try { return await (await send('/ready', {}, 6000)).json(); } catch { return { open: false, why: 'error' }; } };
 const mine = (you) => ({ conversation: you.conversation, key: you.key });
 
-/** @param saved the shared notes of the saved run, for when the desk rests */
-export async function askDesk(said, label, saved) {
-  said = cleanText(said); let why = 'error';
-  try {
+/** @param saved the shared notes of the saved run, for when the desk rests. @param closed why the desk said it is closed: then nothing is sent to it */
+export async function askDesk(said, label, saved, closed = null) {
+  said = cleanText(said); let why = closed ?? 'error';
+  if (!closed) try {
     const r = await send('/ask', { said, label }); const b = await r.json();
     if (r.status === 200 && b.live) {
       return { live: true, label, said, day: b.day, reply: b.reply, reading: b.reading, second: b.second_reading, conclusion: b.conclusion,
@@ -36,7 +36,6 @@ export async function askDesk(said, label, saved) {
     }
     why = b.why ?? 'error';
   } catch { /* offline, blocked or too slow: same as resting */ }
-  if (sameAsRecorded(said, label)) return { ...recordedYou(), why };
   const reading = oneMachine(readByWords(said), said); const a = answerLive(said, reading, saved);
   const notes = saved.map((n, i) => ({ s: `S${i + 1}`, id: n.id, kind: n.kind, shown: true, applied: n.id === a.applied, text: n.text }));
   return { live: false, why, label, said, day: STORY.asked, own: ifYouOwnOne([...reading.units, label]), reply: a.reply, reading, second: reading, conclusion: a.conclusion, notes: notes.filter((n) => n.applied || parseRule(n.text)) };
@@ -67,7 +66,6 @@ export const nextLive = (you) => call('/next', you);
 export const approveLive = (you) => call('/approve', you, { approved: true });
 
 // ---------- the recorded visit ----------
-const sameAsRecorded = (said, label) => cleanText(said) === RECORDED.ask.said && label.model === RECORDED.label.model && label.code === RECORDED.label.code;
 export function recordedYou() {
   const b = RECORDED.ask;
   return { live: false, recorded: true, label: RECORDED.label, said: b.said, day: b.day, own: b.if_you_own_one, reply: b.reply, reading: b.reading, second: b.second_reading, conclusion: b.conclusion, notes: b.notes, setAside: b.set_aside, conversation: b.conversation, message: b.message };

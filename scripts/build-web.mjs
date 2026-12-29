@@ -19,7 +19,7 @@ export function webData() {
   for (const p of people) traces[p.id] = (s.traces[p.id] ?? []).map(({ tool, agent, ok, memories, knowledge }) => ({ tool, agent, ok, memories, knowledge }));
   return { label: s.label, recorded_at: s.recorded_at, meko: s.meko, database: s.database, model: s.model, leads: s.leads, change: end.changes[0], restart: s.restart, replaced: s.replaced, token_records: s.meko_extras.token_records_on_traces,
     people: people.map(slim), verdicts: end.verdicts, memories: end.memories, stories, traces, texts, after: end.answers.filter((a) => a.id.startsWith('after')).map(slim), report: s.report,
-    withdrawn: end.memories.find((m) => m.kind === 'withdrawn'), refusals: s.stages.returned.refusals, against_key: s.against_key, next: { ...s.next, old_fact_tries: undefined }, learning: s.learning, heater: JSON.parse(read('data/heater_test.json')), told_sql: read('src/desk-db.ts').match(/export const TOLD = `\n([\s\S]*?)`;/)[1] };
+    withdrawn: end.memories.find((m) => m.kind === 'withdrawn'), refusals: s.stages.returned.refusals, against_key: s.against_key, next: { ...s.next, old_fact_tries: undefined }, learning: s.learning, told_sql: read('src/desk-db.ts').match(/export const TOLD = `\n([\s\S]*?)`;/)[1] };
 }
 /** The real recalls, for the screen: the count, the list, and the 14 cases written out as rules. */
 export function recallData() {

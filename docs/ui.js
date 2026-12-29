@@ -1,5 +1,5 @@
 // Shared by every page of the demo: the saved run, small helpers, and the words and marks used for each group.
-import { codeAt, codeLabel } from './engine/rule.js';
+import { codeAt, codeLabel, modelsOf, parseRule, parseWithdrawn, rangeText, rowOf } from './engine/rule.js';
 import { WIDER } from './engine/notices.js';
 const V = new URL(import.meta.url).search; // the build puts a version here, so a new release never meets old files
 
@@ -13,6 +13,14 @@ export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 /** A stored note on one line, without its heading. */
 export const note = (t) => esc(String(t ?? '').replace(/^(Section:|#) /, '').replace(/\s+/g, ' '));
+/** A note that holds a recall table, in at most four lines. The table itself folds away. Any other note is shown as it is. */
+export function brief(text, model = null, remedy = true) {
+  const gone = parseWithdrawn(String(text ?? '')), rule = gone?.rule ?? parseRule(String(text ?? '')); if (!rule) return `<p>${note(text)}</p>`;
+  const row = rowOf(rule, model); const name = rule.whatIf ? 'A what-if range, not a real notice' : rule.notice === '18-013' ? 'Recall 16-003, as expanded by 18-013' : `Recall ${rule.notice} on its own`;
+  return `<div class="brief"><p><b>${gone ? `Withdrawn: ${name[0].toLowerCase()}${name.slice(1)}` : name}</b></p><p>${row ? `${esc(model)}: ${rangeText(row)}` : model ? `${esc(model)}: not in this table` : `${modelsOf(rule).length} kinds of model, each with a range of serial codes`}</p>
+    ${gone ? '<p>No agent may use it or save it again.</p>' : `${remedy && /power cord can overheat/i.test(text) ? '<p>Why: the power cord can overheat, a fire hazard.</p>' : ''}${remedy && /free inspection and repair/i.test(text) ? '<p>For one in the recall: stop using it, and contact the manufacturer for a free inspection and repair.</p>' : ''}`}
+    <details><summary>The full note</summary><p>${note(text)}</p></details></div>`;
+}
 export const code = (k, text) => `<a href="${REPO}/blob/main/${D.code[k]}">${text}</a>`;
 
 export const MONTHS = 'January February March April May June July August September October November December'.split(' ');

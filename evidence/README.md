@@ -12,7 +12,7 @@ Claude wrote the customers, the right answers and the app. Each set was written 
 
 | run_b4, run_c4 | Again with version 2. Our numbers did not move. Adds the comparison where the same model reads every chat again. Saved model replies were used again where the question was the same | 0 / 0 | 0 / 0 | 2 / 7 | 71 / 66 |
 
-The table in the main README adds run_b4 and run_c4. In the reading-again comparison, `reread` in each result lists every wrong case (42 and 40 of 73 matched the written answer), and `model_use` counts the calls and tokens.
+The table under "An earlier test" below adds run_b4 and run_c4. In the reading-again comparison, `reread` in each result lists every wrong case (42 and 40 of 73 matched the written answer), and `model_use` counts the calls and tokens.
 
 **run_real1** uses the rules of 14 real recall changes with 84 made-up chats (`sets/set_real.json`). `ours` and `reread` list every chat with the result and the reason. It is the first and only full run. A trial of the first six chats came just before it, and nothing was changed after either.
 
@@ -21,3 +21,33 @@ The table in the main README adds run_b4 and run_c4. In the reading-again compar
 What went wrong in run_a1: the notice document still held the old range, so the old fact had not really been taken away. The model was also asked to copy build weeks, which it did badly. Code does that now.
 
 Each folder has `result.json` (scores and the ids behind them) and `state.json` (every answer, receipt and result). All of the sets here are about a made-up heater or the 14 real cases, from before the demo moved to the real dishwasher recall. The saved run in `../data` is a separate set of 74 people about that recall, with its own answer key.
+
+## An earlier test: a made-up heater, a small model
+
+Two test sets of 73 made-up customers each. The customers and the right answer for each were written and hashed before any run. A first set was used to fix the app and is not counted here. In each set, 32 people should hear from the store.
+
+| | Should hear, not reached | Contacted for nothing | Handed to a person |
+|---|---:|---:|---:|
+| Search the chats for "heater", "recall" or the model number | 0 of 64 | 68 | |
+| Search for the model number and "recall" | 0 of 64 | 50 | |
+| Everyone whose answer was shown the old fact | 0 of 64 | 74 | |
+| The same model reads every chat again with both notices | 13 of 64 | 43 | |
+| **Who Did We Tell?** | **0 of 64** | **0** | **9** |
+
+- Of the 64, 57 were found directly. The other 7 are among the 9 handed to a person, because the two readings disagreed.
+- 24 of the 57 are "ask", not "contact". A word search cannot tell those apart.
+- Word search misses nobody here. Its cost is the extra messages, and that it cannot say what to write.
+- Reading every chat again used the same small model (Qwen3-4B) and one prompt, written once and not tuned. For a large model, see [the test on real rules](../docs/details.md#14-real-recalls-as-rules). It took 146 model calls and 62,111 tokens over the two sets. Our second check took 138 calls and 41,936 tokens, after the receipts were already there.
+
+**Does the lesson help?** After the first change, 40 more made-up customers write in, and then the range moves again. Same customers, with and without the shared lesson:
+
+| At the second change | Lesson not shared | Lesson shared |
+|---|---:|---:|
+| Left under Ask | 13 | **3** |
+| Contact | 6 | 10 |
+| Leave alone | 16 | 22 |
+| Handed to a person | 5 | 5 |
+
+- 14 of the 40 left something out. We decided before the run that 10 of them would write back if asked, so the size of the drop rests on that assumption. What the run shows is that the desks asked 13 of those 14.
+- It also asked 4 people for a build week they had already given. All four used the same sentence, "Checking for my aunt", and the model took the week for someone else's. The second reading disagreed, so all four went to a person.
+- We wrote both the customers and the app, so real chats will be messier. One made-up product, English only.
