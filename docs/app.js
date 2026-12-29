@@ -228,7 +228,7 @@ function change() {
 }
 function worked(run) {
   const next = !me ? 'See who we told' : rec() ? 'See what the visitor had been told' : 'See what we told you';
-  return `${run.recorded ? '' : run.live ? `<p class="tag"><b>Live, done just now</b> <span>Meko Cloud holds the new range. ${esc(run.sql.ran_on[0].toUpperCase() + run.sql.ran_on.slice(1))} found the people.</span></p>` : hereNote(run)}
+  return `${run.recorded ? '' : run.live ? `<p class="tag"><b>Live, done just now</b> <span>Meko Cloud holds the new range. The people were found in ${esc(run.sql.ran_on)}.</span></p>` : hereNote(run)}
   <ol class="did">${run.live ? liveLines(stepsOf(run)) : hereLines(run)}</ol>
   <div class="go"><a class="btn" href="#told">${next}</a>${run.live ? '' : '<button type="button" class="linkish" id="undo">Try another end</button>'}</div>`;
 }

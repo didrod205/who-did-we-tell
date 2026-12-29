@@ -6,6 +6,7 @@
 
 <!-- VIDEO -->
 
+[![A visit: ask about a dishwasher, the recall grows, get found, and see the next desk answer](assets/demo.gif)](https://didrod205.github.io/who-did-we-tell/)
 
 On 1 October 2015 a real US recall covered about 149,000 dishwashers. A store's AI agent told people outside it "not in the recall", and that was right. 750 days later the recall grew by about 408,000. Fixing the agents' shared memory takes one edit. It does not reach the people who already have an answer.
 
