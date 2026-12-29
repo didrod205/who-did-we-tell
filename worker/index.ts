@@ -10,7 +10,7 @@ import { PinnedSocket } from './pgsocket.ts';
 export class Meter extends DurableObject {
   c = new Counter((this as any).ctx.storage);
   take(v: string, free?: boolean) { return this.c.take(v, free); }
-  giveBack(v: string) { return this.c.giveBack(v); }
+  giveBack(v: string, free?: boolean) { return this.c.giveBack(v, free); }
   spend(n: number) { return this.c.spend(n); }
   secondLook() { return this.c.secondLook(); }
   mayRead(v: string) { return this.c.mayRead(v); }

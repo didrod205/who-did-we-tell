@@ -15,27 +15,27 @@ export class Counter {
   private day() { return this.now().toISOString().slice(0, 10); }
   private judging() { const d = this.day(); return d >= this.l.from && d <= this.l.to; }
   private async n(k: string) { return await this.s.get(k) ?? 0; }
-  /** `free` is for the owner's own checks: no limit per visitor, but the same day and total limits. */
+  /** `free` is for the owner's own checks: they do not use up the address's visits, but the same day and total limits. */
   async take(visitor: string, free = false): Promise<Turn> {
-    const day = this.day(), j = this.judging(); const kv = `ip:${day}:${visitor}`, kd = `visitors:${day}`, kt = j ? 'visitors:judging' : 'visitors:other';
+    const day = this.day(), j = this.judging(); const kv = `ip:${day}:ask:${visitor}`, kd = `visitors:${day}`, kt = j ? 'visitors:judging' : 'visitors:other';
     const [mine, today, pot, neurons] = [await this.n(kv), await this.n(kd), await this.n(kt), await this.n(`ai:${day}`)];
     const each = j ? this.l.perVisitor : this.l.perVisitorBefore; if (!free && mine >= each) return { ok: false, why: 'you' };
     if (pot >= (j ? this.l.judgingPot : this.l.otherPot)) return { ok: false, why: 'total' };
     if (today >= (j ? this.l.judgingDay : this.l.otherDay) || neurons >= this.l.neuronsDay) return { ok: false, why: 'today' };
-    await this.s.put(kv, mine + 1); await this.s.put(kd, today + 1); await this.s.put(kt, pot + 1);
+    if (!free) await this.s.put(kv, mine + 1); await this.s.put(kd, today + 1); await this.s.put(kt, pot + 1);
     if (today === 0) await this.forget(day);
     return { ok: true, left: Math.max(0, each - mine - 1) };
   }
   /** Would the next question be taken? Nothing is counted. The page asks this before it promises a live answer. */
   async ready(visitor: string): Promise<{ open: boolean; why?: string; left?: number }> {
-    const day = this.day(), j = this.judging(), each = j ? this.l.perVisitor : this.l.perVisitorBefore, mine = await this.n(`ip:${day}:${visitor}`);
+    const day = this.day(), j = this.judging(), each = j ? this.l.perVisitor : this.l.perVisitorBefore, mine = await this.n(`ip:${day}:ask:${visitor}`);
     if (mine >= each) return { open: false, why: 'you' };
     if (await this.n(j ? 'visitors:judging' : 'visitors:other') >= (j ? this.l.judgingPot : this.l.otherPot)) return { open: false, why: 'total' };
     if (await this.n(`visitors:${day}`) >= (j ? this.l.judgingDay : this.l.otherDay) || await this.n(`ai:${day}`) >= this.l.neuronsDay) return { open: false, why: 'today' };
     return { open: true, left: each - mine };
   }
   /** Nothing was saved in Meko, so nothing was used. */
-  async giveBack(visitor: string) { const day = this.day(); for (const k of [`ip:${day}:${visitor}`, `visitors:${day}`, this.judging() ? 'visitors:judging' : 'visitors:other']) await this.s.put(k, Math.max(0, await this.n(k) - 1)); }
+  async giveBack(visitor: string, free = false) { const day = this.day(); for (const k of [...(free ? [] : [`ip:${day}:ask:${visitor}`]), `visitors:${day}`, this.judging() ? 'visitors:judging' : 'visitors:other']) await this.s.put(k, Math.max(0, await this.n(k) - 1)); }
   async spend(neurons: number) { const k = `ai:${this.day()}`; await this.s.put(k, await this.n(k) + neurons); }
   async secondLook() { const n = await this.n('looks'); if (n >= this.l.secondLooks) return false; await this.s.put('looks', n + 1); return true; }
   async mayRead(visitor: string) { const k = `ip:${this.day()}:read:${visitor}`; const n = await this.n(k); if (n >= this.l.readsDay) return false; await this.s.put(k, n + 1); return true; }

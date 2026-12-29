@@ -10,7 +10,7 @@ import { checkAgain, count, factText, notice, statesOld, widened, type Checked, 
 import { LEFT, TOLD, type DeskDb, type Rows } from '../src/desk-db.ts';
 import type { Turn } from './limits.ts';
 
-export interface Meter { take(visitor: string, free?: boolean): Promise<Turn>; giveBack(visitor: string): Promise<void>; secondLook(): Promise<boolean>; mayRead(visitor: string): Promise<boolean>; ready(visitor: string): Promise<object>; counts(): Promise<object> }
+export interface Meter { take(visitor: string, free?: boolean): Promise<Turn>; giveBack(visitor: string, free?: boolean): Promise<void>; secondLook(): Promise<boolean>; mayRead(visitor: string): Promise<boolean>; ready(visitor: string): Promise<object>; counts(): Promise<object> }
 export type Desk = {
   meko: ContextLayer; llm: Llm; meter: Meter; secret: string; origins: string[];
   /** The only memories and documents an answer may use: id to kind. Anything else, such as notes Meko made from other visitors, is left out. */
@@ -100,7 +100,7 @@ async function ask(b: any, d: Desk, visitor: string, owner: boolean, origin: str
     d.later ? d.later(link) : await link;
     return reply(200, { live: true, day, asked_at: receipt.asked_at, said, reply: a.reply, if_you_own_one: ifYouOwnOne([...first.units, ...(second?.units ?? []), { model, code }]), reading: first, second_reading: second, conclusion: a.conclusion, notes: received.map((r) => ({ ...r, text: notes.find((n) => n.id === r.id)!.text })), set_aside: dropped, conversation, message, key: mac(d.secret, conversation), model: d.llm.name, left: turn.left }, origin);
   } catch (e) {
-    if (!saving) await d.meter.giveBack(visitor);
+    if (!saving) await d.meter.giveBack(visitor, owner);
     console.log('live desk:', String((e as Error).message).slice(0, 200));
     return reply(503, { resting: true, why: 'error' }, origin);
   }

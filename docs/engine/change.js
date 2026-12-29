@@ -16,7 +16,8 @@ const LAST = 'The power cord can overheat, a fire hazard. The notice says to sto
 const OTHERS = 'Models that begin with 630 go by another kind of serial number: send those customers to the notice.';
 /** The shared fact, as an agent wrote it down from the notice. */
 export const factText = (r      ) => r.notice === FIRST.number ? `Dishwasher recall 16-003, CPSC notice of October 1, 2015. It covers ${tableText(r)}. ${LAST} ${OTHERS}`
-  : `${r.whatIf ? 'What-if, not a real notice. ' : ''}Dishwasher recall 18-013, CPSC notice of October 20, 2017, expands recall 16-003. Together they cover ${tableText(r)}. ${LAST} ${OTHERS}`;
+  : r.whatIf ? `What-if, not a real notice. A visitor moved the end of dishwasher recall 18-013, which expands 16-003, to see who it would touch. With that end the two cover ${tableText(r)}. ${LAST} ${OTHERS}`
+  : `Dishwasher recall 18-013, CPSC notice of October 20, 2017, expands recall 16-003. Together they cover ${tableText(r)}. ${LAST} ${OTHERS}`;
 export const OLD_FACT = factText(RULE_2015), NEW_FACT = factText(widened('9501'));
 const longDay = (d        ) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
 
