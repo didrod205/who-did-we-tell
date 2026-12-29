@@ -1,7 +1,7 @@
 // "Try it on your own chats". Everything a visitor puts in stays in this tab's memory: it is not written to storage, and only the chats code is unsure about go to the model, with phone numbers and mail addresses hidden.
 import { $, $$, esc, day, mark, GROUPS } from './ui.js';
 import { post } from './live.js';
-import { chatsFrom, chatsFromText, checkReading, findNumbers, guessRoles, isStore, MAX_CHAT_CHARS, MAX_CHATS, MAX_LINES, readNotice, readPlain, readRows, readTable, resultsCsv, rowsText, settle } from './engine/own.js';
+import { chatsFrom, chatsFromText, checkReading, findNumbers, guessRoles, isStore, markAt, MAX_CHAT_CHARS, MAX_CHATS, MAX_LINES, readNotice, readPlain, readRows, readTable, resultsCsv, rowsText, settle } from './engine/own.js';
 const V = new URL(import.meta.url).search; const get = (f) => fetch(`${f}${V}`).then((r) => r.json());
 const blank = () => ({ text: '', name: '', table: null, roles: [], store: new Set(), dayFirst: false, kind: 'products', product: '', before: '', after: '', nb: '30', na: '60', from: 'delivery', changed: '', todo: '', filled: false, checked: false, local: false, sample: false, results: null, left: 0, note: '' });
 let S = blank(), run = 0;
@@ -99,7 +99,7 @@ async function start(main) {
   }));
   if (id !== run || !location.hash.startsWith('#own')) return; if (S.usedKept) S.note = `${S.note} For this example the page used the model's answers from 29 December 2026.`; show(); page(main); scrollTo(0, 0); stampNow(); const h = $('h1', main); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true });
 }
-const quote = (q) => { const i = q.mark ? q.text.indexOf(q.mark) : -1; return `<dt>${q.who === 'store' ? 'Store' : 'Customer'}</dt><dd>${i < 0 ? `<mark>${esc(q.text)}</mark>` : `${esc(q.text.slice(0, i))}<mark>${esc(q.mark)}</mark>${esc(q.text.slice(i + q.mark.length))}`}</dd>`; };
+const quote = (q) => { const i = q.mark ? markAt(q.text, q.mark) : -1; return `<dt>${q.who === 'store' ? 'Store' : 'Customer'}</dt><dd>${i < 0 ? `<mark>${esc(q.text)}</mark>` : `${esc(q.text.slice(0, i))}<mark>${esc(q.mark)}</mark>${esc(q.text.slice(i + q.mark.length))}`}</dd>`; };
 function person(r, n) {
   return `<li class="one ${r.group}"><header>${mark(r.group)}<h3>${esc(r.chat.id)}</h3><span class="small">${r.chat.day ? day(r.chat.day) : 'no date'}, read by ${r.by === 'nobody' ? 'nobody yet' : r.by === 'code' ? 'code' : 'the model'}</span></header>
     ${r.findings.map((f, i) => `<div class="find">${r.findings.length > 1 ? `<p class="small"><b>${GROUPS[f.group][0]}</b></p>` : ''}<dl class="says">${f.quotes.map(quote).join('')}</dl>

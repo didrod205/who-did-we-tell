@@ -220,6 +220,9 @@ export function checkReading(chat: Chat, f: Fact, r: OwnReading, nums: Num[]): O
   return r;
 }
 
+/** Where a number stands in a line. 2G505 is not the front of 2G505B. */
+export function markAt(text: string, mark: string) { const m = new RegExp(`(?<![\\w-])${safe(mark)}(?![\\w])`).exec(text); return m ? m.index : text.indexOf(mark); }
+
 // ---------- the rule ----------
 const TOLD: Record<Told, string> = { in: 'It is in the recall', out: 'It is not in the recall', unsure: 'Which units are in it', none: '' };
 const NOW = { covered: 'In the recall now', not_covered: 'Not in the recall', cannot_tell: 'Cannot be told from the chat' };
@@ -255,7 +258,7 @@ export function settle(chat: Chat, f: Fact, r: OwnReading | null, by: Result['by
   const line = (n: number): Quote[] => (chat.lines[n] ? [{ line: n, who: chat.lines[n].who, text: chat.lines[n].text, mark: null }] : []); const person = (w: string, quotes: Quote[]): Result => ({ chat, group: 'person', by, findings: [{ group: 'person', now: 'Not worked out', why: w, quotes, draft: null, told: '' }] });
   if (!r) return person(why || 'Nobody has read this chat yet.', line(first(chat))); if (r.doubt) return person(r.doubt, [...line(r.asked), ...r.items.flatMap((i) => (i.toldLine === null || i.toldLine === r.asked ? [] : line(i.toldLine)))]);
   if (!r.about) return { chat, group: 'leave', by, findings: [{ group: 'leave', now: 'Nothing to work out', why: 'They asked about something else.', quotes: line(r.asked), draft: null, told: '' }] };
-  const findings = (r.items.length ? r.items : [{ model: null, code: null, told: 'none', toldLine: null } as ItemRead]).map((i) => item(chat, f, i)); for (const x of findings) if (!x.quotes.length) x.quotes = line(r.asked);
+  const findings = (r.items.length ? r.items : [{ model: null, code: null, told: 'none', toldLine: null } as ItemRead]).map((i) => item(chat, f, i)).sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group)); for (const x of findings) if (!x.quotes.length) x.quotes = line(r.asked);
   return { chat, by, findings, group: ORDER.find((g) => findings.some((x) => x.group === g))! };
 }
 /** For a spreadsheet. A cell that a spreadsheet would run as a formula is made plain text. */

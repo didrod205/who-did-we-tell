@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { chatsFrom, chatsFromText, checkReading, covers, findNumbers, guessRoles, hide, readNotice, readPlain, readRows, readTable, resultsCsv, settle, tells, type Chat, type Fact, type Table } from '../src/own.ts';
+import { chatsFrom, chatsFromText, checkReading, covers, findNumbers, guessRoles, hide, markAt, readNotice, readPlain, readRows, readTable, resultsCsv, settle, tells, type Chat, type Fact, type Table } from '../src/own.ts';
 import { readOwn } from '../src/own-read.ts';
 import { handle, type Desk } from '../worker/desk.ts';
 import { Counter, LIMITS } from '../worker/limits.ts';
@@ -76,3 +76,4 @@ test('the shares of the model: per address, per day, and never the desk\'s', asy
   for (const bad of [[], Array(7).fill(pasted), [{}], [{ ...pasted, numbers: [{ kind: 'model', value: 'x', raw: 'not there', line: 0 }] }], [{ lines: [{ who: 'customer', text: 'x'.repeat(3001) }], numbers: [] }]]) assert.equal((await t.read(bad)).status, 400);
 });
 test('a days question asks only about days', async () => { const t = desk(() => ({ about: true, asked_line: '1', date_1: 'start', answer: 'gave_limit', answer_line: '2' })); const r = await readOwn({ name: 'x', usage: {} as any, ask: async (a) => { t.heard.push(a); return JSON.stringify({ about: true, asked_line: '1', date_1: 'other', answer: 'gave_limit', answer_line: '2' }); } }, { kind: 'days', from: 'delivery', product: '', lines: [{ who: 'customer', text: 'ordered on 2 jan' }, { who: 'store', text: '30 days' }], numbers: [{ kind: 'date', value: '2026-01-02', raw: '2 jan', line: 0 }] }); assert.deepEqual(r.items, [{ model: null, code: null, told: 'unsure', toldLine: 1 }]); });
+test('the marked number is the right one', () => { assert.equal(markAt('her 2G505B, my 2G505', '2G505'), 15); });
