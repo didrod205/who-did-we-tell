@@ -205,7 +205,7 @@ export class Engine {
     const rows = await this.db.q(`select distinct on (a.day, a.id) a.*, l.generation, l.via
       from answer a join answer_source s on s.answer=a.id and s.shown
       join json_to_recordset($1::json) as l(id text, generation int, via text) on l.id = s.source
-      where a.is_last order by a.day, a.id, s.applied desc, l.generation`, [JSON.stringify(line)]);
+      where a.is_last order by a.day, a.id, s.applied desc, l.generation, s.rank`, [JSON.stringify(line)]);
     return { line, copies, docs, rows };
   }
   /** Check every answer again. Each result is saved to Meko before the next one starts, so a stopped run picks up where it was. */
