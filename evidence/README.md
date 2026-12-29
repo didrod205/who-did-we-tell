@@ -22,6 +22,20 @@ What went wrong in run_a1: the notice document still held the old range, so the 
 
 Each folder has `result.json` (scores and the ids behind them) and `state.json` (every answer, receipt and result). All of the sets here are about a made-up heater or the 14 real cases, from before the demo moved to the real dishwasher recall. The saved run in `../data` is a separate set of 74 people about that recall, with its own answer key.
 
+## Rough chats, for "Your own chats"
+
+| Run | Set | Right | Should hear, left alone | Contacted for nothing | Handed to a person |
+|---|---|---:|---:|---:|---:|
+| run_own1 | `set_own_rough.json`, 30 chats by Claude, first run | 30 of 30 | 0 of 20 | 0 | 1, rightly |
+| run_own2 | `set_own_written.json`, 20 chats by Mistral Small 3.1, first run | 15 of 20 | 0 of 12 | 0 | 3 |
+| run_own2b | The same 20 after four fixes. Not a fresh test | 19 of 20 | 0 of 12 | 0 | 1 |
+
+- Claude wrote the first set and also the code that reads it, so 30 of 30 says little. In the second set Claude wrote one line about each chat and the right result. Another model wrote every word, and none was changed or left out.
+- In the first run of the second set, three chats went to a person who was not needed and two customers would have got a question in place of a message.
+- One of the four fixes was a real fault: "not safe to use" was read as "safe to use". The others: 5 typed for S in a model, "on the 9th" without a month, and one store line about two models.
+- The first set was started once before, while the new version was still spreading. It stopped with an error before any result was shown.
+- Every result has the chat, the lines it rests on and what the model answered. Model: Llama 3.3 70B on Workers AI, one reading for each chat code was unsure about. `node scripts/measure-own.ts set_own_rough out.json` runs it again.
+
 ## An earlier test: a made-up heater, a small model
 
 Two test sets of 73 made-up customers each. The customers and the right answer for each were written and hashed before any run. A first set was used to fix the app and is not counted here. In each set, 32 people should hear from the store.

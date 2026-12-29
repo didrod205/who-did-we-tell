@@ -16,6 +16,8 @@ export class Meter extends DurableObject {
   mayRead(v: string) { return this.c.mayRead(v); }
   counts() { return this.c.counts(); }
   ready(v: string) { return this.c.ready(v); }
+  ownTake(v: string, n: number) { return this.c.ownTake(v, n); }
+  spendOwn(n: number) { return this.c.spendOwn(n); }
 }
 /** One connection for each piece of work. The login can only read and write the desk's five tables. */
 const deskDb = (url: string, ca: string): DeskDb => ({ label: 'YugabyteDB AMP, serverless Postgres', async as(mark, work) {
@@ -28,8 +30,8 @@ function desk(env: any, ctx: any): Desk {
   const meter = env.METER.get(env.METER.idFromName('desk'));
   const meko = new Meko('https://mcp.mekodata.ai/mcp', env.MEKO_TOKEN); meko.datapack = env.DATAPACK;
   // Neurons per million tokens, in and out, from Cloudflare's price list (29 December 2026).
-  const llm = new WorkersAi('@cf/meta/llama-3.3-70b-instruct-fp8-fast', [26668, 204805], (m, i) => env.AI.run(m, i), (n) => meter.spend(n));
-  return { meko, llm, meter, secret: env.DESK_SECRET, origins: env.ORIGINS.split(','), seeds: JSON.parse(env.SEEDS), prompt: env.TEST_PROMPT || undefined, db: env.DATABASE_URL ? deskDb(env.DATABASE_URL, env.DATABASE_CA) : undefined, later: (p) => ctx.waitUntil(p) };
+  const model = (spend: (n: number) => Promise<unknown>) => new WorkersAi('@cf/meta/llama-3.3-70b-instruct-fp8-fast', [26668, 204805], (m, i) => env.AI.run(m, i), spend); const llm = model((n) => meter.spend(n)), own = model((n) => meter.spendOwn(n));
+  return { meko, llm, own, meter, secret: env.DESK_SECRET, origins: env.ORIGINS.split(','), seeds: JSON.parse(env.SEEDS), prompt: env.TEST_PROMPT || undefined, db: env.DATABASE_URL ? deskDb(env.DATABASE_URL, env.DATABASE_CA) : undefined, later: (p) => ctx.waitUntil(p) };
 }
 export default {
   fetch: (req: Request, env: any, ctx: any) => handle(req, desk(env, ctx)),

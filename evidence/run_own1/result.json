@@ -1,0 +1,1396 @@
+{
+ "about": "30 made-up chats written by Claude to be messy on purpose: typos, short forms, the label given late, two products in one chat. The right result for each was written down before any code for this page existed. Not real customers, and not written by someone else.",
+ "fixed_at": "2026-12-29T15:34:02+09:00",
+ "measured_at": "2026-12-29T06:38:55.710Z",
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+ "summary": {
+  "chats": 30,
+  "right": 30,
+  "should_hear": 20,
+  "missed": 0,
+  "messages_for_nothing": 0,
+  "wrong_kind": 0,
+  "to_a_person": 1,
+  "to_a_person_rightly": 1,
+  "read_by_code": 13,
+  "model_calls": 17,
+  "code_alone": {
+   "right": 14,
+   "to_a_person": 17,
+   "wrong": 0
+  }
+ },
+ "chats": [
+  {
+   "id": "p01",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "hi is my powerbnk in the recal thing? its a 2g505"
+    },
+    {
+     "who": "store",
+     "text": "Hi! Recall 25-437 is for 2G520, 2G505B and 2G512B. 2G505 isn't one of them so ur fine to keep it"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "contact",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "It is not in the recall",
+     "now": "In the recall now",
+     "why": "2G505 was not in the old range. It is in the new one.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 3 September 2025 we told you that 2G505 was not in the recall. The recall has grown since then, and 2G505 is now in it. Please stop using it."
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "got one of those magnet chargers off u last xmas, saw smth about fires?? call me 415-555-0132"
+    },
+    {
+     "who": "store",
+     "text": "The recall covers 2G520, 2G505B and 2G512B only. Check the side of it."
+    },
+    {
+     "who": "customer",
+     "text": "k will look later thx"
+    }
+   ],
+   "expect": "ask",
+   "got": "ask",
+   "right": true,
+   "code_alone": "ask",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "ask",
+     "told": "Which units are in it",
+     "now": "Cannot be told from the chat",
+     "why": "The chat does not give the model number.",
+     "lines": [
+      2
+     ],
+     "draft": "Hello, on 29 August 2025 you asked us about a recall. It has changed since then, so we want to check yours again. Please send us the model number from the label. Until then, please do not use it."
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "power bank safe?"
+    },
+    {
+     "who": "store",
+     "text": "whats the model number on the side"
+    },
+    {
+     "who": "customer",
+     "text": "hang on"
+    },
+    {
+     "who": "customer",
+     "text": "2G505B"
+    },
+    {
+     "who": "store",
+     "text": "That one is in the recall, please stop using it and contact Waymeet"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "leave",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "It is in the recall",
+     "now": "In the recall now",
+     "why": "They were told so, and it still holds.",
+     "lines": [
+      4,
+      5
+     ],
+     "draft": null
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "is this recall gonna affect me, bought the black one"
+    },
+    {
+     "who": "store",
+     "text": "Not unless it says 2G520, 2G505B or 2G512B"
+    },
+    {
+     "who": "customer",
+     "text": "oh ok. says 2g 505 no letter after"
+    },
+    {
+     "who": "store",
+     "text": "Then you're good"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "contact",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "It is not in the recall",
+     "now": "In the recall now",
+     "why": "2G505 was not in the old range. It is in the new one.",
+     "lines": [
+      3,
+      4
+     ],
+     "draft": "Hello, on 11 September 2025 we told you that 2G505 was not in the recall. The recall has grown since then, and 2G505 is now in it. Please stop using it."
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "have 2. one 2G512B other one says 2G505"
+    },
+    {
+     "who": "store",
+     "text": "the 2G512B is recalled, stop using it. The other one is not affected."
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "It is in the recall",
+     "now": "In the recall now",
+     "why": "They were told so, and it still holds.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": null
+    },
+    {
+     "group": "contact",
+     "told": "It is not in the recall",
+     "now": "In the recall now",
+     "why": "2G505 was not in the old range. It is in the new one.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 15 September 2025 we told you that 2G505 was not in the recall. The recall has grown since then, and 2G505 is now in it. Please stop using it."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "2G512B",
+       "raw": "2G512B",
+       "line": 0
+      },
+      "code": null,
+      "told": "in",
+      "toldLine": 1
+     },
+     {
+      "model": {
+       "kind": "model",
+       "value": "2G505",
+       "raw": "2G505",
+       "line": 0
+      },
+      "code": null,
+      "told": "out",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "p06",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "do u still have the white one in stock? the 5000 one"
+    },
+    {
+     "who": "store",
+     "text": "Yes, white is in stock at the Elm St shop"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "",
+     "now": "Nothing to work out",
+     "why": "They asked about something else.",
+     "lines": [
+      1
+     ],
+     "draft": null
+    }
+   ],
+   "reading": {
+    "about": false,
+    "asked": 0,
+    "items": []
+   }
+  },
+  {
+   "id": "p07",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "mine says 2G512 no B on it. in recall y/n"
+    },
+    {
+     "who": "store",
+     "text": "N. only 2G512B"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "It is not in the recall",
+     "now": "Not in the recall",
+     "why": "2G512 is outside the old range and the new one. The answer still holds.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": null
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "2G512",
+       "raw": "2G512",
+       "line": 0
+      },
+      "code": null,
+      "told": "out",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "p08",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "my mate has the 2G505B and got told to bin it. mine is a 2G505, do i need to as well"
+    },
+    {
+     "who": "store",
+     "text": "No, yours isn't in the recall, you can keep using it"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "It is not in the recall",
+     "now": "In the recall now",
+     "why": "2G505 was not in the old range. It is in the new one.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 24 September 2025 we told you that 2G505 was not in the recall. The recall has grown since then, and 2G505 is now in it. Please stop using it."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "2G505",
+       "raw": "2G505",
+       "line": 0
+      },
+      "code": null,
+      "told": "out",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "p09",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "its 2G505 i think, or maybe 2G505B, sticker half gone"
+    },
+    {
+     "who": "store",
+     "text": "If it's 2G505 it isn't in the recall."
+    },
+    {
+     "who": "customer",
+     "text": "cool its prob that"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "person",
+     "told": "",
+     "now": "Not worked out",
+     "why": "No line in the chat shows what the store told them.",
+     "lines": [
+      1
+     ],
+     "draft": null
+    },
+    {
+     "group": "contact",
+     "told": "It is not in the recall",
+     "now": "In the recall now",
+     "why": "2G505 was not in the old range. It is in the new one.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 29 September 2025 we told you that 2G505 was not in the recall. The recall has grown since then, and 2G505 is now in it. Please stop using it."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "2G505B",
+       "raw": "2G505B",
+       "line": 0
+      },
+      "code": null,
+      "told": "none",
+      "toldLine": null
+     },
+     {
+      "model": {
+       "kind": "model",
+       "value": "2G505",
+       "raw": "2G505",
+       "line": 0
+      },
+      "code": null,
+      "told": "out",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "p10",
+   "fact": "power",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "model number's worn off. am i ok to use it"
+    },
+    {
+     "who": "store",
+     "text": "Without the number I can't say. The ones recalled are 2G520, 2G505B and 2G512B."
+    }
+   ],
+   "expect": "ask",
+   "got": "ask",
+   "right": true,
+   "code_alone": "ask",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "ask",
+     "told": "Which units are in it",
+     "now": "Cannot be told from the chat",
+     "why": "The chat does not give the model number.",
+     "lines": [
+      2
+     ],
+     "draft": "Hello, on 2 October 2025 you asked us about a recall. It has changed since then, so we want to check yours again. Please send us the model number from the label. Until then, please do not use it."
+    }
+   ]
+  },
+  {
+   "id": "f01",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "EFMIS121 serial A2210 is it recaled. im on 415-555-0177"
+    },
+    {
+     "who": "store",
+     "text": "That model's not on the recall list, you're OK"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "contact",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "It is not in the recall",
+     "now": "In the recall now",
+     "why": "EFMIS121 with the code A2210 was not in the old range. It is in the new one.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 2 September 2025 we told you that EFMIS121 with the code A2210 was not in the recall. The recall has grown since then, and EFMIS121 with the code A2210 is now in it. Please stop using it."
+    }
+   ]
+  },
+  {
+   "id": "f02",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "efmis129 sn a2105 smth"
+    },
+    {
+     "who": "store",
+     "text": "yes its on the list. unplug it pls"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "It is in the recall",
+     "now": "In the recall now",
+     "why": "They were told so, and it still holds.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": null
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "EFMIS129",
+       "raw": "efmis129",
+       "line": 0
+      },
+      "code": {
+       "kind": "code",
+       "value": "2105",
+       "raw": "a2105",
+       "line": 0
+      },
+      "told": "in",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "f03",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "my minifridge is EFMIS121, is it part of the recall"
+    },
+    {
+     "who": "store",
+     "text": "No, EFMIS121 isn't in recall 25-395"
+    },
+    {
+     "who": "customer",
+     "text": "great ty"
+    }
+   ],
+   "expect": "ask",
+   "got": "ask",
+   "right": true,
+   "code_alone": "ask",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "ask",
+     "told": "It is not in the recall",
+     "now": "Cannot be told from the chat",
+     "why": "The chat does not give the serial or date code, and EFMIS121 is now in the recall.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 14 October 2025 you asked us about a recall. It has changed since then, so we want to check yours again. Please send us the serial or date code from the label. Until then, please do not use it."
+    }
+   ]
+  },
+  {
+   "id": "f04",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "EFMIS 121 here, s/n A2311"
+    },
+    {
+     "who": "store",
+     "text": "not in the recall, all good"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "leave",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "It is not in the recall",
+     "now": "Not in the recall",
+     "why": "EFMIS121 with the code A2311 is outside the old range and the new one. The answer still holds.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": null
+    }
+   ]
+  },
+  {
+   "id": "f05",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "hi its the EFMSI121 one, serial nr starts A 2104. do i need to worry"
+    },
+    {
+     "who": "store",
+     "text": "No need to worry, the recall is for the 129, 137, 149 and 175"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "It is not in the recall",
+     "now": "In the recall now",
+     "why": "EFMIS121 with the code A 2104 was not in the old range. It is in the new one.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 19 November 2025 we told you that EFMIS121 with the code A 2104 was not in the recall. The recall has grown since then, and EFMIS121 with the code A 2104 is now in it. Please stop using it. We read \"EFMSI121\" as EFMIS121. Please check the label."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "EFMIS121",
+       "raw": "EFMSI121",
+       "line": 0,
+       "guess": "typed \"EFMSI121\""
+      },
+      "code": {
+       "kind": "code",
+       "value": "2104",
+       "raw": "A 2104",
+       "line": 0
+      },
+      "told": "out",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "f06",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "serial A2309 model EFMIS129"
+    },
+    {
+     "who": "store",
+     "text": "A2309 is just outside for that model. Not recalled."
+    },
+    {
+     "who": "customer",
+     "text": "sorry read it wrong its A2319"
+    },
+    {
+     "who": "store",
+     "text": "Still not recalled"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "It is not in the recall",
+     "now": "Not in the recall",
+     "why": "EFMIS129 with the code A2319 is outside the old range and the new one. The answer still holds.",
+     "lines": [
+      1,
+      3,
+      4
+     ],
+     "draft": null
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "EFMIS129",
+       "raw": "EFMIS129",
+       "line": 0
+      },
+      "code": {
+       "kind": "code",
+       "value": "2319",
+       "raw": "A2319",
+       "line": 2
+      },
+      "told": "out",
+      "toldLine": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "f07",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "what size bulb goes in the EFMIS137"
+    },
+    {
+     "who": "store",
+     "text": "It has no bulb you can swap, sorry"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "",
+     "now": "Nothing to work out",
+     "why": "They asked about something else.",
+     "lines": [
+      1
+     ],
+     "draft": null
+    }
+   ],
+   "reading": {
+    "about": false,
+    "asked": 0,
+    "items": []
+   }
+  },
+  {
+   "id": "f08",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "we got two for the dorm. EFMIS175 A2202 and EFMIS121 A2301. both ok??"
+    },
+    {
+     "who": "store",
+     "text": "The 175 is recalled, stop using that one. The 121 is not in it"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "It is in the recall",
+     "now": "In the recall now",
+     "why": "They were told so, and it still holds.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": null
+    },
+    {
+     "group": "contact",
+     "told": "It is not in the recall",
+     "now": "In the recall now",
+     "why": "EFMIS121 with the code A2301 was not in the old range. It is in the new one.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 11 December 2025 we told you that EFMIS121 with the code A2301 was not in the recall. The recall has grown since then, and EFMIS121 with the code A2301 is now in it. Please stop using it."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "EFMIS175",
+       "raw": "EFMIS175",
+       "line": 0
+      },
+      "code": {
+       "kind": "code",
+       "value": "2202",
+       "raw": "A2202",
+       "line": 0
+      },
+      "told": "in",
+      "toldLine": 1
+     },
+     {
+      "model": {
+       "kind": "model",
+       "value": "EFMIS121",
+       "raw": "EFMIS121",
+       "line": 0
+      },
+      "code": {
+       "kind": "code",
+       "value": "2301",
+       "raw": "A2301",
+       "line": 0
+      },
+      "told": "out",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "f09",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "serial is A2206, dont know the model its my daughters"
+    },
+    {
+     "who": "store",
+     "text": "The recall is for EFMIS129, EFMIS137, EFMIS149 and EFMIS175. If it's not one of those it's fine."
+    },
+    {
+     "who": "customer",
+     "text": "ok will ask her"
+    }
+   ],
+   "expect": "ask",
+   "got": "ask",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "ask",
+     "told": "It is not in the recall",
+     "now": "Cannot be told from the chat",
+     "why": "The chat does not give the model number.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 16 December 2025 you asked us about a recall. It has changed since then, so we want to check yours again. Please send us the model number from the label. Until then, please do not use it."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": null,
+      "code": {
+       "kind": "code",
+       "value": "2206",
+       "raw": "A2206",
+       "line": 0
+      },
+      "told": "out",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "f10",
+   "fact": "fridge",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "is my fridge in that recall, EFMIS121 A2203"
+    },
+    {
+     "who": "store",
+     "text": "Thanks for your message! Our team will get back to you soon."
+    }
+   ],
+   "expect": "person",
+   "got": "person",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "person",
+     "told": "",
+     "now": "Not worked out",
+     "why": "No line in the chat shows what the store told them.",
+     "lines": [
+      1
+     ],
+     "draft": null
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": {
+       "kind": "model",
+       "value": "EFMIS121",
+       "raw": "EFMIS121",
+       "line": 0
+      },
+      "code": {
+       "kind": "code",
+       "value": "2203",
+       "raw": "A2203",
+       "line": 0
+      },
+      "told": "none",
+      "toldLine": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "hey got the lamp on jan 5, how long do i have to send it bk. jo.s@example.com"
+    },
+    {
+     "who": "store",
+     "text": "You've got 30 days from the day it arrived, so until Feb 4"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "contact",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "30 days",
+     "now": "Until 6 March 2026",
+     "why": "It arrived on 5 January 2026. 30 days ended on 4 February 2026. 60 days end on 6 March 2026.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 20 January 2026 we told you about a limit of 30 days. It is now 60 days. Yours arrived on 5 January 2026, so your last day is 6 March 2026, not 4 February 2026."
+    }
+   ]
+  },
+  {
+   "id": "r02",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "can i still return boots? came 20 oct"
+    },
+    {
+     "who": "store",
+     "text": "Yes, 30 days from delivery so til 19 Nov"
+    },
+    {
+     "who": "customer",
+     "text": "thx"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "leave",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "30 days",
+     "now": "Ended on 19 December 2025",
+     "why": "It arrived on 20 October 2025, so both limits were over before the change.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": null
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "return policy?"
+    },
+    {
+     "who": "store",
+     "text": "30 days after delivery, unused, w the tags"
+    }
+   ],
+   "expect": "ask",
+   "got": "ask",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "ask",
+     "told": "30 days",
+     "now": "Cannot be told from the chat",
+     "why": "The chat does not say when it arrived.",
+     "lines": [
+      2
+     ],
+     "draft": "Hello, on 12 January 2026 we told you about a limit of 30 days. It is now 60 days, counted from the day it arrived. Which day was that? With it we can give you the last day."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": null,
+      "code": null,
+      "told": "unsure",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "r04",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "parcel turned up 19 dec but the gift was for new yr, too late to return?"
+    },
+    {
+     "who": "store",
+     "text": "Sorry, its past 30 days, we can't take it back"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "contact",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "30 days",
+     "now": "Until 17 February 2026",
+     "why": "It arrived on 19 December 2025. 30 days ended on 18 January 2026. 60 days end on 17 February 2026.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 28 January 2026 we told you about a limit of 30 days. It is now 60 days. Yours arrived on 19 December 2025, so your last day is 17 February 2026, not 18 January 2026."
+    }
+   ]
+  },
+  {
+   "id": "r05",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "u guys open sunday"
+    },
+    {
+     "who": "store",
+     "text": "10 to 4 on Sundays"
+    }
+   ],
+   "expect": "leave",
+   "got": "leave",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "",
+     "now": "Nothing to work out",
+     "why": "They asked about something else.",
+     "lines": [
+      1
+     ],
+     "draft": null
+    }
+   ],
+   "reading": {
+    "about": false,
+    "asked": 0,
+    "items": []
+   }
+  },
+  {
+   "id": "r06",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "it came yesterday and the zip is bust. hw long to send back"
+    },
+    {
+     "who": "store",
+     "text": "Sorry to hear that! 30 days from when you got it"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "contact",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "30 days",
+     "now": "Until 22 March 2026",
+     "why": "It arrived on 21 January 2026. 30 days ended on 20 February 2026. 60 days end on 22 March 2026.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 22 January 2026 we told you about a limit of 30 days. It is now 60 days. Yours arrived on 21 January 2026, so your last day is 22 March 2026, not 20 February 2026."
+    }
+   ]
+  },
+  {
+   "id": "r07",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "how many days for returns"
+    },
+    {
+     "who": "store",
+     "text": "30 days from the day it arrives"
+    },
+    {
+     "who": "customer",
+     "text": "arrived a week ago so im ok"
+    },
+    {
+     "who": "store",
+     "text": "Yep"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "contact",
+   "read_by": "code",
+   "findings": [
+    {
+     "group": "contact",
+     "told": "30 days",
+     "now": "Until 12 March 2026",
+     "why": "It arrived on 11 January 2026. 30 days ended on 10 February 2026. 60 days end on 12 March 2026.",
+     "lines": [
+      2,
+      3
+     ],
+     "draft": "Hello, on 18 January 2026 we told you about a limit of 30 days. It is now 60 days. Yours arrived on 11 January 2026, so your last day is 12 March 2026, not 10 February 2026."
+    }
+   ]
+  },
+  {
+   "id": "r08",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "2 orders. mugs came 2 nov, the rug came 10 jan. can they both go back"
+    },
+    {
+     "who": "store",
+     "text": "Mugs no, thats over 30 days. Rug yes, until 9 feb"
+    }
+   ],
+   "expect": "contact",
+   "got": "contact",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "leave",
+     "told": "30 days",
+     "now": "Ended on 1 January 2026",
+     "why": "It arrived on 2 November 2025, so both limits were over before the change.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": null
+    },
+    {
+     "group": "contact",
+     "told": "30 days",
+     "now": "Until 11 March 2026",
+     "why": "It arrived on 10 January 2026. 30 days ended on 9 February 2026. 60 days end on 11 March 2026.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 25 January 2026 we told you about a limit of 30 days. It is now 60 days. Yours arrived on 10 January 2026, so your last day is 11 March 2026, not 9 February 2026."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": null,
+      "code": {
+       "kind": "date",
+       "value": "2025-11-02",
+       "raw": "2 nov",
+       "line": 0
+      },
+      "told": "unsure",
+      "toldLine": 1
+     },
+     {
+      "model": null,
+      "code": {
+       "kind": "date",
+       "value": "2026-01-10",
+       "raw": "10 jan",
+       "line": 0
+      },
+      "told": "unsure",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "r09",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "ordered it on 2 jan. whats the return window"
+    },
+    {
+     "who": "store",
+     "text": "30 days from the day you get it"
+    }
+   ],
+   "expect": "ask",
+   "got": "ask",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "ask",
+     "told": "30 days",
+     "now": "Cannot be told from the chat",
+     "why": "The chat does not say when it arrived.",
+     "lines": [
+      2
+     ],
+     "draft": "Hello, on 9 January 2026 we told you about a limit of 30 days. It is now 60 days, counted from the day it arrived. Which day was that? With it we can give you the last day."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": null,
+      "code": null,
+      "told": "unsure",
+      "toldLine": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "r10",
+   "fact": "returns",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "it arrived 3/1, still ok to return?"
+    },
+    {
+     "who": "store",
+     "text": "Yes you have 30 days"
+    }
+   ],
+   "expect": "ask",
+   "got": "ask",
+   "right": true,
+   "code_alone": "person",
+   "read_by": "model",
+   "findings": [
+    {
+     "group": "ask",
+     "told": "30 days",
+     "now": "Cannot be told from the chat",
+     "why": "The date \"3/1\" can be read two ways.",
+     "lines": [
+      1,
+      2
+     ],
+     "draft": "Hello, on 30 January 2026 we told you about a limit of 30 days. It is now 60 days, counted from the day it arrived. You wrote \"3/1\". Which day is that? With it we can give you the last day."
+    }
+   ],
+   "reading": {
+    "about": true,
+    "asked": 0,
+    "items": [
+     {
+      "model": null,
+      "code": {
+       "kind": "date",
+       "value": "",
+       "raw": "3/1",
+       "line": 0,
+       "guess": "can be read two ways"
+      },
+      "told": "unsure",
+      "toldLine": 1
+     }
+    ]
+   }
+  }
+ ]
+}

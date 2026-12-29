@@ -15,6 +15,7 @@ const KEY = 'who-did-we-tell:visit4';
 const send = (path, body, wait = 45000) => fetch(DESK + path, {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(wait),
 });
+export const post = send;
 /** Kept for this browser tab only. */
 export const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
 export const save = (visit) => { try { sessionStorage.setItem(KEY, JSON.stringify(visit)); } catch { /* private window: it lasts until reload */ } };

@@ -67,6 +67,7 @@ The rule for any fact kind is `judge(scope, item)`, `changedKinds(before, after)
 | `/next` | `{conversation, key}` | After `/teach`, the next customer: `said, without_lesson, reply, asked_first, lesson, lesson_from, saved: false`. A real search, a chat that is not saved. No turn |
 | `/ready` | `{}` | `{open: true, left}` or `{open: false, why}`. Uses nothing |
 | `/approve` | `{conversation, key, approved: true}` | `notice` (Markdown, read back from Meko), `artifact, same_as_sent, counts, told, you`. No turn |
+| `/read` | `{kind: products or days, from, product, chats: [{lines[{who, text}], numbers[{kind, value, raw, line}]}]}`, up to six chats | For "Your own chats". `readings[]`, one for each chat or null: `about, asked, items[{model, code, told, toldLine}], doubt`. `saved: false`. Phone numbers and mail addresses are hidden again here. The call gets a model and a counter, not Meko and not the database, and it logs nothing. It has its own share of the model for a day, and 429 when that is gone |
 
 - Order: `/ask`, `/change`, `/approve`, `/again`, with `/teach` before `/again` if you like. `/teach`, `/again` and `/approve` give 409 before `/change`. `/change` works for 12 hours after the question (410 later).
 - `to` is a serial code from `9401` to `9612`. `9501` is the real notice, and anything else comes back with `what_if: true`. The first approved code stays. A second `/change` returns the first one with `already: true`, so read `to` from the response.

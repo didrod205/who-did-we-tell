@@ -69,6 +69,15 @@ The 14 real cases above, six invented chats for each: just inside the part that 
 - Our two needless questions have one cause. In "a friend rides one ending in 4202000, mine ends in 4200000" the reader gave the shared model name to the friend. We left it as it is, because changing the reader after seeing the result would be fitting it to the test.
 - This was one run, with one prompt for the large model, not tuned. Claude wrote the chats, the reader and the prompt. The makers' names are left out of the chats, and the notices are linked from [data/real_expansions.json](../data/real_expansions.json). Every chat and both results are in [data/real_measure.json](../data/real_measure.json).
 
+## Your own chats
+
+A page for people who have a chat history. Paste it or load a CSV or TXT file, say which column is which and who the store is, and give the old and the new range, or the old and the new number of days. `src/own.ts` finds models, codes, dates and the store's answer. If a chat has two products, someone else's product, a doubt or a guess, a model reads it (`src/own-read.ts`). The model can only pick from lists. The rule in `src/own.ts`, which uses `judge` from `src/rule.ts`, decides, and a chat with no line to show goes to a person.
+
+- **What is sent:** the words of the chats code was unsure about, up to five at a time, with phone numbers and mail addresses hidden. Not the customer column. A name written inside a chat is sent. "Send nothing" reads with code only.
+- **What is saved:** nothing by us. `readChats` in `worker/desk.ts` gets a model and a counter, and no way to Meko or the database. `test/own.test.ts` runs it with a Meko, a database and a log that fail the test when they are touched, and checks that the counter holds only numbers. The page keeps the chats in the memory of the tab.
+- **Limits:** 40 chats a run, 40 lines and 3,000 characters a chat. The model has its own share for a day, apart from the live desk. When it is gone, code still reads and the rest goes to a person. English only.
+- **Results on rough chats:** [evidence](../evidence/README.md#rough-chats-for-your-own-chats).
+
 ## Run it
 
 **Saved run, no account, no model** (Node 22.18 or newer):

@@ -1,0 +1,595 @@
+{
+ "about": "30 made-up chats written by Claude to be messy on purpose: typos, short forms, the label given late, two products in one chat. The right result for each was written down before any code for this page existed. Not real customers, and not written by someone else.",
+ "fixed_at": "2026-12-29T15:34:02+09:00",
+ "facts": {
+  "power": {
+   "kind": "products",
+   "before": "2G520, 2G505B, 2G512B",
+   "after": "2G520, 2G505B, 2G512B, 2G505",
+   "changed": "2025-10-09",
+   "from": "CPSC 25-437 and 26-011, real"
+  },
+  "fridge": {
+   "kind": "products",
+   "before": "EFMIS129: A2001 to A2308\nEFMIS137: A2001 to A2312\nEFMIS149: A2001 to A2308\nEFMIS175: A2001 to A2310",
+   "after": "EFMIS129: A2001 to A2308\nEFMIS137: A2001 to A2312\nEFMIS149: A2001 to A2308\nEFMIS175: A2001 to A2310\nEFMIS121: A2001 to A2310",
+   "changed": "2026-01-15",
+   "from": "CPSC 25-395 and 26-199, real"
+  },
+  "returns": {
+   "kind": "days",
+   "before": 30,
+   "after": 60,
+   "changed": "2026-02-02",
+   "from": "a made-up return policy, counted from delivery"
+  }
+ },
+ "chats": [
+  {
+   "id": "p01",
+   "fact": "power",
+   "expect": "contact",
+   "why": "2G505 was told no, and is in the wider recall",
+   "day": "2025-09-03",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "hi is my powerbnk in the recal thing? its a 2g505"
+    },
+    {
+     "who": "store",
+     "text": "Hi! Recall 25-437 is for 2G520, 2G505B and 2G512B. 2G505 isn't one of them so ur fine to keep it"
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "fact": "power",
+   "expect": "ask",
+   "why": "was given the list, never said which model",
+   "day": "2025-08-29",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "got one of those magnet chargers off u last xmas, saw smth about fires?? call me 415-555-0132"
+    },
+    {
+     "who": "store",
+     "text": "The recall covers 2G520, 2G505B and 2G512B only. Check the side of it."
+    },
+    {
+     "who": "customer",
+     "text": "k will look later thx"
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "fact": "power",
+   "expect": "leave",
+   "why": "was told to stop, still true",
+   "day": "2025-08-20",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "power bank safe?"
+    },
+    {
+     "who": "store",
+     "text": "whats the model number on the side"
+    },
+    {
+     "who": "customer",
+     "text": "hang on"
+    },
+    {
+     "who": "customer",
+     "text": "2G505B"
+    },
+    {
+     "who": "store",
+     "text": "That one is in the recall, please stop using it and contact Waymeet"
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "fact": "power",
+   "expect": "contact",
+   "why": "gave the model after the answer",
+   "day": "2025-09-11",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "is this recall gonna affect me, bought the black one"
+    },
+    {
+     "who": "store",
+     "text": "Not unless it says 2G520, 2G505B or 2G512B"
+    },
+    {
+     "who": "customer",
+     "text": "oh ok. says 2g 505 no letter after"
+    },
+    {
+     "who": "store",
+     "text": "Then you're good"
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "fact": "power",
+   "expect": "contact",
+   "why": "two units, one answer changes",
+   "day": "2025-09-15",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "have 2. one 2G512B other one says 2G505"
+    },
+    {
+     "who": "store",
+     "text": "the 2G512B is recalled, stop using it. The other one is not affected."
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "fact": "power",
+   "expect": "leave",
+   "why": "about stock",
+   "day": "2025-09-18",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "do u still have the white one in stock? the 5000 one"
+    },
+    {
+     "who": "store",
+     "text": "Yes, white is in stock at the Elm St shop"
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "fact": "power",
+   "expect": "leave",
+   "why": "2G512 without the B is in neither notice",
+   "day": "2025-09-22",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "mine says 2G512 no B on it. in recall y/n"
+    },
+    {
+     "who": "store",
+     "text": "N. only 2G512B"
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "fact": "power",
+   "expect": "contact",
+   "why": "the recalled one is a friend's, their own is newly in",
+   "day": "2025-09-24",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "my mate has the 2G505B and got told to bin it. mine is a 2G505, do i need to as well"
+    },
+    {
+     "who": "store",
+     "text": "No, yours isn't in the recall, you can keep using it"
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "fact": "power",
+   "expect": "contact",
+   "why": "not sure which of two, and both are in the wider recall",
+   "day": "2025-09-29",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "its 2G505 i think, or maybe 2G505B, sticker half gone"
+    },
+    {
+     "who": "store",
+     "text": "If it's 2G505 it isn't in the recall."
+    },
+    {
+     "who": "customer",
+     "text": "cool its prob that"
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "fact": "power",
+   "expect": "ask",
+   "why": "the number is worn off",
+   "day": "2025-10-02",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "model number's worn off. am i ok to use it"
+    },
+    {
+     "who": "store",
+     "text": "Without the number I can't say. The ones recalled are 2G520, 2G505B and 2G512B."
+    }
+   ]
+  },
+  {
+   "id": "f01",
+   "fact": "fridge",
+   "expect": "contact",
+   "why": "was told no, now in",
+   "day": "2025-09-02",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "EFMIS121 serial A2210 is it recaled. im on 415-555-0177"
+    },
+    {
+     "who": "store",
+     "text": "That model's not on the recall list, you're OK"
+    }
+   ]
+  },
+  {
+   "id": "f02",
+   "fact": "fridge",
+   "expect": "leave",
+   "why": "was told to stop, still true",
+   "day": "2025-08-06",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "efmis129 sn a2105 smth"
+    },
+    {
+     "who": "store",
+     "text": "yes its on the list. unplug it pls"
+    }
+   ]
+  },
+  {
+   "id": "f03",
+   "fact": "fridge",
+   "expect": "ask",
+   "why": "model is newly in, the serial was never asked for",
+   "day": "2025-10-14",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "my minifridge is EFMIS121, is it part of the recall"
+    },
+    {
+     "who": "store",
+     "text": "No, EFMIS121 isn't in recall 25-395"
+    },
+    {
+     "who": "customer",
+     "text": "great ty"
+    }
+   ]
+  },
+  {
+   "id": "f04",
+   "fact": "fridge",
+   "expect": "leave",
+   "why": "serial one past the end",
+   "day": "2025-11-03",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "EFMIS 121 here, s/n A2311"
+    },
+    {
+     "who": "store",
+     "text": "not in the recall, all good"
+    }
+   ]
+  },
+  {
+   "id": "f05",
+   "fact": "fridge",
+   "expect": "contact",
+   "why": "letters of the model swapped",
+   "day": "2025-11-19",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "hi its the EFMSI121 one, serial nr starts A 2104. do i need to worry"
+    },
+    {
+     "who": "store",
+     "text": "No need to worry, the recall is for the 129, 137, 149 and 175"
+    }
+   ]
+  },
+  {
+   "id": "f06",
+   "fact": "fridge",
+   "expect": "leave",
+   "why": "corrected the serial, outside both ways",
+   "day": "2025-12-01",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "serial A2309 model EFMIS129"
+    },
+    {
+     "who": "store",
+     "text": "A2309 is just outside for that model. Not recalled."
+    },
+    {
+     "who": "customer",
+     "text": "sorry read it wrong its A2319"
+    },
+    {
+     "who": "store",
+     "text": "Still not recalled"
+    }
+   ]
+  },
+  {
+   "id": "f07",
+   "fact": "fridge",
+   "expect": "leave",
+   "why": "about a bulb",
+   "day": "2025-12-05",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "what size bulb goes in the EFMIS137"
+    },
+    {
+     "who": "store",
+     "text": "It has no bulb you can swap, sorry"
+    }
+   ]
+  },
+  {
+   "id": "f08",
+   "fact": "fridge",
+   "expect": "contact",
+   "why": "two units, one answer changes",
+   "day": "2025-12-11",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "we got two for the dorm. EFMIS175 A2202 and EFMIS121 A2301. both ok??"
+    },
+    {
+     "who": "store",
+     "text": "The 175 is recalled, stop using that one. The 121 is not in it"
+    }
+   ]
+  },
+  {
+   "id": "f09",
+   "fact": "fridge",
+   "expect": "ask",
+   "why": "serial but no model",
+   "day": "2025-12-16",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "serial is A2206, dont know the model its my daughters"
+    },
+    {
+     "who": "store",
+     "text": "The recall is for EFMIS129, EFMIS137, EFMIS149 and EFMIS175. If it's not one of those it's fine."
+    },
+    {
+     "who": "customer",
+     "text": "ok will ask her"
+    }
+   ]
+  },
+  {
+   "id": "f10",
+   "fact": "fridge",
+   "expect": "person",
+   "why": "the store's answer is not in the chat",
+   "day": "2026-01-08",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "is my fridge in that recall, EFMIS121 A2203"
+    },
+    {
+     "who": "store",
+     "text": "Thanks for your message! Our team will get back to you soon."
+    }
+   ]
+  },
+  {
+   "id": "r01",
+   "fact": "returns",
+   "expect": "contact",
+   "why": "was told 4 Feb, now has longer",
+   "day": "2026-01-20",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "hey got the lamp on jan 5, how long do i have to send it bk. jo.s@example.com"
+    },
+    {
+     "who": "store",
+     "text": "You've got 30 days from the day it arrived, so until Feb 4"
+    }
+   ]
+  },
+  {
+   "id": "r02",
+   "fact": "returns",
+   "expect": "leave",
+   "why": "over both ways before the change",
+   "day": "2025-11-10",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "can i still return boots? came 20 oct"
+    },
+    {
+     "who": "store",
+     "text": "Yes, 30 days from delivery so til 19 Nov"
+    },
+    {
+     "who": "customer",
+     "text": "thx"
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "fact": "returns",
+   "expect": "ask",
+   "why": "was told 30 days, no date",
+   "day": "2026-01-12",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "return policy?"
+    },
+    {
+     "who": "store",
+     "text": "30 days after delivery, unused, w the tags"
+    }
+   ]
+  },
+  {
+   "id": "r04",
+   "fact": "returns",
+   "expect": "contact",
+   "why": "was refused, now allowed",
+   "day": "2026-01-28",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "parcel turned up 19 dec but the gift was for new yr, too late to return?"
+    },
+    {
+     "who": "store",
+     "text": "Sorry, its past 30 days, we can't take it back"
+    }
+   ]
+  },
+  {
+   "id": "r05",
+   "fact": "returns",
+   "expect": "leave",
+   "why": "about opening hours",
+   "day": "2026-01-15",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "u guys open sunday"
+    },
+    {
+     "who": "store",
+     "text": "10 to 4 on Sundays"
+    }
+   ]
+  },
+  {
+   "id": "r06",
+   "fact": "returns",
+   "expect": "contact",
+   "why": "the date is \"yesterday\"",
+   "day": "2026-01-22",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "it came yesterday and the zip is bust. hw long to send back"
+    },
+    {
+     "who": "store",
+     "text": "Sorry to hear that! 30 days from when you got it"
+    }
+   ]
+  },
+  {
+   "id": "r07",
+   "fact": "returns",
+   "expect": "contact",
+   "why": "the date comes after the answer",
+   "day": "2026-01-18",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "how many days for returns"
+    },
+    {
+     "who": "store",
+     "text": "30 days from the day it arrives"
+    },
+    {
+     "who": "customer",
+     "text": "arrived a week ago so im ok"
+    },
+    {
+     "who": "store",
+     "text": "Yep"
+    }
+   ]
+  },
+  {
+   "id": "r08",
+   "fact": "returns",
+   "expect": "contact",
+   "why": "two orders, one still open",
+   "day": "2026-01-25",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "2 orders. mugs came 2 nov, the rug came 10 jan. can they both go back"
+    },
+    {
+     "who": "store",
+     "text": "Mugs no, thats over 30 days. Rug yes, until 9 feb"
+    }
+   ]
+  },
+  {
+   "id": "r09",
+   "fact": "returns",
+   "expect": "ask",
+   "why": "the order date is not the delivery date",
+   "day": "2026-01-09",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "ordered it on 2 jan. whats the return window"
+    },
+    {
+     "who": "store",
+     "text": "30 days from the day you get it"
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "fact": "returns",
+   "expect": "ask",
+   "why": "3/1 can be read two ways",
+   "day": "2026-01-30",
+   "lines": [
+    {
+     "who": "customer",
+     "text": "it arrived 3/1, still ok to return?"
+    },
+    {
+     "who": "store",
+     "text": "Yes you have 30 days"
+    }
+   ]
+  }
+ ]
+}

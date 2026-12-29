@@ -8,11 +8,12 @@ import { OLD_END, REAL_END, WIDER } from '../src/notices.ts';
 import { codeLabel, isCode, lessonText, monthNo, parseLesson, parseRule, withdrawnText, type AskFor, type Reading } from '../src/rule.ts';
 import { checkAgain, count, factText, notice, statesOld, widened, type Checked, type Told } from '../src/change.ts';
 import { LEFT, TOLD, type DeskDb, type Rows } from '../src/desk-db.ts';
+import { cleanAsk, readOwn } from '../src/own-read.ts';
 import type { Turn } from './limits.ts';
 
-export interface Meter { take(visitor: string, free?: boolean): Promise<Turn>; giveBack(visitor: string, free?: boolean): Promise<void>; secondLook(): Promise<boolean>; mayRead(visitor: string): Promise<boolean>; ready(visitor: string): Promise<object>; counts(): Promise<object> }
+export interface Meter { take(visitor: string, free?: boolean): Promise<Turn>; giveBack(visitor: string, free?: boolean): Promise<void>; secondLook(): Promise<boolean>; mayRead(visitor: string): Promise<boolean>; ready(visitor: string): Promise<object>; counts(): Promise<object>; ownTake(visitor: string, n: number): Promise<{ ok: boolean; why?: string }> }
 export type Desk = {
-  meko: ContextLayer; llm: Llm; meter: Meter; secret: string; origins: string[];
+  meko: ContextLayer; llm: Llm; /** The same model, counted apart, for chats a visitor pastes in. */ own?: Llm; meter: Meter; secret: string; origins: string[];
   /** The only memories and documents an answer may use: id to kind. Anything else, such as notes Meko made from other visitors, is left out. */
   seeds: Record<string, string>;
   /** Who rested on what. Without it a visitor can still ask, and the page works out the rest from the saved run. */
@@ -36,11 +37,12 @@ export async function handle(req: Request, d: Desk): Promise<Response> {
   if (!d.origins.includes(origin)) return new Response('This desk only answers its own page.', { status: 403 });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type,x-desk-pass', 'access-control-max-age': '86400', vary: 'origin' } });
   if (req.method !== 'POST') return reply(405, { error: 'POST only' }, origin);
-  let body: any; const raw = await req.text(); if (raw.length > 2000) return reply(413, { error: 'Too long' }, origin);
+  let body: any; const raw = await req.text(); if (raw.length > (path === '/read' ? 40_000 : 2000)) return reply(413, { error: 'Too long' }, origin);
   try { body = JSON.parse(raw); } catch { return reply(400, { error: 'Not JSON' }, origin); }
   const owner = same(req.headers.get('x-desk-pass') ?? '', mac(d.secret, 'owner'));
   // The address is never stored. A keyed hash of it, new every day, is.
   const visitor = mac(d.secret, `${req.headers.get('cf-connecting-ip') ?? 'none'}|${(d.now?.() ?? new Date()).toISOString().slice(0, 10)}`).slice(0, 16);
+  if (path === '/read') return readChats(body, d.own, d.meter, visitor, origin);
   if (path === '/ask') return ask(body, d, visitor, owner, origin);
   if (path === '/find') return find(body, d, visitor, origin);
   if (path === '/change') return body?.stream === true ? inSteps((tell) => change(body, d, visitor, origin, tell), d, origin) : change(body, d, visitor, origin);
@@ -51,6 +53,14 @@ export async function handle(req: Request, d: Desk): Promise<Response> {
   if (path === '/approve') return approve(body, d, visitor, origin);
   if (path === '/counts' && owner) return reply(200, await d.meter.counts(), origin);
   return reply(404, { error: 'No such call' }, origin);
+}
+
+/** Reads up to six chats a visitor pasted. It is given a model and a counter and nothing else: no Meko, no database, no log of what was sent. The answer goes back and that is all. */
+async function readChats(b: any, llm: Llm | undefined, meter: Meter, visitor: string, origin: string) {
+  const kind = b?.kind === 'days' ? 'days' as const : 'products' as const, from = b?.from === 'purchase' ? 'purchase' as const : 'delivery' as const, product = String(b?.product ?? '').replace(/[^\p{L}\p{N} ,+-]/gu, ' ').slice(0, 60);
+  const chats = Array.isArray(b?.chats) && b.chats.length > 0 && b.chats.length <= 6 ? b.chats.map((c: any) => cleanAsk(c, kind, from, product)) : []; if (!chats.length || chats.includes(null)) return reply(400, { error: 'One to six chats, each with lines and the numbers found in them.' }, origin);
+  if (!llm) return reply(503, { resting: true, why: 'error' }, origin); const may = await meter.ownTake(visitor, chats.length); if (!may.ok) return reply(429, { resting: true, why: may.why }, origin);
+  const readings = await Promise.all(chats.map((c: any) => readOwn(llm, c).catch(() => null))); return reply(200, { readings, model: llm.name, saved: false }, origin);
 }
 
 type Tell = (step: string, data: object) => void;

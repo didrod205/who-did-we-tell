@@ -1,0 +1,290 @@
+[
+ {
+  "name": "Written by Claude, first run",
+  "note": "First set: 30 chats with typos, short forms, late labels and two products in one chat. Claude wrote the chats and the code that reads them, so this row says little about real customers.",
+  "chats": 30,
+  "right": 30,
+  "should_hear": 20,
+  "missed": 0,
+  "messages_for_nothing": 0,
+  "wrong_kind": 0,
+  "to_a_person": 1,
+  "to_a_person_rightly": 1,
+  "read_by_code": 13,
+  "model_calls": 17,
+  "code_alone": {
+   "right": 14,
+   "to_a_person": 17,
+   "wrong": 0
+  },
+  "wrong": []
+ },
+ {
+  "name": "Written by another model, first run",
+  "note": "Second set: 20 chats. Claude gave one line about each, Mistral Small 3.1 wrote every word, and Claude wrote down the right results before the run.",
+  "chats": 20,
+  "right": 15,
+  "should_hear": 12,
+  "missed": 0,
+  "messages_for_nothing": 0,
+  "wrong_kind": 2,
+  "to_a_person": 3,
+  "to_a_person_rightly": 0,
+  "read_by_code": 3,
+  "model_calls": 17,
+  "code_alone": {
+   "right": 3,
+   "to_a_person": 17,
+   "wrong": 0
+  },
+  "wrong": [
+   {
+    "id": "w02",
+    "lines": [
+     {
+      "who": "customer",
+      "text": "hey, got sumthing 2 ask"
+     },
+     {
+      "who": "store",
+      "text": "Sure, go ahead."
+     },
+     {
+      "who": "customer",
+      "text": "i got this powerbank 2G505B."
+     },
+     {
+      "who": "store",
+      "text": "Okay, the one with with the magnet on the side, right?"
+     },
+     {
+      "who": "customer",
+      "text": "yep. Whoa that sticker say \"recalled\"? i didnt no."
+     },
+     {
+      "who": "store",
+      "text": "Unfortunately, yes. That model is on the recall list."
+     },
+     {
+      "who": "customer",
+      "text": "Wd u mean recalled?"
+     },
+     {
+      "who": "store",
+      "text": "Means it's not safe to use. We need you to stop charging and discharging it."
+     },
+     {
+      "who": "store",
+      "text": "And bring it in, we'll replace it for you."
+     }
+    ],
+    "expect": "leave",
+    "got": "person"
+   },
+   {
+    "id": "w04",
+    "lines": [
+     {
+      "who": "customer",
+      "text": "hey, i just saw sumthin bout a recall on magnetic power banks"
+     },
+     {
+      "who": "store",
+      "text": "Oh really? Which model do you have?"
+     },
+     {
+      "who": "customer",
+      "text": "i got 1 that's 2g505. also got my dad 1 for his bday, 2g520."
+     },
+     {
+      "who": "store",
+      "text": "Alright, so the 2G520 is on our recall list. But the 2G505 you have is fine."
+     },
+     {
+      "who": "customer",
+      "text": "ok, that's a relief. why are they recalled?"
+     },
+     {
+      "who": "store",
+      "text": "just a safety issue with that specific batch. Nothing to worry about for your 2G505 though."
+     },
+     {
+      "who": "customer",
+      "text": "cool. so dad's is outta luck tho. thanks! gotta run."
+     },
+     {
+      "who": "store",
+      "text": "No problem! Just let us know if you need anything else. Take care!"
+     }
+    ],
+    "expect": "contact",
+    "got": "person"
+   },
+   {
+    "id": "w11",
+    "lines": [
+     {
+      "who": "customer",
+      "text": "hey, I got a mini fridge from here last year"
+     },
+     {
+      "who": "customer",
+      "text": "it's EFMI5121 model, serial A2309 somethin"
+     },
+     {
+      "who": "customer",
+      "text": "is it on the recall list?"
+     },
+     {
+      "who": "store",
+      "text": "Hey there, let me check for you."
+     },
+     {
+      "who": "store",
+      "text": "What year did you purchase it?"
+     },
+     {
+      "who": "customer",
+      "text": "dunno the exact date, but it's been a while"
+     },
+     {
+      "who": "customer",
+      "text": "like mid last year probs"
+     },
+     {
+      "who": "store",
+      "text": "Okay, no worries. EFMI5121 isn't on the recall list"
+     },
+     {
+      "who": "customer",
+      "text": "oh ok, cool"
+     },
+     {
+      "who": "store",
+      "text": "Just double-checked, you're good to go with that model and serial number."
+     },
+     {
+      "who": "customer",
+      "text": "sweet, thanks!"
+     },
+     {
+      "who": "store",
+      "text": "No problem, happy to help! Let me know if you need anything else."
+     }
+    ],
+    "expect": "contact",
+    "got": "ask"
+   },
+   {
+    "id": "w13",
+    "lines": [
+     {
+      "who": "customer",
+      "text": "hi, got a minor issue wid my fridge.."
+     },
+     {
+      "who": "store",
+      "text": "Hey, sorry to hear that. Which model u have?"
+     },
+     {
+      "who": "customer",
+      "text": "Ehmis149 i think, it's v loud."
+     },
+     {
+      "who": "store",
+      "text": "EFMIS149? Yeah, that can be annoying. When did it start making noise?"
+     },
+     {
+      "who": "customer",
+      "text": "Idk, a couple days ago. Frst nw i heard it."
+     },
+     {
+      "who": "store",
+      "text": "Hm, could be a few things. Do u have any other issues wid it?"
+     },
+     {
+      "who": "customer",
+      "text": "No, it's fine, just loud. Annoying at nite."
+     },
+     {
+      "who": "store",
+      "text": "Got it. Let's check a few things. Is it level? Sometimes that can cause noise."
+     },
+     {
+      "who": "customer",
+      "text": "Yea, its lvl. Nothing bnth it."
+     },
+     {
+      "who": "store",
+      "text": "Ok, let's try resetting it. Unplug it for a min, then plug it back in. If that doesn't work, we might need to look into it more."
+     },
+     {
+      "who": "customer",
+      "text": "Alright, ill try that. Thx."
+     },
+     {
+      "who": "store",
+      "text": "No problem, hope it helps! Let me know if u need more help."
+     }
+    ],
+    "expect": "leave",
+    "got": "person"
+   },
+   {
+    "id": "w14",
+    "lines": [
+     {
+      "who": "customer",
+      "text": "hey, i got a pkt on 9th"
+     },
+     {
+      "who": "customer",
+      "text": "how long till i can send it bk?"
+     },
+     {
+      "who": "store",
+      "text": "hey, you've got 30 days from the day it arrived to return it."
+     },
+     {
+      "who": "customer",
+      "text": "k so that's..."
+     },
+     {
+      "who": "store",
+      "text": "So, count from the 9th. You've got until the 8th of February."
+     },
+     {
+      "who": "customer",
+      "text": "ok thx!"
+     },
+     {
+      "who": "store",
+      "text": "No problem, let us know if you need help with the return process."
+     }
+    ],
+    "expect": "contact",
+    "got": "ask"
+   }
+  ]
+ },
+ {
+  "name": "The same 20 after we fixed what went wrong",
+  "note": "After the first run we fixed four things, one of them a real fault: \"not safe to use\" was read as \"safe to use\". The same 20 again is not a fresh test.",
+  "chats": 20,
+  "right": 19,
+  "should_hear": 12,
+  "missed": 0,
+  "messages_for_nothing": 0,
+  "wrong_kind": 0,
+  "to_a_person": 1,
+  "to_a_person_rightly": 0,
+  "read_by_code": 5,
+  "model_calls": 15,
+  "code_alone": {
+   "right": 5,
+   "to_a_person": 15,
+   "wrong": 0
+  },
+  "wrong": []
+ }
+]

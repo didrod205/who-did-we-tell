@@ -13,7 +13,7 @@ On 1 October 2015 a real US recall covered about 149,000 dishwashers. A store's 
 | Judging criterion | One thing to look at |
 |---|---|
 | Use of Meko | [Ask the live desk](https://didrod205.github.io/who-did-we-tell/#ask): your question, the change, the notice and the next desk's answer are real Meko calls, with their ids |
-| Impact and usefulness | [92 US recalls were widened after the first notice](https://didrod205.github.io/who-did-we-tell/#how/real) |
+| Impact and usefulness | [Try it on your own chats](https://didrod205.github.io/who-did-we-tell/#own): paste them or load a CSV, say what changed, get the list. Nothing you put in is saved. [92 US recalls were widened after the first notice](https://didrod205.github.io/who-did-we-tell/#how/real) |
 | Technical execution | [One recursive query](https://didrod205.github.io/who-did-we-tell/#how/database) on YugabyteDB AMP finds everyone who heard the old fact |
 | Innovation | [`src/rule.ts`](src/rule.ts) works each old answer out again, so people whose answer still holds are left alone |
 | Presentation | [You are one of the customers](https://didrod205.github.io/who-did-we-tell/), from the first step to the last |
@@ -30,6 +30,7 @@ On 1 October 2015 a real US recall covered about 149,000 dishwashers. A store's 
 | Test | Result |
 |---|---|
 | The saved run: a real recall, 74 made-up customers, right results written down before the run | 70 of 74 ended where they should. Of the other 4, 3 were handed to a person and 1 was asked for a code already given |
+| "Your own chats" on 20 rough chats written by another model (Mistral Small 3.1), first run | 15 of 20 right. Nobody who should hear was left alone, and nobody was contacted for nothing. 3 went to a person. 2 would have got a question in place of a message |
 | 14 real recall changes as rules, 84 made-up chats | 79 of 84 right, against 62 of 84 when the same large model reads every chat again. Ours used more model calls: 168 against 84 |
 
 [What went wrong, case by case](https://didrod205.github.io/who-did-we-tell/#how/run). An earlier test with a made-up heater is in [evidence/](evidence/).

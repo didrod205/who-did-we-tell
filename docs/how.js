@@ -1,7 +1,7 @@
 // "How it works": everything behind the story on one page. Every number is read from the data files, not typed here.
 import { D, REPO, $, $$, esc, code, MONTHS, recallData } from './ui.js';
 
-const PARTS = [['real', 'Real recalls'], ['run', 'What happened in this run'], ['rules', '14 real recalls as rules'], ['meko', 'Meko'], ['database', 'YugabyteDB'], ['limits', 'Limits']];
+const PARTS = [['real', 'Real recalls'], ['run', 'What happened in this run'], ['rules', '14 real recalls as rules'], ['own', 'Your own chats'], ['meko', 'Meko'], ['database', 'YugabyteDB'], ['limits', 'Limits']];
 
 export async function howPage(main, part) {
   main.innerHTML = `<h1>How it works</h1>
@@ -10,10 +10,11 @@ export async function howPage(main, part) {
   ${PARTS.map(([k]) => `<section class="part" id="how-${k}"></section>`).join('')}
   <div class="go"><a class="btn" href="#start">Back to the start</a></div>`;
   const R = await recallData(); if (!$('#how-run')) return;
-  real($('#how-real'), R); run($('#how-run')); rules($('#how-rules'), R); meko($('#how-meko')); database($('#how-database')); limits($('#how-limits'));
+  real($('#how-real'), R); run($('#how-run')); rules($('#how-rules'), R); own($('#how-own'), await ownData()); meko($('#how-meko')); shared(); database($('#how-database')); limits($('#how-limits'));
   const to = { measured: 'run', learning: 'run' }[part] ?? part;
   if (to) { const at = () => $(`#how-${to}`)?.scrollIntoView(); at(); document.fonts?.ready.then(at); }
 }
+let ownFile = null; const ownData = () => (ownFile ??= fetch(`own_measure.json${new URL(import.meta.url).search}`).then((r) => r.json()));
 const num = (n) => n.toLocaleString('en-US');
 /** What was real in a measurement and what was made up. Said above every table. */
 const both = (yes, no) => `<dl class="both"><dt>Real</dt><dd>${yes}</dd><dt>Made up</dt><dd>${no}</dd></dl>`;
@@ -48,8 +49,24 @@ function rules(box, { measured: { ours, reread } }) {
     <li>Our ${ours.contacted_for_nothing} needless questions come from one kind of sentence, "a friend rides one, mine is another". We left it, because fixing it after seeing the result would be fitting it to the test.</li>
     <li>One run, one prompt for the model, not tuned. Claude wrote the chats, the reader and the prompt. <a href="${REPO}/blob/main/data/real_measure.json">Every chat and both results</a>.</li></ul>`;
 }
+function own(box, sets) {
+  const wrong = sets.flatMap((s) => s.wrong);
+  box.innerHTML = `<h2>Your own chats</h2>${both('The two recalls behind most of the chats, and every call to the model.', 'The chats, and a returns policy that went from 30 to 60 days.')}
+  <p>Code finds model numbers, codes, dates and the store's answer. If a chat has two products, somebody else's product, a doubt or a guess, the model reads it. It can only pick from lists: this line, that number. The rule then decides, and a chat with no line to show goes to a person.</p>
+  ${table('Rough chats, right results written first', ['Right', 'Should hear, left alone', 'Contacted for nothing', 'Handed to a person', 'Code alone, right'], sets.map((s) => [s.name, `${s.right} of ${s.chats}`, `${s.missed} of ${s.should_hear}`, s.messages_for_nothing, s.to_a_person, `${s.code_alone.right}, and ${s.code_alone.to_a_person} to a person`]))}
+  ${sets.map((s) => `<p class="small gap">${esc(s.note)}</p>`).join('')}
+  ${wrong.length ? `<h3 class="later">What went wrong</h3><table class="wrong stacked"><thead><tr><th>The chat</th><th>Got</th><th>Should be</th></tr></thead><tbody>${wrong.map((w) => `<tr><td>${w.lines.map((l) => `<b>${l.who === 'store' ? 'Store' : 'Customer'}:</b> ${esc(l.text)}`).join('<br>')}</td><td data-l="Got">${esc(w.got)}</td><td data-l="Should be">${esc(w.expect)}</td></tr>`).join('')}</tbody></table>` : ''}
+  <p class="small gap"><a href="${REPO}/tree/main/evidence">Every chat and result</a>. English only. <a href="#own">Try it on your own chats</a></p>`;
+}
+/** Proof that sharing really happened in the saved run: the notes a person approved for every desk. */
+function shared() {
+  const l = D.next.lesson; const notes = [...D.memories.filter((m) => m.promoted), ...(l.shared ? [{ kind: 'lesson', id: l.id, day: 'after the change' }] : [])]; const name = { fact: 'Recall fact', withdrawn: 'Old range withdrawn', lesson: 'What to ask first' }; const box = document.createElement('div'); box.id = 'how-shared';
+  box.innerHTML = `<h3 class="later">Shared with every desk, in the saved run</h3><p>Visitors do not share. What you save on the live desk is marked for your visit, so one visitor's what-if cannot reach another. In the saved run a person approved these, and ${code('promote', 'memory_promote')} gave them to all four agents. A script stood in for that person.</p>
+  <table class="uses stacked"><thead><tr><th>Note</th><th>Approved by</th><th>Memory id</th></tr></thead><tbody>${notes.map((m) => `<tr><th scope="row">${name[m.kind] ?? m.kind}, ${m.day}${m.status === 'retired' ? ', since retired' : ''}</th><td>${esc(m.approved_by ?? 'Shift lead')}</td><td class="id">${esc(m.id)}</td></tr>`).join('')}</tbody></table>`;
+  $('#how-meko').append(box);
+}
 function limits(box) {
-  box.innerHTML = `<h2>Limits</h2><ul class="plain-list"><li>We wrote both the customers and the app. Real chats will be messier.</li><li>Recall tables were typed in and turned into rules by hand.</li><li>A copy retyped by hand is found only if it gives the same models and codes in a form the app can read.</li><li>People told outside these conversations cannot be found.</li><li>The live desk takes a limited number of visits a day. After that the page says so and shows a recorded visit.</li></ul>`;
+  box.innerHTML = `<h2>Limits</h2><ul class="plain-list"><li>We wrote the customers, the tests and the app. Real chats will be messier. <a href="#own">Try some of yours</a>.</li><li>Recall tables were typed in and turned into rules by hand.</li><li>A copy retyped by hand is found only if it gives the same models and codes in a form the app can read.</li><li>People told outside these conversations cannot be found.</li><li>The live desk takes a limited number of visits a day. After that the page says so and shows a recorded visit.</li></ul>`;
 }
 /** Real US recalls. Every number is counted from the file, and only the notices that state a number are added up. */
 function real(box, R, all = false) {

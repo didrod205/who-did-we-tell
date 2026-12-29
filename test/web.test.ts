@@ -31,5 +31,5 @@ test('the recorded visit is one real visit, complete, with nothing secret in it'
 });
 test('every file the page loads carries the version of this build', () => {
   const html = readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8'); const v = pageVersion();
-  assert.equal(html, indexPage(html, v)); assert.equal(html.split(`?v=${v}`).length - 1, 12);
+  assert.equal(html, indexPage(html, v)); assert.equal(html.split(`?v=${v}`).length - 1, 14);
 });

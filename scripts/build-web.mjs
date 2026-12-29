@@ -41,11 +41,11 @@ export function codeLinks() {
     return [k, `${file}#L${n + 1}`];
   }));
 }
-export const ENGINE = ['notices', 'rule', 'reader', 'live', 'change'];
+export const ENGINE = ['notices', 'rule', 'reader', 'live', 'change', 'own'];
 /** Every file the page loads carries the same version, made from what is in them. A browser that kept an old file asks for the new one. */
-const SCRIPTS = ['app.js', 'how.js', 'ui.js', 'live.js', 'recheck.js', ...ENGINE.map((f) => `engine/${f}.js`)];
+const SCRIPTS = ['app.js', 'how.js', 'own.js', 'ui.js', 'live.js', 'recheck.js', ...ENGINE.map((f) => `engine/${f}.js`)];
 export function pageVersion() {
-  const h = createHash('sha256'); for (const f of ['app.css', 'data.json', 'recalls.json', 'recorded_visit.json', ...SCRIPTS]) h.update(read(`docs/${f}`));
+  const h = createHash('sha256'); for (const f of ['app.css', 'data.json', 'recalls.json', 'recorded_visit.json', 'own_sample.json', 'own_measure.json', ...SCRIPTS]) h.update(read(`docs/${f}`));
   return h.digest('hex').slice(0, 10);
 }
 export function indexPage(html, v) {
@@ -59,6 +59,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const data = JSON.stringify({ ...webData(), code: codeLinks() });
   writeFileSync(new URL('docs/data.json', root), data);
   writeFileSync(new URL('docs/recalls.json', root), JSON.stringify(recallData()));
+  for (const f of ['own_sample.json', 'own_measure.json']) writeFileSync(new URL(`docs/${f}`, root), JSON.stringify(JSON.parse(read(`data/${f}`))));
   writeFileSync(new URL('docs/index.html', root), indexPage(read('docs/index.html'), pageVersion()));
   console.log(`docs/data.json ${Math.round(data.length / 1024)} KB`);
 }

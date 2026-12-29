@@ -1,3 +1,5 @@
 Tue Dec 29 10:36:50 KST 2026
 set_second.json: Tue Dec 29 11:59:44 KST 2026 (before any run of it)
 set_real.json: fixed 2026-12-29 13:27 KST, before any model read it
+set_own_rough.json 2026-12-29T15:34:02+09:00 sha256 6c8c239d3c9354a872b784b78bdf80741046c131ec88767d677951d696495494
+set_own_written.json 2026-12-29T15:42:05+09:00 sha256 8b81d3644738faaa01297bfd0d2d20771f679ac5a4d32e7d70561cae9eb5edc1

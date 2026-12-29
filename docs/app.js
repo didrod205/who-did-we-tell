@@ -6,6 +6,7 @@ import { codeAt, decide, findModels, isCode, monthNo } from './engine/rule.js';
 import { FIRST, OLD_END, REAL_END, STARRED, WIDER } from './engine/notices.js';
 import { safetyReply } from './engine/reader.js';
 import { howPage } from './how.js';
+import { ownPage, ownStamp } from './own.js';
 
 const main = $('#main');
 const SAVED_WEEK = monthNo(REAL_END), OLD_WEEK = monthNo(OLD_END);
@@ -73,6 +74,7 @@ function start() {
       <li class="fact"><p class="when">${day(FIRST.day)}<span>Real notice</span></p><b>${FIRST.units} US dishwashers are recalled</b><p>The power cord can overheat. <a href="${FIRST.url}">CPSC notice ${FIRST.number}</a></p></li>
       <li class="told"><p class="when">${day(n.day)}<span>Made up</span></p><dl><dt>Nora calls the store</dt><dd>${esc(n.thread.replace('Phone note: caller has', 'Caller has'))}</dd><dt>The store's AI agent</dt><dd>${esc(n.reply).replace('is not in recall 16-003', '<mark>is not in recall 16-003</mark>')}</dd></dl></li>
       <li class="fact grew"><p class="when">${day(WIDER.day)}<span>Real notice, ${DAYS} days after the first</span></p><b>The recall grows by ${WIDER.units.toLowerCase()}</b><p>FD 9406 is now in it. Nobody has told Nora. <a href="${WIDER.url}">CPSC notice ${WIDER.number}</a></p></li>
+      <li class="fact end"><p class="when">Then this app looks<span>Saved run, made-up store</span></p><b>${told()} people had been told the old range</b><p>${count('contact')} to contact, ${count('ask')} to ask one question, ${count('leave')} to leave alone, ${count('person')} for a person to read.</p></li>
     </ol></div>`;
 }
 
@@ -92,7 +94,7 @@ function receipt(y) {
   const used = y.notes.filter((n) => n.applied), rest = y.notes.filter((n) => !n.applied);
   return `<h2>What it had to go on</h2><ul class="notes">${used.map((n) => `<li class="used"><span>Used</span><div>${brief(n.text, y.reading.units[0]?.model)}</div></li>`).join('') || '<li><span>Used</span><span>None</span></li>'}</ul>
   ${rest.length ? `<details><summary>${rest.length} more it got and did not use</summary><ul class="notes">${rest.map((n) => `<li><span>${n.s}</span><div>${brief(n.text, y.reading.units[0]?.model)}</div></li>`).join('')}</ul></details>` : ''}
-  ${(y.live || y.recorded) && y.setAside ? `<p class="small gap">${y.setAside} more came from outside the store's own notes, such as what Meko picked up from earlier visitors. The agent left ${y.setAside === 1 ? 'it' : 'them'} out.</p>` : ''}
+  ${(y.live || y.recorded) && y.setAside ? `<details><summary>${y.setAside} left out</summary><p class="small">These came from outside the store's own notes, such as what Meko picked up from earlier visitors. The agent did not use ${y.setAside === 1 ? 'it' : 'them'}.</p></details>` : ''}
   ${y.live || y.recorded ? ids([['Meko conversation', y.conversation], ['Turn', y.message]]) : ''}`;
 }
 function answered(y) {
@@ -154,14 +156,14 @@ const tally = () => `<dl class="tally">${Object.entries(GROUPS).map(([g, [t]]) =
 const didLine = (text, more = '', state = 'yes') => `<li class="${state}"><i aria-hidden="true"></i><div><p>${text}</p>${more}</div></li>`;
 const LINES = {
   receipt: (s) => didLine(`${words().Your} answer was read back from ${s.read_from === 'Meko' ? 'Meko' : 'Postgres, because Meko could not show the new turn yet'}.`, more('The ids', ids([['Conversation', s.conversation], ['Turn', s.message]]))),
-  saved: (s) => didLine('The new range is saved in shared memory.', more('The memory', `${brief(s.text, visitorModel())}${ids([['Memory id', s.id]])}`)),
+  saved: (s) => didLine(`The new range is saved in Meko, marked for ${rec() ? 'that' : 'your'} visit only. In a real store a person shares it with every desk.`, more('The memory', `${brief(s.text, visitorModel())}${ids([['Memory id', s.id]])}`)),
   withdrawn: (s) => didLine(`The old range is withdrawn, for ${rec() ? 'that' : 'your'} visit only.`, more('The note that says so', `${brief(s.text, visitorModel())}${ids([['Memory id', s.id]])}`)),
   found: (s) => didLine(`The database found ${s.rows} answers that rested on the old range.${s.yours ? (rec() ? ' One is the visitor\'s.' : ' One is yours.') : ''}`, more('The SQL', `<p class="small">One query, run on ${esc(s.ran_on)}. It returned ${s.rows} rows.</p><pre tabindex="0">${esc(s.sql)}</pre>`)),
   checked: () => didLine(`Each answer was worked out again: ${count('contact')} to contact, ${count('ask')} to ask, ${count('leave')} to leave alone, ${count('person')} for a person to read.`),
 };
 const visitorModel = () => S.visit.you?.reading.units[0]?.model;
 const more = (t, html) => `<details><summary>${t}</summary>${html}</details>`;
-const WAIT = [['receipt', 'Read your answer back from Meko'], ['saved', 'Save the new range in shared memory'], ['withdrawn', 'Withdraw the old range'], ['found', 'Find every answer that rested on it'], ['checked', 'Work each one out again']];
+const WAIT = [['receipt', 'Read your answer back from Meko'], ['saved', 'Save the new range in Meko'], ['withdrawn', 'Withdraw the old range'], ['found', 'Find every answer that rested on it'], ['checked', 'Work each one out again']];
 
 function liveLines(done) {
   const next = WAIT.findIndex(([k]) => !done[k]);
@@ -170,7 +172,7 @@ function liveLines(done) {
 function hereLines(run) {
   const saved = run.to === REAL_END; const mine = me && results().get('you').g !== 'never';
   return [
-    didLine(saved ? 'The new range, as the saved run stored it in shared memory.' : 'The new range, written here in your browser.', more('The memory', `${brief(run.new_memory.text, visitorModel())}${ids([['Memory id', run.new_memory.id]])}`)),
+    didLine(saved ? 'The new range. In the saved run a person approved it, and it was shared with every desk. <a href="#how/shared">See the record</a>' : 'The new range, written here in your browser.', more('The memory', `${brief(run.new_memory.text, visitorModel())}${ids([['Memory id', run.new_memory.id]])}`)),
     didLine('The old range is withdrawn.', more('The note that says so', `${brief(run.withdrawn.text, visitorModel())}${ids([['Memory id', run.withdrawn.id]])}`)),
     didLine(`The links in the saved run lead to ${told() - (mine ? 1 : 0)} answers that rested on the old range.${mine ? ' Yours makes ' + told() + '.' : ''}`, more('The SQL', `<p class="small">The live desk runs this on YugabyteDB AMP, serverless Postgres. The saved run used embedded Postgres. Nothing ran in a database just now.</p><pre tabindex="0">${esc(D.told_sql.trim())}</pre>`)),
     LINES.checked(),
@@ -283,7 +285,7 @@ function toldPage() {
     : `<button type="button" class="btn" id="file">${rec() ? 'See it approved and filed' : r?.draft ? 'Approve this message' : 'File the notice'}</button><p class="small" role="status" id="filing">${rec() ? 'The recorded visitor approved this message. Nothing was sent.' : r?.draft ? 'Written by code from the dates and ranges. It waits for a person, and here that is you. Nothing is sent.' : `The notice records who had been told${me ? ', you too' : ''}. Nothing is sent.`}</p>`}</div></section>
     <dl class="book"><div><dt>${isMe ? words().You : esc(p.first)} asked</dt><dd><p class="small">${day(p.day)}, ${esc(AGENT[p.agent].toLowerCase())}</p><p class="said">${esc(p.thread)}</p></dd></div>
       <div><dt>We answered</dt><dd class="said">${esc(p.reply)}</dd></div>
-      <div><dt>It rested on</dt><dd>${used ? brief(used.text ?? D.texts[used.id], p.reading.units[0]?.model) : 'No note.'}</dd></div>
+      <div><dt>It rested on</dt><dd>${used ? `<details class="fold"><summary>The recall note the desk had</summary>${brief(used.text ?? D.texts[used.id], p.reading.units[0]?.model)}</details>` : 'No note.'}</dd></div>
       ${r ? `<div><dt>Worked out again</dt><dd>${turnAgain(r, g)}</dd></div>` : ''}
       ${isMe ? '' : `<div><dt>The full record</dt><dd><a href="#person/${p.id}">Every step, with ids</a></dd></div>`}</dl></div>
   <section class="crowd"><h2>${isMe && r ? `${words().You} ${rec() ? 'is' : 'are'} one of ${n}` : `${n} people were told`}</h2><p class="sub">Not all of them need a message. Pick anyone to see how the old range reached them.</p>
@@ -427,14 +429,14 @@ function secondDesk() {
   const { you: y, again: a, lesson, run, late } = S.visit; const asks = y.conclusion === 'cannot_tell';
   const w = words(); const first = slip({ from: 'Store chat', when: `${day(y.day)}, before`, who: w.You, asked: y.said, reply: esc(y.reply) });
   if (!a) {
-    if (!asks) return `<div class="pair">${first}<section class="turnto"><h2>Now ask another desk</h2><p>The returns desk has not seen ${rec() ? 'that' : 'your'} chat. It has only the shared memory.</p><button type="button" class="btn" id="second">${rec() ? 'See what the returns desk said' : 'Ask the returns desk the same thing'}</button><p class="small" role="status" id="busy"></p></section></div>`;
+    if (!asks) return `<div class="pair">${first}<section class="turnto"><h2>Now ask another desk</h2><p>The returns desk has not seen ${rec() ? 'that' : 'your'} chat. It has only what Meko holds.</p><button type="button" class="btn" id="second">${rec() ? 'See what the returns desk said' : 'Ask the returns desk the same thing'}</button><p class="small" role="status" id="busy"></p></section></div>`;
     const n = count('ask');
     return `<div class="pair">${first}<section class="turnto"><h2>Why could we not tell you?</h2><p>${n} of ${told()} people are under Ask, and you are one. The desks gave the range first and asked for the label last, so those chats ended without it. One habit would change that:</p>
       <blockquote>When a customer asks whether a dishwasher is safe, first ask for the model number and the serial code.</blockquote>
       <button type="button" class="btn" id="teach">Teach the desks to ask first</button><p class="small" role="status" id="busy">It changes nothing until you approve it. Then the returns desk gets your question again.</p></section></div>`;
   }
   const used = a.notes.find((n) => n.applied), needs = !!a.asked_first; const lines = [];
-  if (lesson && !S.visit.next) lines.push(didLine(lesson.live ? 'The lesson is saved in shared memory, for your visit.' : 'The lesson, kept in this browser.', more('The lesson', `<p>${note(lesson.lesson.text)}</p>${ids([['Memory id', lesson.lesson.id]])}`)));
+  if (lesson && !S.visit.next) lines.push(didLine(lesson.live ? 'The lesson is saved in Meko, for your visit only.' : 'The lesson, kept in this browser.', more('The lesson', `<p>${note(lesson.lesson.text)}</p>${ids([['Memory id', lesson.lesson.id]])}`)));
   if (needs) lines.push(didLine(`The returns desk ${a.live ? `found the lesson${a.lesson_from === 'Postgres' ? ' in Postgres, because the search in Meko did not bring it back' : ' in Meko'}` : 'read the lesson'} and asked before it answered.`));
   else if (used) lines.push(didLine(`The returns desk ${a.live ? 'searched Meko itself and ' : ''}answered from ${used.kind === 'fact' ? 'the new range' : 'one of the store\'s notes'}.`, more('The note it used', `${brief(used.text, visitorModel())}${ids([['Memory id', a.live ? used.id : null], ['Conversation', a.conversation], ['Turn', a.message]])}`)));
   if (a.live && a.withdrawn_for_you.length) lines.push(didLine(`It left out ${a.withdrawn_for_you.length} note${a.withdrawn_for_you.length > 1 ? 's' : ''} that still gave recall 16-003 on its own.`, more('What it left out', `<ul>${a.withdrawn_for_you.map((n) => `<li>${brief(n.text, visitorModel())}</li>`).join('')}</ul>`)));
@@ -462,7 +464,7 @@ function lessonForAll() {
   if (!a || (a.asked_first && !next)) return '';
   if (!next) return strip({ rows, done: false, middle: `<button type="button" class="btn" id="teachall">${rec() ? 'See it approved' : 'Approve the lesson'}</button><p class="small" role="status" id="busy2">${rec() ? '' : 'It changes nothing until you approve it.'}</p>`, last: '<p>A new customer writes in as soon as the lesson is approved.</p>' });
   const how = `${run.recorded ? 'Recorded.' : next.live ? 'Live, answered now.' : 'Answered in your browser by the same code.'}${next.live && next.lesson_from ? ` The desk found the lesson in ${next.lesson_from === 'Meko' ? 'Meko' : 'Postgres, because the search in Meko did not bring it back'}. This chat is not saved, to spare turns.` : ''}`;
-  return strip({ rows, done: true, middle: `<p class="small">${lesson.live ? `Saved in shared memory, for ${rec() ? 'that' : 'this'} visit.` : 'Kept in this browser.'}${lesson.replayed ? " Then Meko's self-learning ran a saved question again." : ''}</p>${more('The ids', `<p>${note(lesson.lesson.text)}</p>${ids([['Memory id', lesson.lesson.id], ['Test prompt', lesson.replayed?.prompt]])}`)}`,
+  return strip({ rows, done: true, middle: `<p class="small">${lesson.live ? `Saved in Meko, for ${rec() ? 'that' : 'this'} visit only. In the saved run it was shared with every desk.` : 'Kept in this browser.'}${lesson.replayed ? " Then Meko's self-learning ran a saved question again." : ''}</p>${more('The ids', `<p>${note(lesson.lesson.text)}</p>${ids([['Memory id', lesson.lesson.id], ['Test prompt', lesson.replayed?.prompt]])}`)}`,
     last: `${chat([['The next customer', next.said], ['Returns desk', next.reply]])}<p class="small">${how}</p>${more('Without the lesson', `<p>${esc(next.without_lesson)}</p>`)}` });
 }
 async function teachAll(b) {
@@ -481,16 +483,16 @@ function after() {
   if (needRun()) return;
   const { you: y, again: a, filed } = S.visit;
   const head = !y ? 'The next customer hears the new answer' : !a ? 'Does the next desk know?' : a.asked_first ? 'Now the desk asks first' : a.conclusion !== y.conclusion ? 'The next desk gives the new answer' : a.conclusion === 'not_applicable' ? 'The next desk says the same' : 'The next desk works from the new range';
-  main.innerHTML = `<h1>${head}</h1><p class="sub">${!y ? 'The old range left search. The record of who was told stays.' : a ? 'Same question, another agent, the same shared memory.' : `The change is in. One agent gave ${words().you} the old answer, and three others share its memory.`}</p>
+  main.innerHTML = `<h1>${head}</h1><p class="sub">${!y ? 'The old range left search. The record of who was told stays.' : a ? 'Same question, another agent, the same Meko datapack.' : `The change is in. One agent gave ${words().you} the old answer, and three others share its memory.`}</p>
   <div id="desk2">${y ? secondDesk() : savedDesks()}</div>${lessonForAll()}
   <div class="two filed"><div>${filed ? paper(filed.notice) : `<section class="paper"><h2>Correction notice for a shared fact</h2><p class="gap">Not filed yet. It waits for an approval on the page before.</p><p class="gap"><a class="btn plain" href="#told">Go back and approve</a></p></section>`}</div>
   <section class="no-print">${filed ? `<h2>${filed.live ? 'Filed in Meko' : !y && S.week === SAVED_WEEK ? 'The saved run\'s notice' : 'Written in your browser'}</h2><p class="gap">${filed.live ? `This is the notice as Meko gave it back${filed.same ? ', letter for letter what was sent' : ''}.${rec() ? ' On file, the visitor\'s line says "You".' : ''}` : !y && S.week === SAVED_WEEK ? 'Filed in Meko during the saved run. A script stood in for the shift lead.' : 'The live desk files this in Meko. This one was written here, by the same function.'}</p>${filed.live ? ids([['Artifact', filed.artifact]]) : ''}<p class="gap"><button class="btn plain" type="button" id="print">Print it on one page</button></p><div class="space"></div>` : ''}${leftSearch()}</section></div>
-  <div class="go"><a class="btn${y && (!a || !S.visit.next && !a.asked_first) ? ' plain' : ''}" href="#how">See how it works</a><button type="button" class="linkish" id="over">Start again</button></div>`;
+  <div class="go"><a class="btn${y && (!a || !S.visit.next && !a.asked_first) ? ' plain' : ''}" href="#how">See how it works</a><a class="btn plain" href="#own">Try it on your own chats</a><button type="button" class="linkish" id="over">Start again</button></div>`;
   $('#print')?.addEventListener('click', () => print()); $('#over').addEventListener('click', () => { startOver(); location.hash = 'start'; });
   $('#second')?.addEventListener('click', (e) => askSecond(e.currentTarget, 'The returns desk is searching the shared memory.'));
   $('#teachall')?.addEventListener('click', (e) => teachAll(e.currentTarget));
   $('#teach')?.addEventListener('click', async (e) => {
-    const b = e.currentTarget; b.disabled = true; $('#busy').textContent = 'Saving the lesson in shared memory.';
+    const b = e.currentTarget; b.disabled = true; $('#busy').textContent = 'Saving the lesson in Meko.';
     const got = S.visit.run.live ? await live.teachLive(y) : null; if (S.visit.you !== y) return;
     const rows = under('ask').map(({ p }) => ({ units: p.v.second_reading?.units ?? [] }));
     keep({ lesson: got ?? live.teachHere(rows, told()) }); await askSecond(b, 'The lesson is shared. The returns desk is reading your question.');
@@ -509,12 +511,13 @@ const toView = (s) => { if (innerWidth <= 860) $(s)?.scrollIntoView({ block: 'st
 // ---------- routing ----------
 const STEPS = [['ask', 'Ask'], ['change', 'The recall grows'], ['told', 'We told you'], ['after', 'After']];
 addEventListener('beforeprint', () => $$('details[data-print]').forEach((d) => { d.open = true; }));
-const PAGES = { start: [start, 'Who Did We Tell?'], ask: [askPage, 'Ask'], change: [change, 'The recall grows'], told: [toldPage, 'We told you'], person: [(id) => personPage(id), 'One person'], after: [after, 'After'], how: [(id) => howPage(main, id), 'How it works'] };
+const PAGES = { start: [start, 'Who Did We Tell?'], ask: [askPage, 'Ask'], change: [change, 'The recall grows'], told: [toldPage, 'We told you'], person: [(id) => personPage(id), 'One person'], after: [after, 'After'], how: [(id) => howPage(main, id), 'How it works'], own: [() => ownPage(main), 'Your own chats'] };
 const MOVED = { people: 'told', learning: 'how/run', measured: 'how/run', meko: 'how/meko', real: 'how/real' };
 let repaint = null, first = true;
 function stamp(page) {
   const y = S.visit.you, made = 'The recall is real. The store, the customers and their words are made up. Nothing is sent.';
   if (page === 'start') return '<b>Real recall, made-up store</b><span>Both recall notices are real. The store, Nora and what they say are made up.</span>';
+  if (page === 'own') return ownStamp();
   if (page === 'how') return `<b>Real recall, made-up store</b><span>${made}</span>`;
   if (page === 'ask' && !y) return `<b>Ask</b><span>${made}</span>`;
   if (y?.recorded) return `<b>Recorded live visit, 29 December 2026</b><span>${made}</span>`;
@@ -528,8 +531,8 @@ function render(top = true) {
   if (!PAGES[page]) page = 'start';
   repaint = null; const at = location.hash; PAGES[page][0](id); if (location.hash !== at) return; // the page sent the visitor elsewhere
   const now = page === 'person' ? 'told' : page;
-  $('#steps').innerHTML = page === 'start' ? '' : `<ol>${STEPS.map(([k, t], i) => `<li><a href="#${k}"${k === now ? ' aria-current="step"' : ''}>${i + 1} <span>${k === 'told' && (!me || rec()) ? 'Who we told' : t}</span></a></li>`).join('')}</ol>`;
-  $('.howlink').toggleAttribute('aria-current', page === 'how'); $('.stamp').innerHTML = stamp(page);
+  $('#steps').innerHTML = page === 'start' || page === 'own' ? '' : `<ol>${STEPS.map(([k, t], i) => `<li><a href="#${k}"${k === now ? ' aria-current="step"' : ''}>${i + 1} <span>${k === 'told' && (!me || rec()) ? 'Who we told' : t}</span></a></li>`).join('')}</ol>`;
+  for (const a of $$('.howlink')) a.toggleAttribute('aria-current', a.hash === `#${page}`); $('.stamp').innerHTML = stamp(page);
   document.title = page === 'start' ? PAGES.start[1] : `${PAGES[page][1]} | Who Did We Tell?`;
   if (!first) { if (top && !(page === 'how' && id)) scrollTo(0, 0); const h = $('h1', main); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
   first = false;

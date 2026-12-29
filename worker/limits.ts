@@ -2,11 +2,11 @@
 // One visitor can use two turns: the question, and the same question at another desk after the change. Both are set aside when the first is asked,
 // so nobody who was let in is turned away halfway.
 export interface Store { get(k: string): Promise<number | undefined>; put(k: string, v: number): Promise<unknown>; delete(k: string[]): Promise<unknown>; list(o: { prefix: string }): Promise<Map<string, number>> }
-export type Limits = { perVisitor: number; perVisitorBefore: number; from: string; to: string; judgingDay: number; judgingPot: number; otherDay: number; otherPot: number; neuronsDay: number; secondLooks: number; readsDay: number };
+export type Limits = { perVisitor: number; perVisitorBefore: number; from: string; to: string; judgingDay: number; judgingPot: number; otherDay: number; otherPot: number; neuronsDay: number; secondLooks: number; readsDay: number; /** "Try it on your own chats" has a share of its own, so it can never close the live desk. */ ownNeuronsDay: number; ownChatsDay: number };
 export const TURNS_EACH = 2;
 /** Counted in visitors. Nine days in UTC cover 18 to 24 January in every time zone. In that week one address may open three visits a day, because judges can share an office.
  * On 29 December 459 turns were gone before the new saved run (176). 125 visitors in the judging week are 250 turns, 40 outside it are 80. */
-export const LIMITS: Limits = { perVisitor: 3, perVisitorBefore: 12, from: '2027-01-17', to: '2027-01-25', judgingDay: 40, judgingPot: 125, otherDay: 24, otherPot: 40, neuronsDay: 5000, secondLooks: 100, readsDay: 120 };
+export const LIMITS: Limits = { perVisitor: 3, perVisitorBefore: 12, from: '2027-01-17', to: '2027-01-25', judgingDay: 40, judgingPot: 125, otherDay: 24, otherPot: 40, neuronsDay: 5000, secondLooks: 100, readsDay: 120, ownNeuronsDay: 2000, ownChatsDay: 120 };
 export type Turn = { ok: true; left: number } | { ok: false; why: 'you' | 'today' | 'total' };
 
 export class Counter {
@@ -39,7 +39,14 @@ export class Counter {
   async spend(neurons: number) { const k = `ai:${this.day()}`; await this.s.put(k, await this.n(k) + neurons); }
   async secondLook() { const n = await this.n('looks'); if (n >= this.l.secondLooks) return false; await this.s.put('looks', n + 1); return true; }
   async mayRead(visitor: string) { const k = `ip:${this.day()}:read:${visitor}`; const n = await this.n(k); if (n >= this.l.readsDay) return false; await this.s.put(k, n + 1); return true; }
-  async counts() { const d = this.day(); return { day: d, judging: this.judging(), today: await this.n(`visitors:${d}`), other: await this.n('visitors:other'), judgingPot: await this.n('visitors:judging'), neurons: Math.round(await this.n(`ai:${d}`)), secondLooks: await this.n('looks') }; }
+  /** May the model read `n` more pasted chats? Counted per chat for the address and in neurons for everyone. What is in them is not known here. */
+  async ownTake(visitor: string, n: number): Promise<{ ok: true } | { ok: false; why: 'you' | 'today' }> {
+    const day = this.day(), k = `ip:${day}:own:${visitor}`, mine = await this.n(k); if (mine + n > this.l.ownChatsDay) return { ok: false, why: 'you' };
+    if (await this.n(`own:${day}`) >= this.l.ownNeuronsDay || await this.n(`ai:${day}`) >= this.l.neuronsDay) return { ok: false, why: 'today' };
+    await this.s.put(k, mine + n); return { ok: true };
+  }
+  async spendOwn(neurons: number) { const k = `own:${this.day()}`; await this.s.put(k, await this.n(k) + neurons); await this.spend(neurons); }
+  async counts() { const d = this.day(); return { day: d, judging: this.judging(), today: await this.n(`visitors:${d}`), other: await this.n('visitors:other'), judgingPot: await this.n('visitors:judging'), neurons: Math.round(await this.n(`ai:${d}`)), own: Math.round(await this.n(`own:${d}`)), secondLooks: await this.n('looks') }; }
   /** Counts per visitor are dropped the next day. */
   private async forget(day: string) { const old = [...(await this.s.list({ prefix: 'ip:' })).keys()].filter((k) => !k.startsWith(`ip:${day}`)); for (let i = 0; i < old.length; i += 100) await this.s.delete(old.slice(i, i + 100)); }
 }
