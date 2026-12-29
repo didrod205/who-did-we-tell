@@ -1,4 +1,6 @@
 // Shared by every page of the demo: the saved run, small helpers, and the words and marks used for each group.
+import { codeAt, codeLabel } from './engine/rule.js';
+import { WIDER } from './engine/notices.js';
 const V = new URL(import.meta.url).search; // the build puts a version here, so a new release never meets old files
 
 export const REPO = 'https://github.com/didrod205/who-did-we-tell';
@@ -14,12 +16,16 @@ export const note = (t) => esc(String(t ?? '').replace(/^(Section:|#) /, '').rep
 export const code = (k, text) => `<a href="${REPO}/blob/main/${D.code[k]}">${text}</a>`;
 
 export const MONTHS = 'January February March April May June July August September October November December'.split(' ');
-export const day = (d) => `${+d.slice(8)} ${MONTHS[+d.slice(5, 7) - 1]}`;
-export const weekCode = (week) => `26W${String(week).padStart(2, '0')}`;
+export const day = (d) => `${+d.slice(8)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+/** Serial codes are counted in months on the page, so a slider can move over them: 9401 comes right after 9312. */
+export const weekCode = (n) => codeLabel(codeAt(n));
+export const monthName = (n) => `${MONTHS[n % 12]} ${1920 + Math.floor(n / 12)}`;
+/** Real or made up, in one sentence, with the notice to read. */
+export const OWN = `<a href="${WIDER.url}">CPSC notice 18-013</a>`;
 
 export const AGENT = { store_chat: 'Store chat', phone_notes: 'Phone notes', returns_desk: 'Returns desk', parts_repair: 'Parts and repair', recall_clerk: 'Recall clerk' };
 export const SAID = {
-  safe_to_use: 'keep using it', stop_using: 'stop using it', cannot_tell: 'we cannot tell yet',
+  safe_to_use: 'not in the recall', stop_using: 'stop using it', cannot_tell: 'we cannot tell yet',
   no_basis: 'no basis for an answer', not_applicable: 'not a safety question',
 };
 export const GROUPS = {

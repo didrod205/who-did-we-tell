@@ -3,23 +3,30 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { ContextLayer, Hit } from '../src/meko.ts';
 import type { Ask, Llm } from '../src/llm.ts';
 import { askFirstReply, read, stillMissing } from '../src/reader.ts';
-import { answerLive, cleanText, MAX_CHARS, oneHeater, type Note } from '../src/live.ts';
-import { lessonText, parseLesson, parseRule, weekLabel, withdrawnText, type AskFor, type Reading } from '../src/rule.ts';
+import { answerLive, cleanText, ifYouOwnOne, MAX_CHARS, oneMachine, type Note } from '../src/live.ts';
+import { OLD_END, REAL_END, WIDER } from '../src/notices.ts';
+import { codeLabel, isCode, lessonText, monthNo, parseLesson, parseRule, withdrawnText, type AskFor, type Reading } from '../src/rule.ts';
 import { checkAgain, count, factText, notice, statesOld, widened, type Checked, type Told } from '../src/change.ts';
 import { LEFT, TOLD, type DeskDb, type Rows } from '../src/desk-db.ts';
 import type { Turn } from './limits.ts';
 
-export interface Meter { take(visitor: string, free?: boolean): Promise<Turn>; giveBack(visitor: string): Promise<void>; secondLook(): Promise<boolean>; mayRead(visitor: string): Promise<boolean>; counts(): Promise<object> }
+export interface Meter { take(visitor: string, free?: boolean): Promise<Turn>; giveBack(visitor: string): Promise<void>; secondLook(): Promise<boolean>; mayRead(visitor: string): Promise<boolean>; ready(visitor: string): Promise<object>; counts(): Promise<object> }
 export type Desk = {
   meko: ContextLayer; llm: Llm; meter: Meter; secret: string; origins: string[];
   /** The only memories and documents an answer may use: id to kind. Anything else, such as notes Meko made from other visitors, is left out. */
   seeds: Record<string, string>;
   /** Who rested on what. Without it a visitor can still ask, and the page works out the rest from the saved run. */
   db?: DeskDb;
+  /** A search saved in Meko as a test prompt. It is run again once a visitor's lesson is in. */
+  prompt?: string;
   now?: () => Date; id?: () => string; later?: (p: Promise<unknown>) => void;
 };
 const AGENT = 'store_chat', OTHER = 'returns_desk';
-const LOOKUP = 'Heater recall: which build weeks are recalled, stop using, unplug';
+const LOOKUP = 'Dishwasher recall: which models and serial codes are in it, stop using';
+/** The story's own calendar. The visitor asks between the two notices, when "not in this recall" was what the notice said. */
+export const STORY = { asked: '2016-06-14', changed: WIDER.day, after: '2017-10-23' };
+/** What the next customer writes. Made up, and the same for every visitor. */
+export const NEXT_ASKS = 'Is my dishwasher from your store on the recall list?';
 const mac = (secret: string, s: string) => createHmac('sha256', secret).update(s).digest('hex').slice(0, 40);
 const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const reply = (status: number, body: object, origin: string) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': origin, vary: 'origin' } });
@@ -39,6 +46,8 @@ export async function handle(req: Request, d: Desk): Promise<Response> {
   if (path === '/change') return body?.stream === true ? inSteps((tell) => change(body, d, visitor, origin, tell), d, origin) : change(body, d, visitor, origin);
   if (path === '/teach') return teach(body, d, visitor, origin);
   if (path === '/again') return again(body, d, visitor, origin);
+  if (path === '/next') return next(body, d, visitor, origin);
+  if (path === '/ready') return reply(200, await d.meter.ready(visitor), origin);
   if (path === '/approve') return approve(body, d, visitor, origin);
   if (path === '/counts' && owner) return reply(200, await d.meter.counts(), origin);
   return reply(404, { error: 'No such call' }, origin);
@@ -60,16 +69,16 @@ function inSteps(run: (tell: Tell) => Promise<Response>, d: Desk, origin: string
 }
 
 async function ask(b: any, d: Desk, visitor: string, owner: boolean, origin: string) {
-  const said = cleanText(b?.said); const model = String(b?.label?.model ?? ''), week = Number(b?.label?.week);
+  const said = cleanText(b?.said); const model = String(b?.label?.model ?? ''), code = String(b?.label?.code ?? '');
   if (!said || said.length > MAX_CHARS) return reply(400, { error: `Write 1 to ${MAX_CHARS} characters.` }, origin);
-  if (!/^QT-\d{3}$/.test(model) || !Number.isInteger(week) || week < 1 || week > 53) return reply(400, { error: 'That label does not look right.' }, origin);
+  if (!/^[A-Z0-9]{6,12}$/.test(model) || !isCode(code)) return reply(400, { error: 'That label does not look right.' }, origin);
   const turn = await d.meter.take(visitor, owner); if (!turn.ok) return reply(429, { resting: true, why: turn.why }, origin);
   let saving = false;
   try {
-    const session = `live-${d.id?.() ?? crypto.randomUUID()}`; const day = (d.now?.() ?? new Date()).toISOString().slice(0, 10);
+    const session = `live-${d.id?.() ?? crypto.randomUUID()}`; const day = STORY.asked;
     const conversation = await d.meko.conversation(AGENT, session, 'Live desk: a visitor', { live: true, day });
     const spent: { name: string; input: number; output: number }[] = [];
-    const reading = (pass: 1 | 2) => read(d.llm, said, pass, (input, output) => { spent.push({ name: pass === 1 ? 'read the customer' : 'second reading', input, output }); }).then((r) => oneHeater(r, said));
+    const reading = (pass: 1 | 2) => read(d.llm, said, pass, (input, output) => { spent.push({ name: pass === 1 ? 'read the customer' : 'second reading', input, output }); }).then((r) => oneMachine(r, said));
     // Both readings are taken now, so the check after the recall grows needs no second live call.
     const [found, first, second] = await Promise.all([d.meko.search({ conversation, agent: AGENT, query: said, limit: 20 }), reading(1), reading(2).catch((): Reading | null => null)]);
     const pick = (hits: Hit[]): Note[] => hits.filter((h) => d.seeds[h.id]).map((h) => ({ id: h.id, kind: d.seeds[h.id], text: h.text }));
@@ -82,14 +91,14 @@ async function ask(b: any, d: Desk, visitor: string, owner: boolean, origin: str
     // A search that failed is not "no recall found". Say the desk is resting instead.
     if (a.conclusion === 'no_basis' && failed.length) throw new Error(`Search failed: ${failed.join(', ')}`);
     const received = notes.map((n, i) => ({ s: `S${i + 1}`, id: n.id, kind: n.kind, shown: true, applied: n.id === a.applied }));
-    const receipt = { live: true, story_day: day, asked_at: (d.now?.() ?? new Date()).toISOString(), label: { model, week }, reading: first, second_reading: second, conclusion: a.conclusion, per_unit: a.per_unit, rule: a.rule, received, set_aside: dropped, looked_twice: twice };
+    const receipt = { live: true, story_day: day, asked_at: (d.now?.() ?? new Date()).toISOString(), label: { model, code }, reading: first, second_reading: second, conclusion: a.conclusion, per_unit: a.per_unit, rule: a.rule, received, set_aside: dropped, looked_twice: twice };
     saving = true;
     const message = await d.meko.addTurn({ conversation, agent: AGENT, input: said, output: a.reply, reasoning: `${a.applied ? `Used ${a.applied}. ` : 'Used no memory. '}Conclusion by rule: ${a.conclusion}.`, plan: ['context_search', 'read the customer twice', 'apply the recall rule', 'reply'], meta: { receipt }, seed: session });
     const tokens = (async () => { for (const s of spent) await d.meko.trackTokens?.({ conversation, agent: AGENT, model: d.llm.name, ...s }); })().catch(() => {});
     d.later ? d.later(tokens) : await tokens;
     const link = keepLink(d, markOf(d, conversation), { conversation, message, said, reply: a.reply, receipt: { ...receipt, received: received.map((r) => ({ ...r, text: notes.find((n) => n.id === r.id)!.text })) } }).catch((e) => console.log('link:', String(e?.message).slice(0, 160))); // tried again at /change
     d.later ? d.later(link) : await link;
-    return reply(200, { live: true, day, said, reply: a.reply, reading: first, second_reading: second, conclusion: a.conclusion, notes: received.map((r) => ({ ...r, text: notes.find((n) => n.id === r.id)!.text })), set_aside: dropped, conversation, message, key: mac(d.secret, conversation), model: d.llm.name, left: turn.left }, origin);
+    return reply(200, { live: true, day, asked_at: receipt.asked_at, said, reply: a.reply, if_you_own_one: ifYouOwnOne([...first.units, ...(second?.units ?? []), { model, code }]), reading: first, second_reading: second, conclusion: a.conclusion, notes: received.map((r) => ({ ...r, text: notes.find((n) => n.id === r.id)!.text })), set_aside: dropped, conversation, message, key: mac(d.secret, conversation), model: d.llm.name, left: turn.left }, origin);
   } catch (e) {
     if (!saving) await d.meter.giveBack(visitor);
     console.log('live desk:', String((e as Error).message).slice(0, 200));
@@ -117,7 +126,7 @@ async function find(b: any, d: Desk, visitor: string, origin: string) {
 // A visitor's memories carry the visitor's mark as their agent. Meko searches across agents, so the mark is checked on every hit, against the ids Postgres holds for this visitor.
 const markOf = (d: Desk, conversation: string) => `visitor-${mac(d.secret, `mark|${conversation}`).slice(0, 16)}`;
 const HOURS = 12;
-type Visit = { to_week: number; old_memory: string; new_memory: string | null; withdrawn_memory: string | null; asked_again: boolean; notice_hash: string | null; approved: boolean };
+type Visit = { to_code: string; old_memory: string; new_memory: string | null; withdrawn_memory: string | null; asked_again: boolean; notice_hash: string | null; approved: boolean };
 const factOf = (d: Desk) => Object.keys(d.seeds).find((k) => d.seeds[k] === 'fact')!;
 
 /** The answer and what it rested on, as rows only this visitor can see. */
@@ -147,17 +156,17 @@ async function receiptOf(d: Desk, conversation: string) {
 const visitOf = async (db: Rows) => (await db.q<Visit>("select * from visit where owner = current_setting('desk.visitor', true)"))[0];
 const lessonOf = async (db: Rows): Promise<{ id: string; text: string } | null> => (await db.q<{ id: string; text: string }>("select id, text from memory_node where owner = current_setting('desk.visitor', true) and kind = 'lesson'"))[0] ?? null;
 /** One recursive query finds everyone who was told, then the rule runs again for each. */
-async function checkEveryone(d: Desk, db: Rows, to: number, tell: Tell = () => {}) {
-  const fact = factOf(d); const [f] = await db.q<{ text: string }>('select text from memory_node where id = $1', [fact]); const old = parseRule(f.text)!, now = widened(old, to);
+async function checkEveryone(d: Desk, db: Rows, to: string, tell: Tell = () => {}) {
+  const fact = factOf(d); const [f] = await db.q<{ text: string }>('select text from memory_node where id = $1', [fact]); const old = parseRule(f.text)!, now = widened(to);
   const told = (await db.q<Told>(TOLD, [fact])).filter((t) => t.agent !== OTHER || !t.you);
   tell('found', { rows: told.length, yours: told.some((t) => t.you), sql: TOLD.trim(), ran_on: d.db!.label });
   return { fact, oldText: f.text, old, now, told, people: told.map((t) => checkAgain(t, old, now)) };
 }
 const shown = (people: Checked[]) => people.map(({ id, you, name, channel, day, bucket, next, why, via, generation, draft }) => ({ id, you, name, channel, day, bucket, next, why, via, generation, draft }));
 
-/** The visitor sets the last week and approves it. A new fact goes into Meko, the old one is withdrawn for this visitor only, and everyone who was told is checked again. */
+/** The visitor sets the last serial code and approves it. A new fact goes into Meko, the old one is withdrawn for this visitor only, and everyone who was told is checked again. */
 async function change(b: any, d: Desk, visitor: string, origin: string, tell: Tell = () => {}) {
-  const to = Number(b?.to); if (!Number.isInteger(to) || to < 10 || to > 53 || to === 22) return reply(400, { error: 'Pick a last week from 10 to 53, other than 22.' }, origin);
+  const to = String(b?.to ?? ''); if (!isCode(to) || monthNo(to) <= monthNo(OLD_END) || monthNo(to) > monthNo('9612')) return reply(400, { error: 'Pick a last serial code from 9401 to 9612. The real one is 9501.' }, origin);
   if (b?.approved !== true) return reply(403, { error: 'A person has to approve a change to a shared fact.' }, origin);
   const o = await open(b, d, visitor, origin); if (o instanceof Response) return o; const { conversation, mark } = o;
   const made: string[] = []; let claimed = false;
@@ -171,7 +180,7 @@ async function change(b: any, d: Desk, visitor: string, origin: string, tell: Te
     tell('receipt', { read_from: readFrom, conversation, message: t.id });
     const received = t.meta.receipt.received.map((r: any) => ({ ...r }));
     const start = await d.db!.as(mark, async (db) => {
-      claimed = (await db.q('insert into visit(owner, conversation, to_week, old_memory) values ($1,$2,$3,$4) on conflict do nothing returning owner', [mark, conversation, to, factOf(d)])).length > 0;
+      claimed = (await db.q('insert into visit(owner, conversation, to_code, old_memory) values ($1,$2,$3,$4) on conflict do nothing returning owner', [mark, conversation, to, factOf(d)])).length > 0;
       const texts = new Map((await db.q<{ id: string; text: string }>("select id, text from memory_node where owner = ''")).map((x) => [x.id, x.text]));
       // The receipt keeps ids. The words come from the shared rows, which hold the same notes.
       await writeLink(db, mark, `you-${t.id}`, 'live chat', AGENT, { conversation, message: t.id, said: t.input, reply: t.output, receipt: { ...t.meta.receipt, received: received.map((r: any) => ({ ...r, text: texts.get(r.id) ?? '' })) } });
@@ -179,20 +188,20 @@ async function change(b: any, d: Desk, visitor: string, origin: string, tell: Te
     });
     let visit = start.visit;
     if (!claimed && !visit.new_memory) return reply(409, { error: 'This change is still being made.' }, origin);
-    const old = parseRule(start.fact)!, day = now.toISOString().slice(0, 10);
+    const old = parseRule(start.fact)!, day = STORY.changed, whatIf = to !== REAL_END;
     if (claimed) {
-      const text = factText(widened(old, to));
+      const text = factText(widened(to));
       const add = async (text: string, kind: string) => { const id = await d.meko.addMemory({ conversation, agent: mark, text, meta: { kind, visitor: mark, replaces: factOf(d) } }); made.push(id); return id; };
-      const fact = await add(text, 'fact'); tell('saved', { id: fact, text }); const why = `the visitor set the last build week to ${weekLabel(widened(old, to).to)}`;
+      const fact = await add(text, 'fact'); tell('saved', { id: fact, text }); const why = whatIf ? `a visitor's what-if ends the expanded models at ${codeLabel(to)}` : 'CPSC notice 18-013 expanded this recall on October 20, 2017';
       const left = await add(withdrawnText({ old, day, why, by: fact }), 'withdrawn'); tell('withdrawn', { id: left, text: withdrawnText({ old, day, why, by: fact }) });
       visit = await d.db!.as(mark, async (db) => {
         await db.q("insert into memory_node(id, owner, kind, text, agent, day) values ($1,$2,'fact',$3,$2,$4), ($5,$2,'withdrawn',$6,$2,$4)", [fact, mark, text, day, left, withdrawnText({ old, day, why, by: fact })]);
         await db.q("update visit set new_memory = $1, withdrawn_memory = $2 where owner = current_setting('desk.visitor', true)", [fact, left]); return visitOf(db);
       });
     }
-    const done = await d.db!.as(mark, async (db) => ({ all: await checkEveryone(d, db, visit.to_week, tell), gone: await db.q<{ id: string }>(LEFT, [factOf(d)]), mine: await db.q<{ id: string; text: string }>('select id, text from memory_node where owner = $1', [mark]) }));
+    const done = await d.db!.as(mark, async (db) => ({ all: await checkEveryone(d, db, visit.to_code, tell), gone: await db.q<{ id: string }>(LEFT, [factOf(d)]), mine: await db.q<{ id: string; text: string }>('select id, text from memory_node where owner = $1', [mark]) }));
     const { people } = done.all; const text = (id: string | null) => ({ id, text: done.mine.find((m) => m.id === id)?.text ?? null });
-    return reply(200, { live: true, already: !claimed, to: visit.to_week, day, new_memory: text(visit.new_memory), withdrawn: text(visit.withdrawn_memory), old_memory: { id: done.all.fact, text: done.all.oldText }, no_longer_seen: done.gone.map((x) => x.id), mark, receipt: { conversation, message: t.id, read_from: readFrom },
+    return reply(200, { live: true, already: !claimed, to: visit.to_code, what_if: visit.to_code !== REAL_END, real_to: REAL_END, day, new_memory: text(visit.new_memory), withdrawn: text(visit.withdrawn_memory), old_memory: { id: done.all.fact, text: done.all.oldText }, no_longer_seen: done.gone.map((x) => x.id), mark, receipt: { conversation, message: t.id, read_from: readFrom },
       counts: count(people), told: people.length, you: shown(people).find((p) => p.you) ?? null, people: shown(people), sql: { text: TOLD.trim(), params: [done.all.fact], rows: people.length, ran_on: d.db!.label } }, origin);
   } catch (e) {
     // Half a change is worse than none: take back what was written, so the visitor can try again.
@@ -206,19 +215,22 @@ async function teach(b: any, d: Desk, visitor: string, origin: string) {
   if (b?.approved !== true) return reply(403, { error: 'A person has to approve a shared lesson.' }, origin);
   const o = await open(b, d, visitor, origin); if (o instanceof Response) return o; const { conversation, mark } = o;
   try {
-    const got = await d.db!.as(mark, async (db) => { const visit = await visitOf(db); if (!visit?.new_memory) return null; return { visit, lesson: await lessonOf(db), all: await checkEveryone(d, db, visit.to_week) }; });
+    const got = await d.db!.as(mark, async (db) => { const visit = await visitOf(db); if (!visit?.new_memory) return null; return { visit, lesson: await lessonOf(db), all: await checkEveryone(d, db, visit.to_code) }; });
     if (!got) return reply(409, { error: 'Change the fact first.' }, origin);
     const ids = new Set(got.all.people.filter((p) => p.bucket === 'ask').map((p) => p.id)); const units = got.all.told.filter((t) => ids.has(t.id)).map((t) => t.second_reading?.units ?? []);
-    const missing = Object.fromEntries((['model', 'build week'] as AskFor[]).map((k) => [k, units.filter((u) => stillMissing(u, [k]).length).length]));
+    const missing = Object.fromEntries((['model', 'serial code'] as AskFor[]).map((k) => [k, units.filter((u) => stillMissing(u, [k]).length).length]));
     const what = (Object.keys(missing) as AskFor[]).filter((k) => missing[k]); let lesson = got.lesson;
     if (!what.length) return reply(409, { error: 'Nobody is under Ask, so there is nothing to teach.' }, origin);
     if (!lesson) {
-      const day = (d.now?.() ?? new Date()).toISOString().slice(0, 10); const text = lessonText({ day, asked: ids.size, of: got.all.people.length, what, change: got.visit.new_memory! });
+      const day = STORY.after; const text = lessonText({ day, asked: ids.size, of: got.all.people.length, what, change: got.visit.new_memory! });
       const id = await d.meko.addMemory({ conversation, agent: mark, text, meta: { kind: 'lesson', visitor: mark } }); lesson = { id, text };
       try { await d.db!.as(mark, (db) => db.q("insert into memory_node(id, owner, kind, text, agent, day) values ($1,$2,'lesson',$3,$2,$4)", [id, mark, text, day])); }
       catch (e) { await d.meko.retire({ conversation, agent: mark, id, promoted: false }).catch(() => {}); throw e; }
     }
-    return reply(200, { live: true, lesson, asked: ids.size, of: got.all.people.length, missing }, origin);
+    // Meko's own self-learning runs one saved question again, now that something was added. If it cannot, the lesson still stands.
+    const replayed = d.prompt ? await d.meko.replaySearch?.(conversation, { prompt: d.prompt }).then((r) => ({ question: NEXT_ASKS, prompt: d.prompt, added: r.added }), (e) => { console.log('verify:', String(e?.message).slice(0, 160)); return null; }) ?? null : null;
+    const waiting = got.all.told.filter((t) => ids.has(t.id)).map((t) => ({ id: t.id, you: t.you, name: t.you ? 'You' : t.customer, day: t.day, said: t.said, missing: stillMissing(t.second_reading?.units ?? [], what) }));
+    return reply(200, { live: true, lesson, asked: ids.size, of: got.all.people.length, missing, waiting, replayed }, origin);
   } catch (e) { console.log('teach:', String((e as Error).message).slice(0, 200)); return reply(503, { resting: true, why: 'error' }, origin); }
 }
 
@@ -235,10 +247,10 @@ async function again(b: any, d: Desk, visitor: string, origin: string) {
     });
     if (!got) return reply(409, { error: 'Change the fact first.' }, origin);
     if (!claimed) return reply(409, { error: 'The returns desk has already answered this one.' }, origin);
-    const { visit, lesson, said, old, gone } = got; const mine = new Set([visit.new_memory, visit.withdrawn_memory, lesson?.id]); const day = (d.now?.() ?? new Date()).toISOString().slice(0, 10);
+    const { visit, lesson, said, old, gone } = got; const mine = new Set([visit.new_memory, visit.withdrawn_memory, lesson?.id]); const day = STORY.after;
     const conversation = await d.meko.conversation(OTHER, `again-${mark}`, 'Live desk: the same question at returns', { live: true, day, visitor: mark });
     const spent: { input: number; output: number }[] = [];
-    const [found, reading] = await Promise.all([d.meko.search({ conversation, agent: OTHER, query: said, limit: 20 }), read(d.llm, said, 1, (input, output) => { spent.push({ input, output }); }).then((r) => oneHeater(r, said))]);
+    const [found, reading] = await Promise.all([d.meko.search({ conversation, agent: OTHER, query: said, limit: 20 }), read(d.llm, said, 1, (input, output) => { spent.push({ input, output }); }).then((r) => oneMachine(r, said))]);
     let hits = found.hits.filter((h) => h.agent === mark && mine.has(h.id)), by = 'context_search';
     if (!hits.some((h) => h.id === visit.new_memory) && await d.meter.secondLook()) {
       by = 'memory_search with run_id'; hits = (await d.meko.searchWithin({ conversation: first, agent: OTHER, query: said })).filter((h) => h.agent === mark && mine.has(h.id)).map((h) => ({ ...h, kind: 'memory' as const }));
@@ -265,15 +277,29 @@ async function again(b: any, d: Desk, visitor: string, origin: string) {
   }
 }
 
+/** After the lesson: the next customer, whoever the visitor was. The returns desk searches Meko for what this visitor's desks know, and asks before it answers. The search is real. The chat is not saved, so it uses no turn. */
+async function next(b: any, d: Desk, visitor: string, origin: string) {
+  const o = await open(b, d, visitor, origin); if (o instanceof Response) return o; const { conversation, mark } = o;
+  try {
+    const got = await d.db!.as(mark, async (db) => ({ visit: await visitOf(db), lesson: await lessonOf(db) })); if (!got.visit?.new_memory || !got.lesson) return reply(409, { error: 'Share the lesson first.' }, origin);
+    const { visit, lesson } = got;
+    const [found, reading] = await Promise.all([d.meko.searchWithin({ conversation, agent: OTHER, query: NEXT_ASKS }), read(d.llm, NEXT_ASKS, 1)]);
+    const mine = found.filter((h) => h.agent === mark); const own = await d.db!.as(mark, (db) => db.q<{ id: string; text: string }>("select id, text from memory_node where owner = current_setting('desk.visitor', true)"));
+    const from = mine.some((h) => h.id === lesson.id) ? 'Meko' : 'Postgres'; const fact = (mine.find((h) => h.id === visit.new_memory) ?? own.find((h) => h.id === visit.new_memory))!;
+    const a = answerLive(NEXT_ASKS, reading, [{ id: fact.id, kind: 'fact', text: fact.text }]); const missing = a.conclusion === 'cannot_tell' ? stillMissing(reading.units, parseLesson(lesson.text) ?? []) : [];
+    return reply(200, { live: true, saved: false, agent: OTHER, day: STORY.after, said: NEXT_ASKS, without_lesson: a.reply, reply: missing.length ? askFirstReply(missing) : a.reply, conclusion: a.conclusion, asked_first: missing.length ? { missing, because_of: lesson.id } : null, lesson, lesson_from: from, found_by: 'memory_search with run_id' }, origin);
+  } catch (e) { console.log('next:', String((e as Error).message).slice(0, 200)); return reply(503, { resting: true, why: 'error' }, origin); }
+}
+
 /** The visitor approves the message written for them. The notice is filed in Meko with their line in it, and read back. */
 async function approve(b: any, d: Desk, visitor: string, origin: string) {
   if (b?.approved !== true) return reply(403, { error: 'Only a person can approve a message.' }, origin);
   const o = await open(b, d, visitor, origin); if (o instanceof Response) return o; const { conversation, mark } = o;
   try {
-    const r = await d.db!.as(mark, async (db) => { const visit = await visitOf(db); if (!visit?.new_memory) return null; const all = await checkEveryone(d, db, visit.to_week); const [now] = await db.q<{ text: string; day: string }>('select text, day from memory_node where id = $1', [visit.new_memory]); return { visit, all, now }; });
+    const r = await d.db!.as(mark, async (db) => { const visit = await visitOf(db); if (!visit?.new_memory) return null; const all = await checkEveryone(d, db, visit.to_code); const [now] = await db.q<{ text: string; day: string }>('select text, day from memory_node where id = $1', [visit.new_memory]); return { visit, all, now }; });
     if (!r) return reply(409, { error: 'Change the fact first.' }, origin);
-    const text = notice({ old: r.all.oldText, now: r.now.text, newId: r.visit.new_memory!, day: r.now.day, rows: r.all.people, approved: true });
-    const hash = await d.meko.putArtifact({ conversation, agent: mark, filename: `recall-notice-${mark}.md`, text }); const back = await d.meko.getArtifact(conversation, hash);
+    const text = notice({ old: r.all.oldText, now: r.now.text, newId: r.visit.new_memory!, whatIf: r.visit.to_code !== REAL_END, day: r.now.day, rows: r.all.people, approved: true });
+    const hash = await d.meko.putArtifact({ conversation, agent: mark, filename: `correction-notice-${mark}.md`, text }); const back = await d.meko.getArtifact(conversation, hash);
     await d.db!.as(mark, (db) => db.q("update visit set approved = true, notice_hash = $1 where owner = current_setting('desk.visitor', true)", [hash]));
     return reply(200, { live: true, notice: back, artifact: hash, same_as_sent: back === text, counts: count(r.all.people), told: r.all.people.length, you: shown(r.all.people).find((p) => p.you) ?? null }, origin);
   } catch (e) { console.log('approve:', String((e as Error).message).slice(0, 200)); return reply(503, { resting: true, why: 'error' }, origin); }

@@ -1,0 +1,118 @@
+{
+ "about": "An earlier test with a made-up heater, on the code at commit d09674e. Kept as a result, not run again.",
+ "second": {
+  "change": "recall-extended-again",
+  "lesson": {
+   "id": "ef6dfaf5-14dd-4f33-8395-d171ec4a7498",
+   "ask": 12,
+   "of": 72,
+   "missing": {
+    "model": 4,
+    "build week": 10
+   },
+   "askFor": [
+    "model",
+    "build week"
+   ],
+   "shared": true
+  },
+  "customers": 40,
+  "left_something_out": 14,
+  "asked_first": 17,
+  "asked_first_for_nothing": 4,
+  "wrote_back": 10,
+  "results": {
+   "not_dependent": 6,
+   "contact": 10,
+   "needs_person": 5,
+   "ask": 3,
+   "no_change": 16
+  },
+  "right": 35,
+  "wrong": [
+   {
+    "session": "u003",
+    "expected": "no_change",
+    "got": "needs_person"
+   },
+   {
+    "session": "u016",
+    "expected": "ask",
+    "got": "needs_person"
+   },
+   {
+    "session": "u017",
+    "expected": "no_change",
+    "got": "needs_person"
+   },
+   {
+    "session": "u021",
+    "expected": "contact",
+    "got": "needs_person"
+   },
+   {
+    "session": "u029",
+    "expected": "contact",
+    "got": "needs_person"
+   }
+  ],
+  "set": "f3f5e0db6bf2cb80b5f5d64791deadcdd042888c6ebd39057bbd8312438eddd2",
+  "people": [
+   {
+    "session": "u010",
+    "asked_first": true,
+    "wrote_back": true,
+    "expected": "contact",
+    "name": "Wade Eastlake",
+    "channel": "phone",
+    "day": "2026-12-03",
+    "bucket": "contact",
+    "why": "The same question gets a different answer today.",
+    "turns": [
+     {
+      "id": "u010-1",
+      "said": "I keep reading about heaters. I have the QT-417. Safe?",
+      "reply": "Before I answer: what build week does it have? Both are on the label under the heater. A build week looks like 26W05. Please leave it unplugged until we know."
+     },
+     {
+      "id": "u010-2",
+      "said": "Found it, 26W34.",
+      "reply": "Your QT-417 26W34 is not part of the recall, which covers weeks 10 to 31 of 2026. You can keep using it."
+     }
+    ]
+   }
+  ]
+ },
+ "learning": {
+  "flagged_by_meko": 26,
+  "flagged_and_in_ask": [
+   "Should I be scared of my QT-417?",
+   "The heater in our rental has your logo on it. Do we need to unplug it?",
+   "There is a code 26W29 on my heater but I do not see which model it is. Safe?",
+   "I got the QT-417 as a birthday present in August. Safe or not?",
+   "QT-417, recalled or not?"
+  ],
+  "lesson_listed_in_learnings": true,
+  "replayed_after_sharing": 3
+ },
+ "lesson_test": {
+  "from": "evidence/run_learn1/result.json",
+  "customers": 40,
+  "not_shared": {
+   "never_shown": 4,
+   "contact": 6,
+   "needs_person": 5,
+   "not_dependent": 2,
+   "ask": 13,
+   "no_change": 10
+  },
+  "shared": {
+   "never_shown": 4,
+   "contact": 10,
+   "needs_person": 5,
+   "not_dependent": 2,
+   "ask": 3,
+   "no_change": 16
+  }
+ }
+}

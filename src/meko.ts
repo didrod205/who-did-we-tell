@@ -21,6 +21,8 @@ export interface ContextLayer {
   uploadDocument(a: { conversation: string; filename: string; text: string }): Promise<string>;
   putArtifact(a: { conversation: string; agent: string; filename: string; text: string; type?: string }): Promise<string>;
   getArtifact(conversation: string, hash: string): Promise<string>;
+  /** Self-learning: run one saved search again. Only servers that have the tool. */
+  replaySearch?(conversation: string, a: { log: string } | { prompt: string }): Promise<{ prompt: string | null; added: boolean | null }>;
   /** Put what a model call cost on the conversation's trace. Only servers that have the tool. */
   trackTokens?(a: { conversation: string; agent: string; name: string; model: string; input: number; output: number }): Promise<void>;
 }
@@ -175,13 +177,13 @@ export class Meko implements ContextLayer {
     form.append('file', new Blob([bytes], { type: 'text/markdown' }), a.filename);
     const put = await fetch(u.url, { method: 'POST', body: form });
     if (!put.ok) throw new Error(`Upload of ${a.filename}: HTTP ${put.status}`);
-    for (let i = 0; i < 60; i++) {
-      const s = await this.tool('knowledgebase_document_status', { conversation_id: a.conversation, document_key: u.key });
+    for (let i = 0; i < 180; i++) {
+      const s = await this.tool('knowledgebase_document_status', { conversation_id: a.conversation, document_key: u.key }).catch((x: Error) => { if (/NOT_FOUND/.test(x.message)) return { state: 'pending' }; throw x; }); // right after an upload the key is not known yet
       if (s.state === 'completed') return u.key;
       if (['failed', 'abandoned', 'oversized'].includes(s.state)) throw new Error(`Indexing ${a.filename}: ${s.state}`);
       await wait(1000);
     }
-    throw new Error(`Indexing ${a.filename} did not finish in 60 seconds`);
+    throw new Error(`Indexing ${a.filename} did not finish in three minutes`);
   }
   async putArtifact(a: { conversation: string; agent: string; filename: string; text: string; type?: string }) {
     return (await this.tool('artifact_put', { conversation_id: a.conversation, agent_id: a.agent, filename: a.filename, content_type: a.type ?? 'text/markdown', content_base64: Buffer.from(a.text).toString('base64') })).content_hash;
@@ -213,8 +215,17 @@ export class Meko implements ContextLayer {
     }
     return out;
   }
-  /** Save a flagged search as a test prompt and run it again, once something was added. Meko counts it as a search. */
-  async replaySearch(conversation: string, log: string) { await this.tool('selflearning_verify', { log_id: log, conversation_id: conversation }); }
+  /** Run one search again after something was added: `log` saves it as a test prompt first, `prompt` is one already saved. Meko counts it as a search. */
+  async replaySearch(conversation: string, a: { log: string } | { prompt: string }): Promise<{ prompt: string | null; added: boolean | null }> {
+    const r = await this.tool('selflearning_verify', { ...('log' in a ? { log_id: a.log } : { test_prompt_id: a.prompt }), conversation_id: conversation });
+    return { prompt: r.test_prompt_id ?? r.test_prompt?.id ?? ('prompt' in a ? a.prompt : null), added: r.nothing_added_since_last_run === undefined ? null : !r.nothing_added_since_last_run };
+  }
+  /** Finds one search in Meko's own log by its words. Cloud only. */
+  async loggedSearch(conversation: string, query: string): Promise<string | null> {
+    if (!await this.has('selflearning_query_log')) return null;
+    for (let page = 1; page <= 5; page++) { const r = await this.tool('selflearning_query_log', { band: 'all', page, conversation_id: conversation }); const hit = (r.rows ?? []).find((s: any) => s.query === query); if (hit) return hit.id; if (!r.has_more) break; }
+    return null;
+  }
   async getArtifact(conversation: string, hash: string) {
     return Buffer.from((await this.tool('artifact_get', { conversation_id: conversation, content_hash: hash })).content_base64, 'base64').toString();
   }

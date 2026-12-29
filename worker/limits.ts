@@ -4,9 +4,9 @@
 export interface Store { get(k: string): Promise<number | undefined>; put(k: string, v: number): Promise<unknown>; delete(k: string[]): Promise<unknown>; list(o: { prefix: string }): Promise<Map<string, number>> }
 export type Limits = { perVisitor: number; perVisitorBefore: number; from: string; to: string; judgingDay: number; judgingPot: number; otherDay: number; otherPot: number; neuronsDay: number; secondLooks: number; readsDay: number };
 export const TURNS_EACH = 2;
-/** Counted in visitors. Nine days in UTC cover 18 to 24 January in every time zone. 9 x 27 = 243 visitors, 486 turns, inside the 500 set aside.
- * Outside that week 20 visitors in all, 40 turns. On 29 December 451 turns were gone, so at least 509 are left on 17 January. */
-export const LIMITS: Limits = { perVisitor: 1, perVisitorBefore: 4, from: '2027-01-17', to: '2027-01-25', judgingDay: 27, judgingPot: 250, otherDay: 10, otherPot: 20, neuronsDay: 5000, secondLooks: 100, readsDay: 60 };
+/** Counted in visitors. Nine days in UTC cover 18 to 24 January in every time zone. In that week one address may open three visits a day, because judges can share an office.
+ * On 29 December 459 turns were gone before the new saved run (176). 125 visitors in the judging week are 250 turns, 40 outside it are 80. */
+export const LIMITS: Limits = { perVisitor: 3, perVisitorBefore: 12, from: '2027-01-17', to: '2027-01-25', judgingDay: 40, judgingPot: 125, otherDay: 24, otherPot: 40, neuronsDay: 5000, secondLooks: 100, readsDay: 120 };
 export type Turn = { ok: true; left: number } | { ok: false; why: 'you' | 'today' | 'total' };
 
 export class Counter {
@@ -25,6 +25,14 @@ export class Counter {
     await this.s.put(kv, mine + 1); await this.s.put(kd, today + 1); await this.s.put(kt, pot + 1);
     if (today === 0) await this.forget(day);
     return { ok: true, left: Math.max(0, each - mine - 1) };
+  }
+  /** Would the next question be taken? Nothing is counted. The page asks this before it promises a live answer. */
+  async ready(visitor: string): Promise<{ open: boolean; why?: string; left?: number }> {
+    const day = this.day(), j = this.judging(), each = j ? this.l.perVisitor : this.l.perVisitorBefore, mine = await this.n(`ip:${day}:${visitor}`);
+    if (mine >= each) return { open: false, why: 'you' };
+    if (await this.n(j ? 'visitors:judging' : 'visitors:other') >= (j ? this.l.judgingPot : this.l.otherPot)) return { open: false, why: 'total' };
+    if (await this.n(`visitors:${day}`) >= (j ? this.l.judgingDay : this.l.otherDay) || await this.n(`ai:${day}`) >= this.l.neuronsDay) return { open: false, why: 'today' };
+    return { open: true, left: each - mine };
   }
   /** Nothing was saved in Meko, so nothing was used. */
   async giveBack(visitor: string) { const day = this.day(); for (const k of [`ip:${day}:${visitor}`, `visitors:${day}`, this.judging() ? 'visitors:judging' : 'visitors:other']) await this.s.put(k, Math.max(0, await this.n(k) - 1)); }

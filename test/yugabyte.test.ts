@@ -1,10 +1,11 @@
 // The same flow against a real server. Runs only with DATABASE_URL, for example in .github/workflows/yugabytedb.yml. Use an empty database.
-import { test } from 'node:test'; import assert from 'node:assert/strict'; import { existsSync, readFileSync } from 'node:fs';
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
 import { Engine } from '../src/engine.ts'; import { LINEAGE, openDb, type Db } from '../src/db.ts'; import { change, oldFactReturns, serveCustomers } from '../src/run.ts'; import { FakeLlm, FakeMeko } from './fakes.ts';
 const url = process.env.DATABASE_URL; const skip = url ? false : 'DATABASE_URL is not set';
-const at = [new URL('../evidence/sets/set_c.json', import.meta.url), new URL('../../evidence/sets/set_c.json', import.meta.url)].find((u) => existsSync(u))!;
+const at = new URL('../data/demo_set.json', import.meta.url);
+const S = JSON.parse(readFileSync(new URL('../data/saved_run.json', import.meta.url), 'utf8'));
 const TABLES = ['customer', 'memory_node', 'memory_edge', 'answer', 'answer_source', 'change', 'verdict', 'approval', 'refusal'];
-/** All 73 customers of set C, the change, a stop on purpose after 10 checks, lost results, and the rest. The Meko server and the model are stand-ins here. */
+/** All 74 customers of the demo, the change, a stop on purpose after 10 checks, lost results, and the rest. The Meko server and the model are stand-ins here. */
 async function whole(db: Db) {
   const e = new Engine(new FakeMeko(), db, new FakeLlm()); const { cases } = JSON.parse(readFileSync(at, 'utf8'));
   const w = await serveCustomers(e, cases, { parallel: 1 }); const id = await change(e, w.fact); await e.confirmChange(id, 'Shift lead');
@@ -30,7 +31,7 @@ test('the live desk\'s tables, its one query and the rules that keep visitors ap
   try {
     await seedDesk((s, p) => c.query(s, p as any[]), (s) => c.query(s), { f1: 'fact' }); await c.query('create role desk_worker'); await c.query(deskRole('desk_worker')); await c.query('set role desk_worker');
     const add = "insert into memory_node(id, owner, kind, text, agent, day) values ($1, $2, 'fact', 'x', 'x', 'x')"; await asVisitor(c, 'one', (db) => db.q(add, ['m1', 'one']));
-    assert.equal((await asVisitor(c, 'one', (db) => db.q(TOLD, ['f1']))).length, 72); assert.equal((await asVisitor(c, 'one', (db) => db.q("select 1 from memory_node where id = 'm1'"))).length, 1); assert.equal((await asVisitor(c, 'two', (db) => db.q("select 1 from memory_node where id = 'm1'"))).length, 0);
+    assert.equal((await asVisitor(c, 'one', (db) => db.q(TOLD, ['f1']))).length, S.stages.checked.verdicts.length); assert.equal((await asVisitor(c, 'one', (db) => db.q("select 1 from memory_node where id = 'm1'"))).length, 1); assert.equal((await asVisitor(c, 'two', (db) => db.q("select 1 from memory_node where id = 'm1'"))).length, 0);
     await assert.rejects(asVisitor(c, 'two', (db) => db.q(add, ['m2', 'one'])), /row-level security/);
   } finally { await c.end(); }
 });

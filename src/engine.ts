@@ -2,8 +2,9 @@ import type { ContextLayer, Hit } from './meko.ts';
 import { sha } from './meko.ts';
 import { LINEAGE, type Db } from './db.ts';
 import type { Llm } from './llm.ts';
-import { compare, decide, lessonText, modelsOf, modelText, parseLesson, parseRule, parseWithdrawn, ruleText, sameRule, weekLabel, withdrawnText, type AskFor, type Bucket, type Reading, type Rule } from './rule.ts';
-import { askFirstReply, draftCorrection, plainReply, read, safetyReply, sheetTemplate, stillMissing, writeSheet } from './reader.ts';
+import { codeLabel, compare, decide, lessonText, modelsOf, parseLesson, parseRule, parseWithdrawn, rangeText, rowOf, sameRule, withdrawnText, type AskFor, type Bucket, type Reading, type Rule } from './rule.ts';
+import { askFirstReply, draftCorrection, plainReply, read, safetyReply, sheetText, stillMissing } from './reader.ts';
+import { FIRST, REAL_AND_MADE_UP, WIDER } from './notices.ts';
 
 export type Agent = { id: string; name: string; role: string; channel: string; sheetOnly: boolean };
 export const AGENTS: Record<string, Agent> = {
@@ -13,8 +14,8 @@ export const AGENTS: Record<string, Agent> = {
   parts_repair: { id: 'parts_repair', name: 'Parts and repair', role: 'the parts and repair assistant', channel: 'repair', sheetOnly: false },
 };
 export type Message = { session: string; customer: { id: string; name: string; reach: string }; agent: string; day: string; said: string };
-const RECALL_LOOKUP = 'Heater recall: which build weeks are recalled, stop using, unplug';
-export const LESSON_LOOKUP = 'LESSON: when a customer asks whether a heater is safe, what to ask for first';
+const RECALL_LOOKUP = 'Dishwasher recall: which models and serial codes are in it, stop using';
+export const LESSON_LOOKUP = 'LESSON: when a customer asks whether a dishwasher is safe, what to ask for first';
 export class NeedsApproval extends Error {}
 /** Someone tried to save a fact that was withdrawn. Nothing was saved. */
 export class OldFact extends Error { refusal: Refusal; constructor(r: Refusal) { super(`${r.why} Use memory ${r.use_instead} instead.`); this.refusal = r; } }
@@ -74,17 +75,14 @@ export class Engine {
   private approval(what: string, ref: string, who: string, decision: string, day: string, note = '') {
     return this.db.q('insert into approval(what,ref,who,decision,day,note) values($1,$2,$3,$4,$5,$6)', [what, ref, who, decision, day, note]);
   }
-  /** The weekly quick sheet: an agent rewrites the shared fact for the phone and returns desks. A second-generation memory. */
+  /** The quick sheet: an agent rewrites the shared fact for the phone and returns desks. A second-generation memory. */
   async weeklySheet(factId: string, day: string, session: string) {
     const [f] = await this.db.q('select * from memory_node where id=$1', [factId]);
-    const rule = parseRule(f.text)!; const meter = this.meter();
-    let s = await writeSheet(this.llm, [{ text: f.text }], rule, meter.as('write the quick sheet'));
-    if (!sameRule(parseRule(s.text), rule)) s = { text: sheetTemplate(rule), by: 'template' };
-    const id = await this.remember({ agent: 'store_chat', text: s.text, kind: 'derived', day, from: [{ id: factId, how: 'weekly quick sheet' }], session, title: `Weekly quick sheet, ${day}`, why: 'Write this week\'s quick sheet for the phone and returns desks.' });
+    const s = { text: sheetText(parseRule(f.text)!), by: 'template' as const };
+    const id = await this.remember({ agent: 'store_chat', text: s.text, kind: 'derived', day, from: [{ id: factId, how: 'quick sheet' }], session, title: `Quick sheet, ${day}`, why: 'Rewrite the shared note for the phone and returns desks.' });
     const [m] = await this.db.q('select conversation from memory_node where id=$1', [id]);
     const hash = await this.meko.putArtifact({ conversation: m.conversation, agent: 'store_chat', filename: `quick-sheet-${day}.md`, text: `# Quick sheet, ${day}\n\n${s.text}\n\nWritten from memory ${factId}.\n` });
     await this.db.q('update memory_node set artifact=$2 where id=$1', [id, hash]);
-    await meter.send(m.conversation, 'store_chat');
     return { id, by: s.by };
   }
 
@@ -132,9 +130,9 @@ export class Engine {
     const label = (i: number) => `S${i + 1}`;
     const receipt = { answer: id, customer: m.customer.id, story_day: m.day, reading, conclusion, per_unit: d.perUnit, rule, received: sources.map((s, i) => ({ s: label(i), id: s.id, kind: s.kind, shown: s.shown, applied: s === applied })), search_failed: found.failed, looked_twice: !!again, set_aside: (found.setAside ?? 0), ...(askedFirst ? { asked_first: { missing, because_of: lesson!.hit.id } } : {}) };
     const reasoning = [
-      `The customer ${reading.topic === 'product_safety' ? 'asks whether a heater is safe' : 'asks about something other than safety'}.`,
-      reading.units.length ? `Their words give: ${reading.units.map((u) => `${u.model ?? 'model not given'}, ${u.code ? weekLabel(u.code) : 'build week not given'}`).join('; ')}.` : 'They name no heater.',
-      applied ? `Memory ${applied.id} says the recall covers ${ruleText(rule!)}.` : reading.topic === 'product_safety' ? 'No recall record was found.' : '',
+      `The customer ${reading.topic === 'product_safety' ? 'asks whether a dishwasher is safe or in a recall' : 'asks about something other than safety'}.`,
+      reading.units.length ? `Their words give: ${reading.units.map((u) => `${u.model ?? 'model not given'}, ${u.code ? codeLabel(u.code) : 'serial code not given'}`).join('; ')}.` : 'They name no dishwasher.',
+      applied ? `Memory ${applied.id} holds recall ${rule!.notice}: ${rangeOf(rule!, reading)}.` : reading.topic === 'product_safety' ? 'No recall record was found.' : '',
       askedFirst ? `Lesson ${lesson!.hit.id} says to ask for the ${missing.join(' and ')} before answering.` : '',
       `Conclusion by rule: ${conclusion}.`].filter(Boolean).join(' ');
     const messageId = await this.meko.addTurn({ conversation, agent: agent.id, input: m.said, output: reply, reasoning, plan: ['context_search', 'read the customer', ...(again ? ['look again by subject'] : []), 'apply the recall rule', askedFirst ? 'ask first' : 'reply'], meta: { receipt }, seed: id });
@@ -159,9 +157,9 @@ export class Engine {
     const rows = await this.db.q('select bucket, second_reading from verdict where change=$1', [changeId]);
     const ask = rows.filter((r) => r.bucket === 'ask'); if (!ask.length) return null;
     const lacked = (k: AskFor) => ask.filter((r) => stillMissing(r.second_reading.units, [k]).length).length;
-    const counts = { model: lacked('model'), 'build week': lacked('build week') }; const what = (Object.keys(counts) as AskFor[]).filter((k) => counts[k]);
+    const counts = { model: lacked('model'), 'serial code': lacked('serial code') }; const what = (Object.keys(counts) as AskFor[]).filter((k) => counts[k]);
     const [c] = await this.db.q('select * from change where id=$1', [changeId]);
-    const id = await this.remember({ agent: 'recall_clerk', text: lessonText({ day: c.day, asked: ask.length, of: rows.length, what, change: changeId }), kind: 'lesson', day: c.day, session: `lesson-${changeId}`, title: 'What to ask first', why: `${ask.length} of ${rows.length} answers could not be checked again. Missing build week: ${counts['build week']}. Missing model: ${counts.model}.` });
+    const id = await this.remember({ agent: 'recall_clerk', text: lessonText({ day: c.day, asked: ask.length, of: rows.length, what, change: changeId }), kind: 'lesson', day: c.day, session: `lesson-${changeId}`, title: 'What to ask first', why: `${ask.length} of ${rows.length} answers could not be checked again. Missing serial code: ${counts['serial code']}. Missing model: ${counts.model}.` });
     return { id, ask: ask.length, of: rows.length, missing: counts, askFor: what };
   }
 
@@ -170,10 +168,10 @@ export class Engine {
     const [old] = await this.db.q('select * from memory_node where id=$1', [a.oldMemory]);
     const before = parseRule(old?.text ?? ''); const after = parseRule(a.text);
     if (!before) throw new Error('The old memory does not hold a recall range.');
-    if (!after) throw new Error('The new text does not hold a recall range we can read: one model, one week range, one year.');
-    if (!modelsOf(before).some((m) => modelsOf(after).includes(m))) throw new Error('The new text is about a different model.');
+    if (!after) throw new Error('The new text does not hold a recall range we can read: a notice number and a full table of models and serial codes.');
+    if (!modelsOf(before).some((m) => modelsOf(after).includes(m))) throw new Error('The new text is about different models.');
     if (sameRule(before, after)) throw new Error('The range has not changed.');
-    const conversation = await this.meko.conversation('recall_clerk', `change-${a.id}`, `Fact changed: ${modelText(after)}`, { change: a.id });
+    const conversation = await this.meko.conversation('recall_clerk', `change-${a.id}`, `Fact changed: recall ${after.notice}`, { change: a.id });
     await this.db.q('insert into change(id,old_memory,new_text,notice,day,status,conversation) values($1,$2,$3,$4,$5,$6,$7)', [a.id, a.oldMemory, a.text, a.notice, a.day, 'proposed', conversation]);
     await this.meko.addTurn({ conversation, agent: 'recall_clerk', input: `Proposed change. Before: ${old.text}`, output: `After: ${a.text}`, reasoning: `Source: ${a.notice}. Waiting for a person to confirm.`, plan: ['confirm the change', 'find who relied on the old fact', 'check each answer again', 'approve messages', 'retire the old fact'], meta: { change: a.id }, seed: `${a.id}:proposed` });
     return { before, after };
@@ -274,7 +272,7 @@ export class Engine {
       await this.meko.retire({ conversation: c.conversation, agent: m?.agent ?? 'recall_clerk', id: w.id, promoted: m?.promoted ?? true });
       await this.db.q("update memory_node set status='retired', retired_how='brought back' where id=$1", [w.id]);
     }
-    const newId = await this.remember({ agent: 'parts_repair', text: c.new_text, kind: 'fact', day: c.day, session: `fact-${changeId}`, title: 'Recall range, updated', why: `New notice: ${c.notice}`, supersedes: c.old_memory });
+    const newId = await this.remember({ agent: 'parts_repair', text: c.new_text, kind: 'fact', day: c.day, session: `fact-${changeId}`, title: 'Dishwasher recall, updated', why: `New notice: ${c.notice}`, supersedes: c.old_memory });
     await this.promote(newId, who, c.day);
     const line = await this.db.q(LINEAGE, [[c.old_memory]]);
     const known = await this.meko.listMemories(c.conversation, 'recall_clerk');
@@ -297,7 +295,7 @@ export class Engine {
     const [oldNode] = await this.db.q('select text from memory_node where id=$1', [c.old_memory]);
     const withdrawnId = await this.remember({ agent: 'recall_clerk', text: withdrawnText({ old: parseRule(oldNode.text)!, day: c.day, why: `the range changed in ${c.notice}`, by: newId }), kind: 'withdrawn', day: c.day, session: `withdrawn-${changeId}`, title: 'Withdrawn fact', why: `Keep a note that memory ${c.old_memory} is withdrawn.` });
     await this.promote(withdrawnId, who, c.day);
-    const sheet = line.some((l) => l.via === 'weekly quick sheet') ? await this.weeklySheet(newId, c.day, `sheet-${changeId}`) : null;
+    const sheet = line.some((l) => l.via === 'quick sheet') ? await this.weeklySheet(newId, c.day, `sheet-${changeId}`) : null;
     await this.db.q('update change set status=\'replaced\', new_memory=$2 where id=$1', [changeId, newId]);
     await this.approval('replace shared fact', changeId, who, 'approved', c.day);
     const { hits } = await this.meko.search({ conversation: c.conversation, agent: 'recall_clerk', query: c.new_text, limit: 10 });
@@ -318,7 +316,7 @@ export class Engine {
     const ok = await this.db.q('select * from approval order by id');
     const by = (b: Bucket) => v.filter((x) => x.bucket === b);
     const list = (b: Bucket) => by(b).map((x) => `- ${x.name}, ${x.channel}, ${x.day} (${x.answer}). We said ${words(x.old_conclusion)}. ${x.why} Message: ${x.draft_status ?? 'none'}.`).join('\n') || '- Nobody.';
-    return `# Recall notice for a shared fact\n\nAll customers, products and the store are made up. No message was sent.\n\n## What changed\n\n- Before: ${old.text}\n- After: ${c.new_text}\n- Source: ${c.notice}\n- Confirmed by: ${c.approved_by}\n\n## Who had been told\n\n${v.length} answers had the old fact in front of them.\n\n| Result | People |\n|---|---:|\n| Contact them, the answer is different now | ${by('contact').length} |\n| Ask them one question, we cannot tell | ${by('ask').length} |\n| Leave them, the answer still holds | ${by('no_change').length} |\n| Leave them, the answer never depended on it | ${by('not_dependent').length} |\n| A person needs to read it | ${by('needs_person').length} |\n\n### Contact\n\n${list('contact')}\n\n### Ask\n\n${list('ask')}\n\n### A person needs to read it\n\n${list('needs_person')}\n\n## Memories retired\n\n${line.map((l) => `- ${l.id}: "${l.text}" (${l.how ?? 'the fact itself'}, written by ${l.agent} on ${l.day})`).join('\n') || '- None yet.'}\n\n## Who approved what\n\n${ok.map((x) => `- ${x.what}: ${x.decision} by ${x.who}, ${x.ref}`).join('\n')}\n`;
+    return `# Correction notice for a shared fact\n\n${REAL_AND_MADE_UP}\n\n## What changed\n\n- Before: ${old.text}\n- After: ${c.new_text}\n- Source: ${c.notice}\n- The real notices: ${FIRST.url} and ${WIDER.url}\n- Confirmed by: ${c.approved_by}\n\n## Who had been told\n\n${v.length} answers had the old fact in front of them.\n\n| Result | People |\n|---|---:|\n| Contact them, the answer is different now | ${by('contact').length} |\n| Ask them one question, we cannot tell | ${by('ask').length} |\n| Leave them, the answer still holds | ${by('no_change').length} |\n| Leave them, the answer never depended on it | ${by('not_dependent').length} |\n| A person needs to read it | ${by('needs_person').length} |\n\n### Contact\n\n${list('contact')}\n\n### Ask\n\n${list('ask')}\n\n### A person needs to read it\n\n${list('needs_person')}\n\n## Memories retired\n\n${line.map((l) => `- ${l.id}: "${l.text}" (${l.how ?? 'the fact itself'}, written by ${l.agent} on ${l.day})`).join('\n') || '- None yet.'}\n\n## Who approved what\n\n${ok.map((x) => `- ${x.what}: ${x.decision} by ${x.who}, ${x.ref}`).join('\n')}\n`;
   }
   /** One decision on one page. The facts come from the receipt stored in Meko, not from Postgres. */
   async story(answerId: string) {
@@ -343,7 +341,7 @@ export class Engine {
         : `${writer ? `Written by ${writer}. ` : ''}It has no link to where it came from.${parents.length ? ` Its wording gives the same range as this note: "${parents[0].text}"` : ''}`;
       add('It used one of them', `"${src.text.replace(/\s+/g, ' ')}" ${from}`, { memory: src.source, kind: src.nkind ?? src.kind, parents: parents.map((p: any) => ({ id: p.id, how: p.how })) });
     }
-    add('A fixed rule decided', r?.reading.topic === 'product_safety' ? `${r.reading.units.length ? r.reading.units.map((u: any) => `${u.model ?? 'Model not given'}, ${u.code ? weekLabel(u.code) : 'build week not given'}`).join('; ') : 'No heater details given'}. Recall range at the time: ${r.rule ? ruleText(r.rule) : 'none found'}. Result: ${words(a.conclusion)}.` : 'The question was not about safety, so the recall rule was not applied.', { rule: r?.rule, per_unit: a.per_unit });
+    add('A fixed rule decided', r?.reading.topic === 'product_safety' ? `${r.reading.units.length ? r.reading.units.map((u: any) => `${u.model ?? 'Model not given'}, ${u.code ? codeLabel(u.code) : 'serial code not given'}`).join('; ') : 'No dishwasher details given'}. The recall as this note had it: ${r.rule ? rangeOf(r.rule, r.reading) : 'none found'}. Result: ${words(a.conclusion)}.` : 'The question was not about safety, so the recall rule was not applied.', { rule: r?.rule, per_unit: a.per_unit });
     add(`${agent} answered`, `"${turn?.output ?? a.reply}"`, { reasoning: turn?.reasoning });
     if (v) {
       add('Then the fact changed', `"${v.new_text}" Source: ${v.notice}. Confirmed by ${v.approved_by} on ${longDay(v.changed)}.`, { change: v.change });
@@ -361,7 +359,9 @@ export class Engine {
     };
   }
 }
+/** The range for the customer's own model, or the plain fact that the table does not list it. */
+const rangeOf = (r: Rule, reading: Reading) => { const u = reading.units.find((x) => x.model); const row = u && rowOf(r, u.model); return !u ? 'no model to look up' : row ? `for ${u.model}, ${rangeText(row)}` : `${u.model} is not listed`; };
 export const BUCKET_TITLE: Record<Bucket, string> = { contact: 'Contact this person', ask: 'Ask this person one question', no_change: 'Leave them: the answer still holds', not_dependent: 'Leave them: it never depended on that fact', needs_person: 'A person needs to read this one' };
-export const words = (c: string | null) => ({ safe_to_use: '"keep using it"', stop_using: '"stop using it"', cannot_tell: '"we cannot tell yet"', no_basis: 'no basis for an answer', not_applicable: 'not a safety question' } as any)[c ?? ''] ?? 'not checked';
+export const words = (c: string | null) => ({ safe_to_use: '"not in the recall"', stop_using: '"stop using it"', cannot_tell: '"we cannot tell yet"', no_basis: 'no basis for an answer', not_applicable: 'not a safety question' } as any)[c ?? ''] ?? 'not checked';
 export const longDay = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 export { sha };

@@ -19,14 +19,7 @@ export function webData() {
   for (const p of people) traces[p.id] = (s.traces[p.id] ?? []).map(({ tool, agent, ok, memories, knowledge }) => ({ tool, agent, ok, memories, knowledge }));
   return { label: s.label, recorded_at: s.recorded_at, meko: s.meko, database: s.database, model: s.model, leads: s.leads, change: end.changes[0], restart: s.restart, replaced: s.replaced, token_records: s.meko_extras.token_records_on_traces,
     people: people.map(slim), verdicts: end.verdicts, memories: end.memories, stories, traces, texts, after: end.answers.filter((a) => a.id.startsWith('after')).map(slim), report: s.report,
-    withdrawn: end.memories.find((m) => m.kind === 'withdrawn'), refusals: s.stages.returned.refusals, second: secondRound(s), learning: s.learning, told_sql: read('src/desk-db.ts').match(/export const TOLD = `\n([\s\S]*?)`;/)[1], lesson_test: JSON.parse(read('data/lesson_test.json')) };
-}
-/** The second change: who was asked first, what came back, and where each of the 40 ended up. */
-function secondRound(s) {
-  const { rows, old_fact_tries, ...r } = s.second; const st = s.stages.second;
-  const verdict = new Map(st.verdicts.filter((v) => v.change === r.change).map((v) => [v.answer, v]));
-  const people = rows.map((x) => { const turns = st.answers.filter((a) => a.session === x.session); const v = verdict.get(turns.find((a) => a.is_last).id); return { ...x, name: turns[0].name, channel: turns[0].channel, day: turns[0].day, bucket: v?.bucket ?? 'never_shown', why: v?.why ?? null, draft: v?.draft ?? null, turns: turns.map((a) => ({ id: a.id, said: a.said, reply: a.reply })) }; });
-  return { ...r, lesson_text: st.memories.find((m) => m.kind === 'lesson').text, new_fact: st.changes.find((c) => c.id === r.change).new_text, people };
+    withdrawn: end.memories.find((m) => m.kind === 'withdrawn'), refusals: s.stages.returned.refusals, against_key: s.against_key, next: { ...s.next, old_fact_tries: undefined }, learning: s.learning, heater: JSON.parse(read('data/heater_test.json')), told_sql: read('src/desk-db.ts').match(/export const TOLD = `\n([\s\S]*?)`;/)[1] };
 }
 /** The real recalls, for the screen: the count, the list, and the 14 cases written out as rules. */
 export function recallData() {
@@ -39,7 +32,7 @@ const LINKS = {
   trace: ['src/meko.ts', 'async trace('], artifact: ['src/engine.ts', "filename: `recall-notice-"], resume: ['src/engine.ts', 'const restored = await this.restore('],
   tokens: ['src/meko.ts', 'async trackTokens('], learnings: ['src/meko.ts', 'async learnings('], lineage: ['src/db.ts', 'export const LINEAGE'],
   compare: ['src/rule.ts', 'export function compare('], copies: ['src/engine.ts', 'async findCopies('], retire: ['src/engine.ts', 'async replaceFact('], approve: ['src/engine.ts', 'async reviewDraft('], withdrawn: ['src/engine.ts', 'async refuseOldFact('], lesson: ['src/engine.ts', 'async proposeLesson('], live: ['worker/desk.ts', 'async function ask('], find: ['worker/desk.ts', 'async function find('],
-  change: ['worker/desk.ts', 'async function change('], again: ['worker/desk.ts', 'async function again('], teach: ['worker/desk.ts', 'async function teach('], file: ['worker/desk.ts', 'async function approve('], told: ['src/desk-db.ts', 'export const TOLD'], apart: ['src/desk-db.ts', 'const OWNED'], items: ['src/items.ts', 'export async function readItem('],
+  change: ['worker/desk.ts', 'async function change('], again: ['worker/desk.ts', 'async function again('], next: ['worker/desk.ts', 'async function next('], notices: ['src/notices.ts', 'export const TABLE_2015'], verify: ['src/meko.ts', 'async replaySearch('], teach: ['worker/desk.ts', 'async function teach('], file: ['worker/desk.ts', 'async function approve('], told: ['src/desk-db.ts', 'export const TOLD'], apart: ['src/desk-db.ts', 'const OWNED'], items: ['src/items.ts', 'export async function readItem('],
 };
 export function codeLinks() {
   return Object.fromEntries(Object.entries(LINKS).map(([k, [file, text]]) => {
@@ -48,11 +41,11 @@ export function codeLinks() {
     return [k, `${file}#L${n + 1}`];
   }));
 }
-export const ENGINE = ['rule', 'reader', 'live', 'change'];
+export const ENGINE = ['notices', 'rule', 'reader', 'live', 'change'];
 /** Every file the page loads carries the same version, made from what is in them. A browser that kept an old file asks for the new one. */
 const SCRIPTS = ['app.js', 'how.js', 'ui.js', 'live.js', 'recheck.js', ...ENGINE.map((f) => `engine/${f}.js`)];
 export function pageVersion() {
-  const h = createHash('sha256'); for (const f of ['app.css', 'data.json', 'recalls.json', ...SCRIPTS]) h.update(read(`docs/${f}`));
+  const h = createHash('sha256'); for (const f of ['app.css', 'data.json', 'recalls.json', 'recorded_visit.json', ...SCRIPTS]) h.update(read(`docs/${f}`));
   return h.digest('hex').slice(0, 10);
 }
 export function indexPage(html, v) {

@@ -20,4 +20,4 @@ The table in the main README adds run_b4 and run_c4. In the reading-again compar
 
 What went wrong in run_a1: the notice document still held the old range, so the old fact had not really been taken away. The model was also asked to copy build weeks, which it did badly. Code does that now.
 
-Each folder has `result.json` (scores and the ids behind them) and `state.json` (every answer, receipt and result). The saved run in `../data` is a separate demo set of 74 people. It is not a score.
+Each folder has `result.json` (scores and the ids behind them) and `state.json` (every answer, receipt and result). All of the sets here are about a made-up heater or the 14 real cases, from before the demo moved to the real dishwasher recall. The saved run in `../data` is a separate set of 74 people about that recall, with its own answer key.

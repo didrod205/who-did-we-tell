@@ -1,0 +1,1520 @@
+{
+ "recorded_at": "2026-12-29T05:57:26.692Z",
+ "label": {
+  "model": "SHX7ER",
+  "code": "9406"
+ },
+ "ask": {
+  "live": true,
+  "day": "2016-06-14",
+  "asked_at": "2026-12-29T05:57:29.774Z",
+  "said": "My SHX7ER says FD 9406 on the label. Is it safe to use?",
+  "reply": "Your SHX7ER, FD 9406, is not in recall 16-003. For SHX7ER models it covers FD 8801 to FD 9312. The notice does not ask you to stop using yours.",
+  "if_you_own_one": {
+   "listed": true,
+   "url": "https://www.cpsc.gov/Recalls/2018/BSH-Home-Appliances-Expands-Recall-of-Dishwashers",
+   "text": "If you really own a SHX7ER with FD 9406: it is in the real recall, notices 16-003 and 18-013. The notice says to stop using it immediately and contact the manufacturer for a free inspection and repair."
+  },
+  "reading": {
+   "topic": "product_safety",
+   "units": [
+    {
+     "model": "SHX7ER",
+     "code": "9406"
+    }
+   ],
+   "flags": []
+  },
+  "second_reading": {
+   "topic": "product_safety",
+   "units": [
+    {
+     "model": "SHX7ER",
+     "code": "9406"
+    }
+   ],
+   "flags": []
+  },
+  "conclusion": "safe_to_use",
+  "notes": [
+   {
+    "s": "S1",
+    "id": "cb1d023b-1541-4c85-9628-a6d07a658bf6",
+    "kind": "fact",
+    "shown": true,
+    "applied": true,
+    "text": "Dishwasher recall 16-003, CPSC notice of October 1, 2015. It covers 3 groups, by how the model number begins: SGE63E, SGV63E, SHE68E, SHE7ER, SHE8ER, SHE9ER, SHE9PT, SHV58E, SHV68E, SHV7ER, SHV9ER, SHV9PT, SHX58E, SHX5ER, SHX68E, SHX7ER, SHX8ER, SHX9ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9312; DWHD64, DWHD65: FD 8908 to FD 9312. The power cord can overheat, a fire hazard. The notice says to stop using it immediately and contact the manufacturer for a free inspection and repair. Models that begin with 630 go by another kind of serial number: send those customers to the notice."
+   },
+   {
+    "s": "S2",
+    "id": "37272bf8-a5b5-4b98-b05d-a8e7701bde20",
+    "kind": "document",
+    "shown": true,
+    "applied": false,
+    "text": "Section: CPSC recall 16-003, October 1, 2015 (a real notice, shortened by us)\n\nCertain dishwashers are recalled, 3 groups, by how the model number begins: SGE63E, SGV63E, SHE68E, SHE7ER, SHE8ER, SHE9ER, SHE9PT, SHV58E, SHV68E, SHV7ER, SHV9ER, SHV9PT, SHX58E, SHX5ER, SHX68E, SHX7ER, SHX8ER, SHX9ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9312; DWHD64, DWHD65: FD 8908 to FD 9312. The power cord can overheat, a fire hazard. The notice says to stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. Source: https://www.cpsc.gov/Recalls/2015/bsh-home-appliances-recalls-dishwashers"
+   },
+   {
+    "s": "S3",
+    "id": "44123038-0da1-4bdb-946a-e1c8e6e6f60b",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Rinse aid and dishwasher salt are in aisle 6."
+   },
+   {
+    "s": "S4",
+    "id": "e414021e-9252-45db-89f7-cdc6a6b59a74",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "A dishwasher with a dent on arrival is exchanged within 14 days. Keep the packaging."
+   },
+   {
+    "s": "S5",
+    "id": "977fc661-1b8c-44ae-a4f7-6d7b1d6722fc",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Parts desk: racks, filters and hoses are ordered by the full model number."
+   },
+   {
+    "s": "S6",
+    "id": "3737badf-080b-4bf3-bfd8-079e1438423f",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Returns: 30 days with a receipt, store credit after that."
+   },
+   {
+    "s": "S7",
+    "id": "e17a17fe-51e3-4d67-82bf-66217e1d2195",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Kettle descaling: one sachet, twice a year."
+   },
+   {
+    "s": "S8",
+    "id": "168eceaf-bfa7-4b15-8f67-890437b8229d",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "We take the old dishwasher away on delivery day if it is booked ahead."
+   },
+   {
+    "s": "S9",
+    "id": "00363100-d6bb-48fe-8e69-52887cd230a0",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Store hours are 9 to 8, Sundays 10 to 6."
+   },
+   {
+    "s": "S10",
+    "id": "72566028-a1e1-43f7-bf14-20fa469d2f6c",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Dishwasher delivery and hook-up are booked by phone."
+   },
+   {
+    "s": "S11",
+    "id": "490a2865-80db-439c-8f87-faa200217217",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Lamp shades can be exchanged without the box."
+   },
+   {
+    "s": "S12",
+    "id": "9685df77-d7eb-4817-b09c-25972da55785",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Gift cards do not expire."
+   },
+   {
+    "s": "S13",
+    "id": "aab72f25-6b44-4e9d-9e74-a6230532801f",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "We do not match prices from other stores."
+   }
+  ],
+  "set_aside": 8,
+  "conversation": "f3502b005a68090d7ef430a56b150b5b",
+  "message": "abcb4ded0b72a6959a603c5cabfbd995",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "left": 0
+ },
+ "change": {
+  "live": true,
+  "already": false,
+  "to": "9501",
+  "what_if": false,
+  "real_to": "9501",
+  "day": "2017-10-20",
+  "new_memory": {
+   "id": "9d1a81d0-3059-49af-ac72-faafa76766d5",
+   "text": "Dishwasher recall 18-013, CPSC notice of October 20, 2017, expands recall 16-003. Together they cover 7 groups, by how the model number begins: SGE63E, SGV63E, SHE9PT, SHV9PT, SHX5ER, SHX7ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9501; SHE68E, SHE7ER, SHE8ER, SHE9ER, SHV58E, SHV68E, SHV7ER, SHV9ER, SHX58E, SHX68E, SHX8ER, SHX9ER: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9501; DWHD64, DWHD65: FD 8908 to FD 9501; SHE33T, SHE53T, SHE65T, SHE68T, SHE7PT, SHE8PT, SHP53T, SHP65T, SHP7PT, SHV53T, SHV68T, SHV7PT, SHV8PT, SHX53T, SHX65T, SHX68T, SHX7PT, SHX8PT, DWHD44: FD 9209 to FD 9403; SGE53U, SGE68U, SGX68U, SPE53U, SPE68U, SPX68U: FD 9401 to FD 9501; JDB9600CWS, JDB9600CWP, JDB9600CWX: FD 9404 to FD 9501. The power cord can overheat, a fire hazard. The notice says to stop using it immediately and contact the manufacturer for a free inspection and repair. Models that begin with 630 go by another kind of serial number: send those customers to the notice."
+  },
+  "withdrawn": {
+   "id": "f225b5d0-2549-46bc-9cbc-96d48153b098",
+   "text": "WITHDRAWN on 2017-10-20. This note of ours gave dishwasher recall 16-003 on its own, 3 groups, by how the model number begins: SGE63E, SGV63E, SHE68E, SHE7ER, SHE8ER, SHE9ER, SHE9PT, SHV58E, SHV68E, SHV7ER, SHV9ER, SHV9PT, SHX58E, SHX5ER, SHX68E, SHX7ER, SHX8ER, SHX9ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9312; DWHD64, DWHD65: FD 8908 to FD 9312. The recall stands and has been expanded. Reason: CPSC notice 18-013 expanded this recall on October 20, 2017. Replaced by memory 9d1a81d0-3059-49af-ac72-faafa76766d5. Do not save, upload or repeat it."
+  },
+  "old_memory": {
+   "id": "cb1d023b-1541-4c85-9628-a6d07a658bf6",
+   "text": "Dishwasher recall 16-003, CPSC notice of October 1, 2015. It covers 3 groups, by how the model number begins: SGE63E, SGV63E, SHE68E, SHE7ER, SHE8ER, SHE9ER, SHE9PT, SHV58E, SHV68E, SHV7ER, SHV9ER, SHV9PT, SHX58E, SHX5ER, SHX68E, SHX7ER, SHX8ER, SHX9ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9312; DWHD64, DWHD65: FD 8908 to FD 9312. The power cord can overheat, a fire hazard. The notice says to stop using it immediately and contact the manufacturer for a free inspection and repair. Models that begin with 630 go by another kind of serial number: send those customers to the notice."
+  },
+  "no_longer_seen": [
+   "cb1d023b-1541-4c85-9628-a6d07a658bf6",
+   "37272bf8-a5b5-4b98-b05d-a8e7701bde20",
+   "8014610d-90aa-4074-be60-56e20923a6a9",
+   "cee8b360-454b-46f0-8a49-4e3d80de123b",
+   "ae9fe9bc-8e34-460b-9068-673dbfd9559b",
+   "59bf17bd-c05f-4537-aec8-4145a3e0d612"
+  ],
+  "mark": "visitor-2179f67c6ae47b36",
+  "receipt": {
+   "conversation": "f3502b005a68090d7ef430a56b150b5b",
+   "message": "abcb4ded0b72a6959a603c5cabfbd995",
+   "read_from": "Meko"
+  },
+  "counts": {
+   "contact": 18,
+   "ask": 14,
+   "no_change": 23,
+   "not_dependent": 15,
+   "needs_person": 3
+  },
+  "told": 73,
+  "you": {
+   "id": "you-abcb4ded0b72a6959a603c5cabfbd995",
+   "you": true,
+   "name": "You",
+   "channel": "live chat",
+   "day": "2016-06-14",
+   "bucket": "contact",
+   "next": "stop_using",
+   "why": "The same question gets a different answer today.",
+   "via": "the fact itself",
+   "generation": 1,
+   "draft": "Hi there, this is Quaymont Home. On June 14, 2016 we told you that your SHX7ER, FD 9406, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX7ER models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+  },
+  "people": [
+   {
+    "id": "t001-1",
+    "you": false,
+    "name": "Hugo Ingram",
+    "channel": "repair",
+    "day": "2015-10-05",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi Hugo, this is Quaymont Home. On October 5, 2015 we told you that your SGE68U, FD 9405, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SGE68U models it covers FD 9401 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t002-1",
+    "you": false,
+    "name": "Opal Lindqvist",
+    "channel": "chat",
+    "day": "2015-10-14",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned the serial code, and the recall this customer was told about has grown.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi Opal, this is Quaymont Home. On October 14, 2015 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know the FD code in your serial number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t003-1",
+    "you": false,
+    "name": "Wade Oakes",
+    "channel": "repair",
+    "day": "2015-10-24",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t004-1",
+    "you": false,
+    "name": "Elif Sorrel",
+    "channel": "chat",
+    "day": "2015-11-03",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Elif, this is Quaymont Home. On November 3, 2015 we told you that your SHE9PT, FD 9403, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHE9PT models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t005-1",
+    "you": false,
+    "name": "Dov Abbot",
+    "channel": "repair",
+    "day": "2015-11-13",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t006-1",
+    "you": false,
+    "name": "Kira Eastlake",
+    "channel": "chat",
+    "day": "2015-11-23",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t007-1",
+    "you": false,
+    "name": "Sami Holm",
+    "channel": "repair",
+    "day": "2015-12-03",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t008-1",
+    "you": false,
+    "name": "Anouk Kessel",
+    "channel": "chat",
+    "day": "2015-12-13",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t009-1",
+    "you": false,
+    "name": "Ivo Norcross",
+    "channel": "repair",
+    "day": "2015-12-23",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned which model or serial code this customer has.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Ivo, this is Quaymont Home. On December 23, 2015 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know your model number or your FD code, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t010-1",
+    "you": false,
+    "name": "Greta Quill",
+    "channel": "returns",
+    "day": "2016-01-02",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned the serial code, and the recall this customer was told about has grown.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": "Hi Greta, this is Quaymont Home. On January 2, 2016 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know the FD code in your serial number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t011-1",
+    "you": false,
+    "name": "Nils Umber",
+    "channel": "chat",
+    "day": "2016-01-12",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t012-1",
+    "you": false,
+    "name": "Vera Dunmore",
+    "channel": "phone",
+    "day": "2016-01-22",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t013-1",
+    "you": false,
+    "name": "Dario Garrick",
+    "channel": "chat",
+    "day": "2016-02-01",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t014-1",
+    "you": false,
+    "name": "Cleo Jarrow",
+    "channel": "repair",
+    "day": "2016-02-10",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Cleo, this is Quaymont Home. On February 10, 2016 we told you that your SHE53T, FD 9403, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHE53T models it covers FD 9209 to FD 9403. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t015-1",
+    "you": false,
+    "name": "Jonah Marlow",
+    "channel": "returns",
+    "day": "2016-02-20",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t016-1",
+    "you": false,
+    "name": "Quin Pryor",
+    "channel": "chat",
+    "day": "2016-03-01",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t017-1",
+    "you": false,
+    "name": "Yara Thackery",
+    "channel": "phone",
+    "day": "2016-03-11",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t018-1",
+    "you": false,
+    "name": "Hedy Calloway",
+    "channel": "chat",
+    "day": "2016-03-21",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t019-1",
+    "you": false,
+    "name": "Femi Farrow",
+    "channel": "repair",
+    "day": "2016-03-31",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t020-1",
+    "you": false,
+    "name": "Mina Ingram",
+    "channel": "returns",
+    "day": "2016-04-10",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned the serial code, and the recall this customer was told about has grown.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": "Hi Mina, this is Quaymont Home. On April 10, 2016 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know the FD code in your serial number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t021-1",
+    "you": false,
+    "name": "Nora Ellery",
+    "channel": "phone",
+    "day": "2016-04-20",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": "Hi Nora, this is Quaymont Home. On April 20, 2016 we told you that your SHX7ER, FD 9406, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX7ER models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t023-1",
+    "you": false,
+    "name": "Bram Sorrel",
+    "channel": "chat",
+    "day": "2016-05-10",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned the serial code, and the recall this customer was told about has grown.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Bram, this is Quaymont Home. On May 10, 2016 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know the FD code in your serial number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t024-1",
+    "you": false,
+    "name": "Iris Abbot",
+    "channel": "repair",
+    "day": "2016-05-20",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t025-1",
+    "you": false,
+    "name": "Pavel Eastlake",
+    "channel": "returns",
+    "day": "2016-05-30",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned which model or serial code this customer has.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": "Hi Pavel, this is Quaymont Home. On May 30, 2016 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know your model number or your FD code, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t026-1",
+    "you": false,
+    "name": "Xenia Holm",
+    "channel": "chat",
+    "day": "2016-06-08",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t027-1",
+    "you": false,
+    "name": "Fintan Kessel",
+    "channel": "phone",
+    "day": "2016-06-18",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t028-1",
+    "you": false,
+    "name": "Edie Norcross",
+    "channel": "chat",
+    "day": "2016-06-28",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned the serial code, and the recall this customer was told about has grown.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Edie, this is Quaymont Home. On June 28, 2016 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know the FD code in your serial number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t029-1",
+    "you": false,
+    "name": "Leon Quill",
+    "channel": "repair",
+    "day": "2016-07-08",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t030-1",
+    "you": false,
+    "name": "Tess Umber",
+    "channel": "returns",
+    "day": "2016-07-18",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": "Hi Tess, this is Quaymont Home. On July 18, 2016 we told you that your SHV9PT, FD 9404, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHV9PT models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t031-1",
+    "you": false,
+    "name": "Boris Dunmore",
+    "channel": "chat",
+    "day": "2016-07-28",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t032-1",
+    "you": false,
+    "name": "Ada Garrick",
+    "channel": "phone",
+    "day": "2016-08-07",
+    "bucket": "needs_person",
+    "next": "cannot_tell",
+    "why": "The two readings disagree on whether the customer asked about safety.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t033-1",
+    "you": false,
+    "name": "Hugo Jarrow",
+    "channel": "chat",
+    "day": "2016-08-17",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t034-1",
+    "you": false,
+    "name": "Zeke Rowan",
+    "channel": "chat",
+    "day": "2016-08-27",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned which model or serial code this customer has.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Zeke, this is Quaymont Home. On August 27, 2016 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know your model number or your FD code, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t035-1",
+    "you": false,
+    "name": "Wade Pryor",
+    "channel": "returns",
+    "day": "2016-09-06",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": "Hi Wade, this is Quaymont Home. On September 6, 2016 we told you that your SPX5ES, FD 9412, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SPX5ES models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t036-1",
+    "you": false,
+    "name": "Elif Thackery",
+    "channel": "chat",
+    "day": "2016-09-16",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi Elif, this is Quaymont Home. On September 16, 2016 we told you that your SHE9PT, FD 9501, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHE9PT models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t037-1",
+    "you": false,
+    "name": "Dov Calloway",
+    "channel": "phone",
+    "day": "2016-09-26",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t038-1",
+    "you": false,
+    "name": "Kira Farrow",
+    "channel": "chat",
+    "day": "2016-10-05",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned the serial code, and the recall this customer was told about has grown.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi Kira, this is Quaymont Home. On October 5, 2016 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know the FD code in your serial number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t039-1",
+    "you": false,
+    "name": "Sami Ingram",
+    "channel": "repair",
+    "day": "2016-10-15",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t040-1",
+    "you": false,
+    "name": "Anouk Lindqvist",
+    "channel": "returns",
+    "day": "2016-10-25",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t041-1",
+    "you": false,
+    "name": "Ivo Oakes",
+    "channel": "chat",
+    "day": "2016-11-04",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t042-1",
+    "you": false,
+    "name": "Greta Sorrel",
+    "channel": "phone",
+    "day": "2016-11-14",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We have a serial code but never learned the model.",
+    "via": "quick sheet",
+    "generation": 2,
+    "draft": "Hi Greta, this is Quaymont Home. On November 14, 2016 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know your model number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t043-1",
+    "you": false,
+    "name": "Nils Abbot",
+    "channel": "chat",
+    "day": "2016-11-24",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t044-1",
+    "you": false,
+    "name": "Vera Eastlake",
+    "channel": "repair",
+    "day": "2016-12-04",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t045-1",
+    "you": false,
+    "name": "Dario Holm",
+    "channel": "returns",
+    "day": "2016-12-14",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": "Hi Dario, this is Quaymont Home. On December 14, 2016 we told you that your SHX5ER, FD 9408, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX5ER models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t046-1",
+    "you": false,
+    "name": "Cleo Kessel",
+    "channel": "chat",
+    "day": "2016-12-24",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t047-1",
+    "you": false,
+    "name": "Jonah Norcross",
+    "channel": "phone",
+    "day": "2017-01-03",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t048-2",
+    "you": false,
+    "name": "Quin Quill",
+    "channel": "chat",
+    "day": "2017-01-13",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Quin, this is Quaymont Home. On January 13, 2017 we told you that your SGV63E, FD 9409, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SGV63E models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t049-1",
+    "you": false,
+    "name": "Yara Umber",
+    "channel": "repair",
+    "day": "2017-01-23",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi Yara, this is Quaymont Home. On January 23, 2017 we told you that your DWHD65, FD 9411, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For DWHD65 models it covers FD 8908 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t050-1",
+    "you": false,
+    "name": "Hedy Dunmore",
+    "channel": "returns",
+    "day": "2017-02-01",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": "Hi Hedy, this is Quaymont Home. On February 1, 2017 we told you that your DF2607, FD 9402, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For DF2607 models it covers FD 8904 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t051-1",
+    "you": false,
+    "name": "Femi Garrick",
+    "channel": "chat",
+    "day": "2017-02-11",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t052-1",
+    "you": false,
+    "name": "Rosa Birch",
+    "channel": "returns",
+    "day": "2017-02-21",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned the serial code, and the recall this customer was told about has grown.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": "Hi Rosa, this is Quaymont Home. On February 21, 2017 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know the FD code in your serial number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t053-1",
+    "you": false,
+    "name": "Umar Marlow",
+    "channel": "chat",
+    "day": "2017-03-03",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned which model or serial code this customer has.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Umar, this is Quaymont Home. On March 3, 2017 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know your model number or your FD code, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t054-2",
+    "you": false,
+    "name": "Carys Pryor",
+    "channel": "repair",
+    "day": "2017-03-13",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Carys, this is Quaymont Home. On March 13, 2017 we told you that your SHX9PT, FD 9407, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX9PT models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t055-1",
+    "you": false,
+    "name": "Bram Thackery",
+    "channel": "returns",
+    "day": "2017-03-23",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned the serial code, and the recall this customer was told about has grown.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": "Hi Bram, this is Quaymont Home. On March 23, 2017 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know the FD code in your serial number, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t056-1",
+    "you": false,
+    "name": "Iris Calloway",
+    "channel": "chat",
+    "day": "2017-04-02",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t057-1",
+    "you": false,
+    "name": "Pavel Farrow",
+    "channel": "phone",
+    "day": "2017-04-12",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t058-1",
+    "you": false,
+    "name": "Xenia Ingram",
+    "channel": "chat",
+    "day": "2017-04-22",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi Xenia, this is Quaymont Home. On April 22, 2017 we told you that your SHV9PT, FD 9405, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHV9PT models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t059-1",
+    "you": false,
+    "name": "Fintan Lindqvist",
+    "channel": "repair",
+    "day": "2017-05-02",
+    "bucket": "no_change",
+    "next": "stop_using",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t060-1",
+    "you": false,
+    "name": "Edie Oakes",
+    "channel": "returns",
+    "day": "2017-05-12",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": "Hi Edie, this is Quaymont Home. On May 12, 2017 we told you that your JDB9600CWX, FD 9404, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For JDB9600CWX models it covers FD 9404 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t061-1",
+    "you": false,
+    "name": "Leon Sorrel",
+    "channel": "chat",
+    "day": "2017-05-22",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t062-1",
+    "you": false,
+    "name": "Tess Abbot",
+    "channel": "phone",
+    "day": "2017-05-31",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t063-1",
+    "you": false,
+    "name": "Boris Eastlake",
+    "channel": "chat",
+    "day": "2017-06-10",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi Boris, this is Quaymont Home. On June 10, 2017 we told you that your SHX68T, FD 9209, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX68T models it covers FD 9209 to FD 9403. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t064-1",
+    "you": false,
+    "name": "Ada Holm",
+    "channel": "repair",
+    "day": "2017-06-20",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t065-1",
+    "you": false,
+    "name": "Hugo Kessel",
+    "channel": "returns",
+    "day": "2017-06-30",
+    "bucket": "needs_person",
+    "next": "cannot_tell",
+    "why": "The two readings disagree on whether the customer asked about safety.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t066-1",
+    "you": false,
+    "name": "Opal Norcross",
+    "channel": "chat",
+    "day": "2017-07-10",
+    "bucket": "not_dependent",
+    "next": "not_applicable",
+    "why": "The old fact was on the table, but the answer was about something else.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t067-1",
+    "you": false,
+    "name": "Wade Quill",
+    "channel": "phone",
+    "day": "2017-07-20",
+    "bucket": "needs_person",
+    "next": "stop_using",
+    "why": "The two readings disagree on whether the customer asked about safety.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t068-1",
+    "you": false,
+    "name": "Elif Umber",
+    "channel": "chat",
+    "day": "2017-07-30",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t069-1",
+    "you": false,
+    "name": "Dov Dunmore",
+    "channel": "repair",
+    "day": "2017-08-09",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": null
+   },
+   {
+    "id": "t070-1",
+    "you": false,
+    "name": "Kira Garrick",
+    "channel": "returns",
+    "day": "2017-08-19",
+    "bucket": "no_change",
+    "next": "safe_to_use",
+    "why": "The answer relied on the old fact, and still holds under the new one.",
+    "via": "same range, no link: found by its wording",
+    "generation": 2,
+    "draft": null
+   },
+   {
+    "id": "t071-1",
+    "you": false,
+    "name": "Sami Jarrow",
+    "channel": "chat",
+    "day": "2017-08-29",
+    "bucket": "ask",
+    "next": "cannot_tell",
+    "why": "We never learned which model or serial code this customer has.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Sami, this is Quaymont Home. On August 29, 2017 you asked us about dishwasher recall 16-003. On October 20, 2017 the recall was expanded, and it now covers more models and serial codes. We still do not know your model number or your FD code, so we cannot tell you whether yours is in it. The notice says the power cord can overheat and catch fire. Please look at the label inside the dishwasher before you run it again. If yours is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Reply to this message or ask at any Quaymont Home desk with the model number and the FD code, and we will tell you."
+   },
+   {
+    "id": "t073-1",
+    "you": false,
+    "name": "Ivo Pryor",
+    "channel": "chat",
+    "day": "2017-09-18",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi Ivo, this is Quaymont Home. On September 18, 2017 we told you that your SGE63E, FD 9410, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SGE63E models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "t074-1",
+    "you": false,
+    "name": "Greta Thackery",
+    "channel": "repair",
+    "day": "2017-09-28",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the notice document",
+    "generation": 1,
+    "draft": "Hi Greta, this is Quaymont Home. On September 28, 2017 we told you that your SHX7ER, FD 9401, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX7ER models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   },
+   {
+    "id": "you-abcb4ded0b72a6959a603c5cabfbd995",
+    "you": true,
+    "name": "You",
+    "channel": "live chat",
+    "day": "2016-06-14",
+    "bucket": "contact",
+    "next": "stop_using",
+    "why": "The same question gets a different answer today.",
+    "via": "the fact itself",
+    "generation": 1,
+    "draft": "Hi there, this is Quaymont Home. On June 14, 2016 we told you that your SHX7ER, FD 9406, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX7ER models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+   }
+  ],
+  "sql": {
+   "text": "with recursive line(id, generation, via) as (\n  select id, 1, case when kind = 'document' then 'the notice document' else 'the fact itself' end\n    from memory_node where id = $1 or same_as = $1\n  union\n  select e.child, l.generation + 1, e.how from memory_edge e join line l on e.parent = l.id\n), old as (\n  select id, min(generation)::int as generation, min(via) as via from line group by id\n)\nselect a.*, a.owner <> '' as you,\n  (select json_agg(json_build_object('id', x.source, 'text', x.text, 'kind', x.kind, 'applied', x.applied, 'old', exists(select 1 from old where old.id = x.source)) order by x.rank)\n     from answer_source x where x.answer = a.id and x.shown) as sources,\n  (select json_build_object('id', o.id, 'via', o.via, 'generation', o.generation)\n     from answer_source x join old o on o.id = x.source where x.answer = a.id and x.shown order by x.applied desc, o.generation, x.rank limit 1) as reached_by\nfrom answer a\nwhere exists (select 1 from answer_source x join old o on o.id = x.source where x.answer = a.id and x.shown)\norder by a.id",
+   "params": [
+    "cb1d023b-1541-4c85-9628-a6d07a658bf6"
+   ],
+   "rows": 73,
+   "ran_on": "YugabyteDB AMP, serverless Postgres"
+  }
+ },
+ "approve": {
+  "live": true,
+  "notice": "# Correction notice for a shared fact\n\nThe recall is real: its dates, models, serial codes and remedy come from CPSC notices 16-003 and 18-013. The store, its customers and everything they say are made up, and nothing is sent.\n\n## What changed\n\n- Before: Dishwasher recall 16-003, CPSC notice of October 1, 2015. It covers 3 groups, by how the model number begins: SGE63E, SGV63E, SHE68E, SHE7ER, SHE8ER, SHE9ER, SHE9PT, SHV58E, SHV68E, SHV7ER, SHV9ER, SHV9PT, SHX58E, SHX5ER, SHX68E, SHX7ER, SHX8ER, SHX9ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9312; DWHD64, DWHD65: FD 8908 to FD 9312. The power cord can overheat, a fire hazard. The notice says to stop using it immediately and contact the manufacturer for a free inspection and repair. Models that begin with 630 go by another kind of serial number: send those customers to the notice.\n- After: Dishwasher recall 18-013, CPSC notice of October 20, 2017, expands recall 16-003. Together they cover 7 groups, by how the model number begins: SGE63E, SGV63E, SHE9PT, SHV9PT, SHX5ER, SHX7ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9501; SHE68E, SHE7ER, SHE8ER, SHE9ER, SHV58E, SHV68E, SHV7ER, SHV9ER, SHX58E, SHX68E, SHX8ER, SHX9ER: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9501; DWHD64, DWHD65: FD 8908 to FD 9501; SHE33T, SHE53T, SHE65T, SHE68T, SHE7PT, SHE8PT, SHP53T, SHP65T, SHP7PT, SHV53T, SHV68T, SHV7PT, SHV8PT, SHX53T, SHX65T, SHX68T, SHX7PT, SHX8PT, DWHD44: FD 9209 to FD 9403; SGE53U, SGE68U, SGX68U, SPE53U, SPE68U, SPX68U: FD 9401 to FD 9501; JDB9600CWS, JDB9600CWP, JDB9600CWX: FD 9404 to FD 9501. The power cord can overheat, a fire hazard. The notice says to stop using it immediately and contact the manufacturer for a free inspection and repair. Models that begin with 630 go by another kind of serial number: send those customers to the notice.\n- Set and confirmed by: a visitor, story date 2017-10-20\n- New memory in Meko: 9d1a81d0-3059-49af-ac72-faafa76766d5\n- The real notices: https://www.cpsc.gov/Recalls/2015/bsh-home-appliances-recalls-dishwashers and https://www.cpsc.gov/Recalls/2018/BSH-Home-Appliances-Expands-Recall-of-Dishwashers\n\n## Who had been told\n\n73 answers had the old fact in front of them. One of them is yours.\n\n| Result | People |\n|---|---:|\n| Contact them, the answer is different now | 18 |\n| Ask them one question, we cannot tell | 14 |\n| Leave them, the answer still holds | 23 |\n| Leave them, the answer never depended on it | 15 |\n| A person needs to read it | 3 |\n\n### Contact them\n\n- **You**, live chat, 2016-06-14 (you-abcb4ded0b72a6959a603c5cabfbd995). We said \"not in the recall\". The same question gets a different answer today. Message: approved by you.\n- Hugo Ingram, repair, 2015-10-05 (t001-1). We said \"not in the recall\". The same question gets a different answer today.\n- Elif Sorrel, chat, 2015-11-03 (t004-1). We said \"stop using it\". The same question gets a different answer today.\n- Cleo Jarrow, repair, 2016-02-10 (t014-1). We said \"not in the recall\". The same question gets a different answer today.\n- Nora Ellery, phone, 2016-04-20 (t021-1). We said \"not in the recall\". The same question gets a different answer today.\n- Tess Umber, returns, 2016-07-18 (t030-1). We said \"not in the recall\". The same question gets a different answer today.\n- Wade Pryor, returns, 2016-09-06 (t035-1). We said \"not in the recall\". The same question gets a different answer today.\n- Elif Thackery, chat, 2016-09-16 (t036-1). We said \"not in the recall\". The same question gets a different answer today.\n- Dario Holm, returns, 2016-12-14 (t045-1). We said \"not in the recall\". The same question gets a different answer today.\n- Quin Quill, chat, 2017-01-13 (t048-2). We said \"not in the recall\". The same question gets a different answer today.\n- Yara Umber, repair, 2017-01-23 (t049-1). We said \"not in the recall\". The same question gets a different answer today.\n- Hedy Dunmore, returns, 2017-02-01 (t050-1). We said \"not in the recall\". The same question gets a different answer today.\n- Carys Pryor, repair, 2017-03-13 (t054-2). We said \"not in the recall\". The same question gets a different answer today.\n- Xenia Ingram, chat, 2017-04-22 (t058-1). We said \"not in the recall\". The same question gets a different answer today.\n- Edie Oakes, returns, 2017-05-12 (t060-1). We said \"not in the recall\". The same question gets a different answer today.\n- Boris Eastlake, chat, 2017-06-10 (t063-1). We said \"not in the recall\". The same question gets a different answer today.\n- Ivo Pryor, chat, 2017-09-18 (t073-1). We said \"not in the recall\". The same question gets a different answer today.\n- Greta Thackery, repair, 2017-09-28 (t074-1). We said \"not in the recall\". The same question gets a different answer today.\n\n### Ask them one question\n\n- Opal Lindqvist, chat, 2015-10-14 (t002-1). We never learned the serial code, and the recall this customer was told about has grown.\n- Ivo Norcross, repair, 2015-12-23 (t009-1). We never learned which model or serial code this customer has.\n- Greta Quill, returns, 2016-01-02 (t010-1). We never learned the serial code, and the recall this customer was told about has grown.\n- Mina Ingram, returns, 2016-04-10 (t020-1). We never learned the serial code, and the recall this customer was told about has grown.\n- Bram Sorrel, chat, 2016-05-10 (t023-1). We never learned the serial code, and the recall this customer was told about has grown.\n- Pavel Eastlake, returns, 2016-05-30 (t025-1). We never learned which model or serial code this customer has.\n- Edie Norcross, chat, 2016-06-28 (t028-1). We never learned the serial code, and the recall this customer was told about has grown.\n- Zeke Rowan, chat, 2016-08-27 (t034-1). We never learned which model or serial code this customer has.\n- Kira Farrow, chat, 2016-10-05 (t038-1). We never learned the serial code, and the recall this customer was told about has grown.\n- Greta Sorrel, phone, 2016-11-14 (t042-1). We have a serial code but never learned the model.\n- Rosa Birch, returns, 2017-02-21 (t052-1). We never learned the serial code, and the recall this customer was told about has grown.\n- Umar Marlow, chat, 2017-03-03 (t053-1). We never learned which model or serial code this customer has.\n- Bram Thackery, returns, 2017-03-23 (t055-1). We never learned the serial code, and the recall this customer was told about has grown.\n- Sami Jarrow, chat, 2017-08-29 (t071-1). We never learned which model or serial code this customer has.\n\n### Leave them\n\n- Wade Oakes, repair, 2015-10-24 (t003-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Dov Abbot, repair, 2015-11-13 (t005-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Kira Eastlake, chat, 2015-11-23 (t006-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Nils Umber, chat, 2016-01-12 (t011-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Vera Dunmore, phone, 2016-01-22 (t012-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Jonah Marlow, returns, 2016-02-20 (t015-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Quin Pryor, chat, 2016-03-01 (t016-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Yara Thackery, phone, 2016-03-11 (t017-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Hedy Calloway, chat, 2016-03-21 (t018-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Xenia Holm, chat, 2016-06-08 (t026-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Fintan Kessel, phone, 2016-06-18 (t027-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Leon Quill, repair, 2016-07-08 (t029-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Sami Ingram, repair, 2016-10-15 (t039-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Anouk Lindqvist, returns, 2016-10-25 (t040-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Nils Abbot, chat, 2016-11-24 (t043-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Vera Eastlake, repair, 2016-12-04 (t044-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Cleo Kessel, chat, 2016-12-24 (t046-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Jonah Norcross, phone, 2017-01-03 (t047-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Pavel Farrow, phone, 2017-04-12 (t057-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Fintan Lindqvist, repair, 2017-05-02 (t059-1). We said \"stop using it\". The answer relied on the old fact, and still holds under the new one.\n- Elif Umber, chat, 2017-07-30 (t068-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Dov Dunmore, repair, 2017-08-09 (t069-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n- Kira Garrick, returns, 2017-08-19 (t070-1). We said \"not in the recall\". The answer relied on the old fact, and still holds under the new one.\n\n### Leave them\n\n- Sami Holm, repair, 2015-12-03 (t007-1). The old fact was on the table, but the answer was about something else.\n- Anouk Kessel, chat, 2015-12-13 (t008-1). The old fact was on the table, but the answer was about something else.\n- Dario Garrick, chat, 2016-02-01 (t013-1). The old fact was on the table, but the answer was about something else.\n- Femi Farrow, repair, 2016-03-31 (t019-1). The old fact was on the table, but the answer was about something else.\n- Iris Abbot, repair, 2016-05-20 (t024-1). The old fact was on the table, but the answer was about something else.\n- Boris Dunmore, chat, 2016-07-28 (t031-1). The old fact was on the table, but the answer was about something else.\n- Hugo Jarrow, chat, 2016-08-17 (t033-1). The old fact was on the table, but the answer was about something else.\n- Dov Calloway, phone, 2016-09-26 (t037-1). The old fact was on the table, but the answer was about something else.\n- Ivo Oakes, chat, 2016-11-04 (t041-1). The old fact was on the table, but the answer was about something else.\n- Femi Garrick, chat, 2017-02-11 (t051-1). The old fact was on the table, but the answer was about something else.\n- Iris Calloway, chat, 2017-04-02 (t056-1). The old fact was on the table, but the answer was about something else.\n- Leon Sorrel, chat, 2017-05-22 (t061-1). The old fact was on the table, but the answer was about something else.\n- Tess Abbot, phone, 2017-05-31 (t062-1). The old fact was on the table, but the answer was about something else.\n- Ada Holm, repair, 2017-06-20 (t064-1). The old fact was on the table, but the answer was about something else.\n- Opal Norcross, chat, 2017-07-10 (t066-1). The old fact was on the table, but the answer was about something else.\n\n### A person needs to read it\n\n- Ada Garrick, phone, 2016-08-07 (t032-1). The two readings disagree on whether the customer asked about safety.\n- Hugo Kessel, returns, 2017-06-30 (t065-1). The two readings disagree on whether the customer asked about safety.\n- Wade Quill, phone, 2017-07-20 (t067-1). The two readings disagree on whether the customer asked about safety.\n\n## The message you approved\n\n> Hi there, this is Quaymont Home. On June 14, 2016 we told you that your SHX7ER, FD 9406, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX7ER models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label.\n",
+  "artifact": "10b19136dc9b119770968e9686929c4e9b176255b6330ffb5677ed86948b4448",
+  "same_as_sent": true,
+  "counts": {
+   "contact": 18,
+   "ask": 14,
+   "no_change": 23,
+   "not_dependent": 15,
+   "needs_person": 3
+  },
+  "told": 73,
+  "you": {
+   "id": "you-abcb4ded0b72a6959a603c5cabfbd995",
+   "you": true,
+   "name": "You",
+   "channel": "live chat",
+   "day": "2016-06-14",
+   "bucket": "contact",
+   "next": "stop_using",
+   "why": "The same question gets a different answer today.",
+   "via": "the fact itself",
+   "generation": 1,
+   "draft": "Hi there, this is Quaymont Home. On June 14, 2016 we told you that your SHX7ER, FD 9406, was not in dishwasher recall 16-003. That matched the notice on that day. On October 20, 2017 the recall was expanded, and yours is now included. For SHX7ER models it covers FD 8801 to FD 9501. The notice says the power cord can overheat and catch fire. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. The contact details are in CPSC notice 18-013. Reply to this message or ask at any Quaymont Home desk if you need help reading the label."
+  }
+ },
+ "again": {
+  "live": true,
+  "agent": "returns_desk",
+  "day": "2017-10-23",
+  "said": "My SHX7ER says FD 9406 on the label. Is it safe to use?",
+  "reply": "Your SHX7ER, FD 9406, is in recall 16-003, as expanded by 18-013. For SHX7ER models it covers FD 8801 to FD 9501. The power cord can overheat, which is a fire hazard. Please stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair.",
+  "conclusion": "stop_using",
+  "reading": {
+   "topic": "product_safety",
+   "units": [
+    {
+     "model": "SHX7ER",
+     "code": "9406"
+    }
+   ],
+   "flags": []
+  },
+  "notes": [
+   {
+    "s": "S1",
+    "id": "f225b5d0-2549-46bc-9cbc-96d48153b098",
+    "kind": "withdrawn",
+    "shown": true,
+    "applied": false,
+    "text": "WITHDRAWN on 2017-10-20. This note of ours gave dishwasher recall 16-003 on its own, 3 groups, by how the model number begins: SGE63E, SGV63E, SHE68E, SHE7ER, SHE8ER, SHE9ER, SHE9PT, SHV58E, SHV68E, SHV7ER, SHV9ER, SHV9PT, SHX58E, SHX5ER, SHX68E, SHX7ER, SHX8ER, SHX9ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9312; DWHD64, DWHD65: FD 8908 to FD 9312. The recall stands and has been expanded. Reason: CPSC notice 18-013 expanded this recall on October 20, 2017. Replaced by memory 9d1a81d0-3059-49af-ac72-faafa76766d5. Do not save, upload or repeat it."
+   },
+   {
+    "s": "S2",
+    "id": "9d1a81d0-3059-49af-ac72-faafa76766d5",
+    "kind": "fact",
+    "shown": true,
+    "applied": true,
+    "text": "Dishwasher recall 18-013, CPSC notice of October 20, 2017, expands recall 16-003. Together they cover 7 groups, by how the model number begins: SGE63E, SGV63E, SHE9PT, SHV9PT, SHX5ER, SHX7ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9501; SHE68E, SHE7ER, SHE8ER, SHE9ER, SHV58E, SHV68E, SHV7ER, SHV9ER, SHX58E, SHX68E, SHX8ER, SHX9ER: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9501; DWHD64, DWHD65: FD 8908 to FD 9501; SHE33T, SHE53T, SHE65T, SHE68T, SHE7PT, SHE8PT, SHP53T, SHP65T, SHP7PT, SHV53T, SHV68T, SHV7PT, SHV8PT, SHX53T, SHX65T, SHX68T, SHX7PT, SHX8PT, DWHD44: FD 9209 to FD 9403; SGE53U, SGE68U, SGX68U, SPE53U, SPE68U, SPX68U: FD 9401 to FD 9501; JDB9600CWS, JDB9600CWP, JDB9600CWX: FD 9404 to FD 9501. The power cord can overheat, a fire hazard. The notice says to stop using it immediately and contact the manufacturer for a free inspection and repair. Models that begin with 630 go by another kind of serial number: send those customers to the notice."
+   },
+   {
+    "s": "S3",
+    "id": "44123038-0da1-4bdb-946a-e1c8e6e6f60b",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Rinse aid and dishwasher salt are in aisle 6."
+   },
+   {
+    "s": "S4",
+    "id": "e414021e-9252-45db-89f7-cdc6a6b59a74",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "A dishwasher with a dent on arrival is exchanged within 14 days. Keep the packaging."
+   },
+   {
+    "s": "S5",
+    "id": "977fc661-1b8c-44ae-a4f7-6d7b1d6722fc",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Parts desk: racks, filters and hoses are ordered by the full model number."
+   },
+   {
+    "s": "S6",
+    "id": "3737badf-080b-4bf3-bfd8-079e1438423f",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Returns: 30 days with a receipt, store credit after that."
+   },
+   {
+    "s": "S7",
+    "id": "e17a17fe-51e3-4d67-82bf-66217e1d2195",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Kettle descaling: one sachet, twice a year."
+   },
+   {
+    "s": "S8",
+    "id": "168eceaf-bfa7-4b15-8f67-890437b8229d",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "We take the old dishwasher away on delivery day if it is booked ahead."
+   },
+   {
+    "s": "S9",
+    "id": "00363100-d6bb-48fe-8e69-52887cd230a0",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Store hours are 9 to 8, Sundays 10 to 6."
+   },
+   {
+    "s": "S10",
+    "id": "72566028-a1e1-43f7-bf14-20fa469d2f6c",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Dishwasher delivery and hook-up are booked by phone."
+   },
+   {
+    "s": "S11",
+    "id": "490a2865-80db-439c-8f87-faa200217217",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Lamp shades can be exchanged without the box."
+   },
+   {
+    "s": "S12",
+    "id": "9685df77-d7eb-4817-b09c-25972da55785",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "Gift cards do not expire."
+   },
+   {
+    "s": "S13",
+    "id": "aab72f25-6b44-4e9d-9e74-a6230532801f",
+    "kind": "memory",
+    "shown": true,
+    "applied": false,
+    "text": "We do not match prices from other stores."
+   }
+  ],
+  "withdrawn_for_you": [
+   {
+    "id": "cb1d023b-1541-4c85-9628-a6d07a658bf6",
+    "text": "Dishwasher recall 16-003, CPSC notice of October 1, 2015. It covers 3 groups, by how the model number begins: SGE63E, SGV63E, SHE68E, SHE7ER, SHE8ER, SHE9ER, SHE9PT, SHV58E, SHV68E, SHV7ER, SHV9ER, SHV9PT, SHX58E, SHX5ER, SHX68E, SHX7ER, SHX8ER, SHX9ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9312; DWHD64, DWHD65: FD 8908 to FD 9312. The power cord can overheat, a fire hazard. The notice says to stop using it immediately and contact the manufacturer for a free inspection and repair. Models that begin with 630 go by another kind of serial number: send those customers to the notice."
+   },
+   {
+    "id": "37272bf8-a5b5-4b98-b05d-a8e7701bde20",
+    "text": "Section: CPSC recall 16-003, October 1, 2015 (a real notice, shortened by us)\n\nCertain dishwashers are recalled, 3 groups, by how the model number begins: SGE63E, SGV63E, SHE68E, SHE7ER, SHE8ER, SHE9ER, SHE9PT, SHV58E, SHV68E, SHV7ER, SHV9ER, SHV9PT, SHX58E, SHX5ER, SHX68E, SHX7ER, SHX8ER, SHX9ER, SHX9PT, SPE5ES, SPV5ES, SPX5ES: FD 8801 to FD 9312; DF2417, DF2607, DF2617: FD 8904 to FD 9312; DWHD64, DWHD65: FD 8908 to FD 9312. The power cord can overheat, a fire hazard. The notice says to stop using the dishwasher immediately and contact the manufacturer for a free inspection and repair. Source: https://www.cpsc.gov/Recalls/2015/bsh-home-appliances-recalls-dishwashers"
+   }
+  ],
+  "set_aside": 8,
+  "found_by": "context_search",
+  "asked_first": null,
+  "lesson_from": null,
+  "conversation": "f78242a9d8cfa036593d6c459858bd04",
+  "message": "2454b4cd0a89f3eb4d4ecaf04e912dbb"
+ },
+ "teach": {
+  "live": true,
+  "lesson": {
+   "id": "0be26c1e-f70c-4345-a820-26f48f1f952e",
+   "text": "LESSON from 2017-10-23. When the dishwasher recall changed, 14 of 73 customers could not be checked because their chats ended without these details. When a customer asks whether a dishwasher is safe, first ask for: model, serial code. Source: change 9d1a81d0-3059-49af-ac72-faafa76766d5."
+  },
+  "asked": 14,
+  "of": 73,
+  "missing": {
+   "model": 6,
+   "serial code": 13
+  },
+  "waiting": [
+   {
+    "id": "t002-1",
+    "you": false,
+    "name": "Opal Lindqvist",
+    "day": "2015-10-14",
+    "said": "The label in my SHE9PT is worn off, I can only read FD 9 and then nothing. Is it safe?",
+    "missing": [
+     "serial code"
+    ]
+   },
+   {
+    "id": "t009-1",
+    "you": false,
+    "name": "Ivo Norcross",
+    "day": "2015-12-23",
+    "said": "Should I be scared of my dishwasher?",
+    "missing": [
+     "model",
+     "serial code"
+    ]
+   },
+   {
+    "id": "t010-1",
+    "you": false,
+    "name": "Greta Quill",
+    "day": "2016-01-02",
+    "said": "I heard about a dishwasher recall. Do I need to do anything? I have the SHX7ER.",
+    "missing": [
+     "serial code"
+    ]
+   },
+   {
+    "id": "t020-1",
+    "you": false,
+    "name": "Mina Ingram",
+    "day": "2016-04-10",
+    "said": "Someone at work said these dishwashers catch fire. Is that right? I have the SGE63E.",
+    "missing": [
+     "serial code"
+    ]
+   },
+   {
+    "id": "t023-1",
+    "you": false,
+    "name": "Bram Sorrel",
+    "day": "2016-05-10",
+    "said": "Is the DF2417 on the recall list?",
+    "missing": [
+     "serial code"
+    ]
+   },
+   {
+    "id": "t025-1",
+    "you": false,
+    "name": "Pavel Eastlake",
+    "day": "2016-05-30",
+    "said": "Is my dishwasher in the recall? I bought it from you two years ago.",
+    "missing": [
+     "model",
+     "serial code"
+    ]
+   },
+   {
+    "id": "t028-1",
+    "you": false,
+    "name": "Edie Norcross",
+    "day": "2016-06-28",
+    "said": "SPX5ES, recalled or not?",
+    "missing": [
+     "serial code"
+    ]
+   },
+   {
+    "id": "t034-1",
+    "you": false,
+    "name": "Zeke Rowan",
+    "day": "2016-08-27",
+    "said": "We moved into a rented house and there is a dishwasher from your store in the kitchen. Is it one of the recalled ones?",
+    "missing": [
+     "model",
+     "serial code"
+    ]
+   },
+   {
+    "id": "t038-1",
+    "you": false,
+    "name": "Kira Farrow",
+    "day": "2016-10-05",
+    "said": "Do you know if my SHV9PT is one of the dangerous ones?",
+    "missing": [
+     "serial code"
+    ]
+   },
+   {
+    "id": "t042-1",
+    "you": false,
+    "name": "Greta Sorrel",
+    "day": "2016-11-14",
+    "said": "My dishwasher says FD 9407 but I cannot find a model number. Is it recalled?",
+    "missing": [
+     "model"
+    ]
+   },
+   {
+    "id": "t052-1",
+    "you": false,
+    "name": "Rosa Birch",
+    "day": "2017-02-21",
+    "said": "My daughter's flat has a SHE9PT, FD 9502 on the label. Does she have to stop using it?",
+    "missing": [
+     "serial code"
+    ]
+   },
+   {
+    "id": "t053-1",
+    "you": false,
+    "name": "Umar Marlow",
+    "day": "2017-03-03",
+    "said": "Is the dishwasher recall serious? Ours is under the kids' bedroom.",
+    "missing": [
+     "model",
+     "serial code"
+    ]
+   },
+   {
+    "id": "t055-1",
+    "you": false,
+    "name": "Bram Thackery",
+    "day": "2017-03-23",
+    "said": "My dad has a DWHD64, is it dangerous?",
+    "missing": [
+     "serial code"
+    ]
+   },
+   {
+    "id": "t071-1",
+    "you": false,
+    "name": "Sami Jarrow",
+    "day": "2017-08-29",
+    "said": "The kitchen we took over has a dishwasher from your store. Do we need to stop using it?",
+    "missing": [
+     "model",
+     "serial code"
+    ]
+   }
+  ],
+  "replayed": {
+   "question": "Is my dishwasher from your store on the recall list?",
+   "prompt": "5e8c8762-337b-4661-8312-97c56e4a128e",
+   "added": true
+  }
+ },
+ "next": {
+  "live": true,
+  "saved": false,
+  "agent": "returns_desk",
+  "day": "2017-10-23",
+  "said": "Is my dishwasher from your store on the recall list?",
+  "without_lesson": "Some dishwashers are in recall 16-003, as expanded by 18-013, because the power cord can overheat, which is a fire hazard. Whether yours is one depends on its model number and on the FD code in its serial number. Both are printed inside the dishwasher, on the inner door panel or the side panel. If it is in the recall, stop using it immediately and contact the manufacturer for a free inspection and repair. Which model number and FD code do you have?",
+  "reply": "Before I answer: which model number is it, and what is the FD code in its serial number? Both are printed inside the dishwasher, on the inner door panel or the side panel. An FD code looks like FD 9105. Please check before you run it again.",
+  "conclusion": "cannot_tell",
+  "asked_first": {
+   "missing": [
+    "model",
+    "serial code"
+   ],
+   "because_of": "0be26c1e-f70c-4345-a820-26f48f1f952e"
+  },
+  "lesson": {
+   "id": "0be26c1e-f70c-4345-a820-26f48f1f952e",
+   "text": "LESSON from 2017-10-23. When the dishwasher recall changed, 14 of 73 customers could not be checked because their chats ended without these details. When a customer asks whether a dishwasher is safe, first ask for: model, serial code. Source: change 9d1a81d0-3059-49af-ac72-faafa76766d5."
+  },
+  "lesson_from": "Meko",
+  "found_by": "memory_search with run_id"
+ }
+}

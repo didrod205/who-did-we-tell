@@ -1,11 +1,11 @@
 // "How it works": everything behind the story on one page. Every number is read from the data files, not typed here, except the older test (its files are in evidence/).
-import { D, REPO, $, $$, esc, note, day, code, MONTHS, recallData } from './ui.js';
+import { D, REPO, $, $$, esc, note, day, code, MONTHS, OWN, recallData } from './ui.js';
 
-const PARTS = [['measured', 'How well it works'], ['learning', 'What the desks learn'], ['real', 'Real recalls'], ['meko', 'Meko'], ['database', 'YugabyteDB']];
+const PARTS = [['measured', 'How well it works'], ['learning', 'What the desks learn'], ['real', 'The real recall, and others'], ['meko', 'Meko'], ['database', 'YugabyteDB']];
 
 export async function howPage(main, part) {
   main.innerHTML = `<h1>How it works</h1>
-  <ol class="how4"><li><b>Every answer leaves a receipt.</b> Which notes the agent got, and which one it used.</li><li><b>One query follows a changed fact</b> to its copies, and to everyone who heard it.</li><li><b>A rule in code works each answer out again.</b> No model decides who is safe.</li><li><b>A person approves</b> the change, the messages and the lesson.</li></ol>
+  <ol class="how4"><li><b>Every answer leaves a receipt.</b> Which notes the agent got, and which one it used.</li><li><b>One query follows a changed fact</b> to its copies, and to everyone who heard it.</li><li><b>A rule in code works each answer out again.</b> No model decides who is in the recall.</li><li><b>A person approves</b> the change, the messages and the lesson.</li></ol>
   <nav class="jump" aria-label="On this page">${PARTS.map(([k, t]) => `<a href="#how/${k}">${t}</a>`).join('')}</nav>
   ${PARTS.map(([k]) => `<section class="part" id="how-${k}"></section>`).join('')}
   <div class="go"><a class="btn" href="#start">Back to the start</a></div>`;
@@ -20,7 +20,10 @@ function table(first, heads, rows) {
 }
 function measured(box, { ours, reread }) {
   const row = (name, m) => [name, `${m.missed} of ${m.needed_contact_or_question}`, m.contacted_for_nothing, m.wrong_kind, m.to_a_person, `${m.right} of ${m.chats}`];
-  box.innerHTML = `<h2>Rules from real notices, made-up customers</h2>
+  const k = D.against_key;
+  box.innerHTML = `<h2>The saved run, against answers fixed before it</h2>
+  <p>${k.customers} made-up customers and the real recall. ${k.right} of ${k.customers} ended where the answer key said. ${k.wrong.length ? `${k.wrong.filter((w) => w.got === 'needs_person').length} of the other ${k.wrong.length} were handed to a person.` : ''} One run. We wrote the customers and the app.</p>
+  <h3 class="later">Rules from real notices, made-up customers</h3>
   <p>14 real cases from 13 recall notices, six made-up chats each. ${ours.needed_contact_or_question} of the ${ours.chats} need a message or a question. Both ways use Llama 3.3 70B.</p>
   ${table('Way of finding people', ['Needed to hear, left alone', 'Contacted for nothing', 'Wrong kind of message', 'Handed to a person', 'Right'], [row('The large model reads every chat again with both notices', reread), row('Who Did We Tell? Read twice, then a rule in code', ours)])}
   <ul class="plain-list"><li>Our way costs more: ${ours.calls} model calls and ${num(ours.tokens)} tokens, against ${reread.calls} and ${num(reread.tokens)}. It reads each chat twice.</li>
@@ -37,9 +40,9 @@ function measured(box, { ours, reread }) {
   <p class="gap"><a href="${REPO}/tree/main/evidence">Test sets and raw results</a>, with the first bad run included.</p>`;
 }
 function learning(box) {
-  const s = D.second, l = s.lesson, t = D.lesson_test, flagged = D.learning.flagged_and_in_ask; const eg = s.people.find((p) => p.session === 'u010'); const by = { returns_desk: 'returns desk', parts_repair: 'parts and repair desk' };
+  const s = D.heater.second, l = s.lesson, t = D.heater.lesson_test, flagged = D.heater.learning.flagged_and_in_ask; const eg = s.people.find((p) => p.session === 'u010'); const by = { returns_desk: 'returns desk', parts_repair: 'parts and repair desk' };
   const bar = (n) => `<div><i style="width:${n / t.customers * 100}%"></i><b>${n}</b></div>`;
-  box.innerHTML = `<h2>Next time, the desks ask first</h2><p>From the saved run. Under Ask are the chats that ended without a label. The app counts what was missing and proposes one habit.</p>
+  box.innerHTML = `<h2>Next time, the desks ask first</h2><p>From an earlier test with a made-up heater, kept as it was measured. Under Ask are the chats that ended without a label. The app counts what was missing and proposes one habit.</p>
   <ol class="loop"><li><h3>${l.ask} of ${l.of} could not be checked</h3><p>${l.missing['build week']} chats had no build week, ${l.missing.model} had no model.</p><p class="said">"${esc(flagged.at(-1))}"</p><p class="small">${flagged.length} of these questions were also on Meko's own list of searches that lacked context.</p></li>
   <li><h3>A person shares one lesson</h3><p class="said">When a customer asks whether a heater is safe, first ask for: ${l.askFor.join(', ')}.</p><p class="small">It changes nothing until it is approved. Then every desk reads it from Meko's shared memory.</p></li>
   <li><h3>The next desk asks</h3><p class="small">${esc(eg.name)}, ${day(eg.day)}</p><dl class="mini">${eg.turns.map((q) => `<dt>${esc(eg.name.split(' ')[0])}</dt><dd>${esc(q.said)}</dd><dt>Agent</dt><dd>${esc(q.reply)}</dd>`).join('')}</dl></li></ol>
@@ -56,7 +59,7 @@ function real(box, R, all = false) {
   const list = all ? [...R.recalls].sort((a, b) => b.date.localeCompare(a.date)) : [...stated].sort((a, b) => b.units_added - a.units_added).slice(0, 5);
   const row = (r, i) => `<tr><th scope="row"><button type="button" aria-expanded="false" aria-controls="g${i}"><span class="small">${short(r.date)}</span><span>${esc(r.title)}</span></button></th><td>${r.units_basis === 'stated' ? num(r.units_added) : '<span class="small">not stated</span>'}</td></tr>
     <tr id="g${i}" class="more" hidden><td colspan="2"><dl><dt>Before</dt><dd>${esc(r.before)}</dd><dt>After</dt><dd>${esc(r.after)}</dd></dl><p><a href="${esc(r.earlier.url)}">Earlier notice</a>, <a href="${esc(r.url)}">wider notice</a> at cpsc.gov</p></td></tr>`;
-  box.innerHTML = `<h2>Real recalls grow like this one</h2><p>Of ${num(R.covers.recalls)} US recall notices from ${R.covers.from.slice(0, 4)} to ${+to.slice(8)} ${MONTHS[+to.slice(5, 7) - 1]} ${to.slice(0, 4)}, <b>${R.recalls.length} widened an earlier recall</b>. ${stated.length} of them say how many units they added, <b>about ${(sum / 1e6).toFixed(1)} million</b> together. The other ${R.recalls.length - stated.length} are not in that number.</p>
+  box.innerHTML = `<h2>The recall in this demo is real</h2><p>In October 2015 the CPSC announced recall 16-003, for about 149,000 dishwashers. In October 2017 notice 18-013 expanded it by about 408,000: the serial codes of some models already in it now ran to FD 9501, and more models were added. In between, "yours is not in it" was what the notice said. Read it: ${OWN}. The store, its customers and their words are made up.</p><h3 class="later">Other recalls grew too</h3><p>Of ${num(R.covers.recalls)} US recall notices from ${R.covers.from.slice(0, 4)} to ${+to.slice(8)} ${MONTHS[+to.slice(5, 7) - 1]} ${to.slice(0, 4)}, <b>${R.recalls.length} widened an earlier recall</b>. ${stated.length} of them say how many units they added, <b>about ${(sum / 1e6).toFixed(1)} million</b> together. The other ${R.recalls.length - stated.length} are not in that number.</p>
   <table class="grown"><thead><tr><th>Notice</th><th>Units added</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table>
   <p class="small gap">${all ? 'Newest first.' : 'The five largest.'} <button type="button" class="linkish" data-all>${all ? 'Show the five largest' : `Show all ${R.recalls.length}`}</button> <a href="${REPO}#recalls-really-do-grow">How we counted</a>. Before and after are in our words. The CPSC has not checked this list.</p>`;
   for (const b of $$('.grown button', box)) b.addEventListener('click', () => { const more = $(`#${b.getAttribute('aria-controls')}`); more.hidden = !more.hidden; b.setAttribute('aria-expanded', String(!more.hidden)); });
@@ -69,7 +72,8 @@ function meko(box) {
     ['Your question, live', 'One conversation, one search, one saved turn with its receipt. Other visitors\' words are left out of your answer.', 'live'],
     ['Your change, live', 'Your answer is read back from Meko. The new range is saved as a memory, with a note that the old one is withdrawn. Both count for your visit only.', 'change'],
     ['Another desk, live', 'The returns agent runs its own search and has to find the new range by itself.', 'again'],
-    ['Your lesson, live', 'If your chat ended without a label, you can share what to ask first. The next desk reads it before it answers.', 'teach'],
+    ['Your lesson, live', 'Some customers are still unknown. You can share what to ask first, and the next desk reads it before it answers.', 'teach'],
+    ['Self-learning, live', 'Once your lesson is in, Meko runs one saved question again with selflearning_verify.', 'verify'],
     ['Your notice, live', 'Filed as an artifact with your line in it, then read back.', 'file'],
     ['Conversations', 'One per customer. Each turn carries its receipt: the notes it got, the one it used, what it said.', 'answer'],
     ['Context search', 'Every answer starts here. A failed search is recorded as failed, not as empty.', 'search'],
@@ -84,7 +88,7 @@ function meko(box) {
   box.innerHTML = `<h2>How it uses Meko</h2><p>Meko holds what the agents know and what they said. A small table of links finds who heard it.</p>
   <div class="map"><div class="stack"><div class="box"><b>Four support agents</b><ul><li>Store chat</li><li>Phone notes</li><li>Returns desk</li><li>Parts and repair</li></ul></div><div class="box"><b>One person</b><p class="small">Approves the changed fact, each message, the lesson and the replacement.</p></div></div>${arrow}
     <div class="box"><h3>Meko Cloud, one datapack</h3><ul><li><b>Conversations</b><br>every answer, with its receipt</li><li><b>Memory and shared memory</b><br>the recall fact, the quick sheet, the lesson</li><li><b>Knowledge base</b><br>recall notices and store rules</li><li><b>Traces</b><br>Meko's own log of each search</li><li><b>Artifacts</b><br>quick sheet and filed notice</li></ul></div>${arrow}
-    <div class="stack"><div class="box dark"><h3>Fixed rule, in code</h3><p>Works each answer out again without the old range, then with the new one.</p><p class="gap">A model reads whether the customer asks about safety. It never decides if a heater is safe. Saved run: Qwen3-4B. Live desk: Llama 3.3 70B on Workers AI.</p></div><div class="box"><h3>Table of links</h3><p>Which answer rested on which note. Live desk: YugabyteDB AMP, serverless Postgres. Saved run: embedded Postgres.</p></div></div></div>
+    <div class="stack"><div class="box dark"><h3>Fixed rule, in code</h3><p>Works each answer out again without the old range, then with the new one.</p><p class="gap">A model reads whether the customer asks about safety. It never decides who is in the recall. Saved run: Qwen3-4B. Live desk: Llama 3.3 70B on Workers AI.</p></div><div class="box"><h3>Table of links</h3><p>Which answer rested on which note. Live desk: YugabyteDB AMP, serverless Postgres. Saved run: embedded Postgres.</p></div></div></div>
   <p class="small gap">The live desk uses a datapack of its own, with the store as it was before the recall grew.</p>
   <table class="uses stacked"><thead><tr><th>Meko</th><th>What the app does with it</th><th>Code</th></tr></thead><tbody>${rows.map(([a, b, k]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${code(k, D.code[k].replace('src/', '').replace('#L', ', line '))}</td></tr>`).join('')}</tbody></table>`;
 }

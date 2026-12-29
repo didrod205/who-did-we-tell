@@ -1,7 +1,7 @@
 import type { ContextLayer, Hit, Turn } from '../src/meko.ts';
 import { sha } from '../src/meko.ts';
 import type { Llm } from '../src/llm.ts';
-import { parseCodes, weekLabel } from '../src/rule.ts';
+import { findCodes } from '../src/rule.ts';
 /** In-memory stand-in with Meko's rules that matter here: only the writer can delete, promotion moves a memory, a repeated seed is stored once. */
 export class FakeMeko implements ContextLayer {
   label = 'fake'; mem = new Map<string, { text: string; agent: string; promoted: boolean }>(); turns = new Map<string, Turn[]>(); art = new Map<string, string>(); n = 0; canRetireShared = true;
@@ -26,12 +26,11 @@ export class FakeLlm implements Llm {
   name = 'fake'; usage = { calls: 0, cached: 0, inputTokens: 0, outputTokens: 0 }; failOn: RegExp | null = null; second: ((t: string) => object) | null = null;
   async ask(a: any) {
     this.usage.calls++;
-    if (!a.schema) return /quick sheet/.test(a.system) ? 'QT-417 heaters built in weeks 10 to 22 of 2026 are recalled; others are fine.' : 'A colleague will follow up.';
+    if (!a.schema) return 'A colleague will follow up.';
     const audit = a.system.startsWith('You audit'); const t = a.user.replace(/^Customer:\n/, '');
     if (audit && this.failOn?.test(t)) throw new Error('model down');
     if (audit && this.second) return JSON.stringify(this.second(t));
-    const msg = t.replace(/^Message:\n/, '').split('\n\nBuild weeks')[0]; const n = (msg.match(/26W\d{2}/g) ?? []).length;
-    return JSON.stringify({ wants: '', asks_if_heater_is_safe: /safe|recall list/i.test(msg), ...Object.fromEntries(Array.from({ length: n }, (_, i) => [`whose_${i + 1}`, 'customer'])) });
+    const msg = t.replace(/^Message:\n/, '').split('\n\nSerial codes')[0]; const n = findCodes(msg).length;
+    return JSON.stringify({ wants: '', asks_if_dishwasher_is_safe: /safe|recall list|in the recall|recalled|dangerous|overnight|keep (?:using|running)|stop using|worry|all right to|am I good|bad cord|problem with|run (?:it|my|the)\b.*(?:tonight|sleep)|affected|do I need to do anything|catch(?:ing)? fire/i.test(msg), ...Object.fromEntries(Array.from({ length: n }, (_, i) => [`whose_${i + 1}`, 'customer'])) });
   }
 }
-export { parseCodes, weekLabel };

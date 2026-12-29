@@ -1,10 +1,11 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { NeedsApproval, type Engine } from './engine.ts';
+import { REAL_AND_MADE_UP } from './notices.ts';
 const TYPES: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', woff2: 'font/woff2' };
 /** GET works the same live and from a saved run. Only a live server changes anything. */
 export function serve(o: { port: number; engine?: Engine; saved?: any; host?: string }) {
-  const mode = o.saved ? { mode: 'saved', label: 'Saved run', recorded_at: o.saved.recorded_at, model: o.saved.model, meko: o.saved.meko, database: o.saved.database, made_up: o.saved.made_up } : { mode: 'live', label: 'Live', model: o.engine!.llm.name, database: o.engine!.db.label, made_up: 'The store, products and customers are made up. Nothing is sent.' };
+  const mode = o.saved ? { mode: 'saved', label: 'Saved run', recorded_at: o.saved.recorded_at, model: o.saved.model, meko: o.saved.meko, database: o.saved.database, made_up: o.saved.made_up } : { mode: 'live', label: 'Live', model: o.engine!.llm.name, database: o.engine!.db.label, made_up: REAL_AND_MADE_UP };
   const server = createServer(async (req, res) => {
     const send = (code: number, body: unknown, type = 'application/json') => { res.writeHead(code, { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store' }); res.end(type === 'application/json' ? JSON.stringify(body) : String(body)); };
     try {
@@ -23,7 +24,7 @@ export function serve(o: { port: number; engine?: Engine; saved?: any; host?: st
         if (p[0] === 'answers' && p[2] === 'story') { const st = s ? s.stories[p[1]] : await e!.story(p[1]); return st ? send(200, { ...mode, ...st }) : send(404, { error: 'No such answer' }); }
         if (p[0] === 'answers' && p[2] === 'trace') { const [a] = s ? [1] : await e!.db.q('select conversation from answer where id=$1', [p[1]]); const t = s ? s.traces[p[1]] : a && await e!.meko.trace(a.conversation); return t ? send(200, t) : send(404, { error: 'No such answer' }); }
         if (p[0] === 'changes' && p[2] === 'report') return send(200, s ? s.report : await e!.report(p[1]), 'text/markdown');
-        if (p[0] === 'run' && s) return send(200, { ...mode, restart: s.restart, replaced: s.replaced, after: s.after, usage: s.usage, leads: s.leads ?? null, meko_extras: s.meko_extras ?? null, second: s.second ?? null, learning: s.learning ?? null });
+        if (p[0] === 'run' && s) return send(200, { ...mode, restart: s.restart, replaced: s.replaced, after: s.after, usage: s.usage, leads: s.leads ?? null, meko_extras: s.meko_extras ?? null, against_key: s.against_key ?? null, next: s.next ?? null, learning: s.learning ?? null });
         return send(404, { error: 'Not found' });
       }
       if (req.method !== 'POST') return send(405, { error: 'Use GET or POST' });

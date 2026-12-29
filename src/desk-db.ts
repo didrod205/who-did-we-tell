@@ -16,7 +16,7 @@ create table if not exists answer_source(
   shown boolean not null, applied boolean not null, text text not null, primary key(answer, source));
 create index if not exists answer_source_by_source on answer_source(source);
 create table if not exists visit(
-  owner text primary key, conversation text not null, opened timestamptz not null default now(), to_week int, old_memory text, new_memory text, withdrawn_memory text,
+  owner text primary key, conversation text not null, opened timestamptz not null default now(), to_code text, old_memory text, new_memory text, withdrawn_memory text,
   asked_again boolean not null default false, notice_hash text, approved boolean not null default false);
 ${OWNED.map((t) => `alter table ${t} enable row level security;
 drop policy if exists read_own on ${t}; create policy read_own on ${t} for select using (owner = '' or owner = current_setting('desk.visitor', true));
