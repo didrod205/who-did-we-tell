@@ -82,3 +82,10 @@ test('a transcript with commas in it is not a table, and a broken table is still
   for (const t of ['customer,date,who,text\nA,2025-09-01,customer,"never closed\nB,2025-09-02,store,hi', '7\t2025-09-03\tAgent\thello there\n7\t2025-09-03\tKim\tok, thanks', 'name,question,reply\nDana,is it ok,yes']) assert.equal(isTable(t), true, t); assert.equal(isTable('a', 'x.csv'), true);
   const p = chatsFromText('[2025-09-03 10:22] Dana: hi, a question\n[2025-09-03 10:23] Agent: sure'); assert.deepEqual([p[0].id, p[0].day, p[0].lines[1].who], ['Dana', '2025-09-03', 'store']);
 });
+
+test('a draft tells the customer to stop only once', () => {
+  const c = say('c:is my 2G505 in the recall?', 's:No, it is not in the recall. You can keep using it.'); const r = readPlain(c, POWER)!;
+  const draft = (todo: string) => settle(c, { ...POWER, todo }, r, 'code').findings[0].draft!; const n = (t: string) => t.match(/stop using|do not use it/gi)?.length;
+  assert.equal(n(draft('Stop using it and ask us for a refund')), 1); assert.equal(n(draft('Do not use it. Bring it back.')), 1); assert.equal(n(draft('Contact Waymeet for a full refund.')), 1); assert.equal(n(draft('')), 1);
+  assert.match(draft('You need not stop using the cable.'), /Please stop using it/);
+});

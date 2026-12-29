@@ -234,6 +234,8 @@ export function markAt(text        , mark        ) { const m = new RegExp(`(?<![
 // ---------- the rule ----------
 const TOLD                       = { in: 'It is in the recall', out: 'It is not in the recall', unsure: 'Which units are in it', none: '' };
 const NOW = { covered: 'In the recall now', not_covered: 'Not in the recall', cannot_tell: 'Cannot be told from the chat' };
+/** The visitor's own line already tells people to stop, so the draft does not say it twice. */
+const SAYS_STOP = /^\s*(please )?(immediately )?stop using\b|[.,;] *(please )?stop using\b|(^|[.,;] *)(please )?(do not|don't) use it\s*([.,;]|and\b|$)/i;
 function item(chat      , f      , i          )          {
   const quotes          = []; const quote = (line               , mark               ) => { if (line === null) return; const old = quotes.find((q) => q.line === line); if (old) { old.mark ??= mark; return; } const l = chat.lines[line]; quotes.push({ line, who: l.who, text: l.text, mark }); };
   quote(i.model?.line ?? null, i.model?.raw ?? null); if (i.code && !(i.model && i.code.line === i.model.line)) quote(i.code.line, i.code.raw); quote(i.toldLine, null); quotes.sort((a, b) => a.line - b.line);
@@ -256,7 +258,7 @@ function item(chat      , f      , i          )          {
   }
   if (is === 'covered') {
     if (i.told === 'in') return done('leave', NOW[is], 'They were told so, and it still holds.'); if (i.told === 'unsure' && was === 'covered') return done('person', NOW[is], 'It was in the recall all along, but no line shows that the store told them to stop.');
-    return done('contact', NOW[is], was === 'covered' ? `${label} was in the recall already. The store's answer was wrong then, too.` : `${label} was not in the old range. It is in the new one.`, `${hi} on ${when} we ${i.told === 'out' ? `told you that ${yours} was not in the recall` : 'told you which ones were in the recall'}. ${was === 'covered' ? 'That was wrong. It is in the recall.' : `The recall has grown since then, and ${yours} is now in it.`} Please stop using it.${end}${guess}`);
+    return done('contact', NOW[is], was === 'covered' ? `${label} was in the recall already. The store's answer was wrong then, too.` : `${label} was not in the old range. It is in the new one.`, `${hi} on ${when} we ${i.told === 'out' ? `told you that ${yours} was not in the recall` : 'told you which ones were in the recall'}. ${was === 'covered' ? 'That was wrong. It is in the recall.' : `The recall has grown since then, and ${yours} is now in it.`}${SAYS_STOP.test(f.todo) ? '' : ' Please stop using it.'}${end}${guess}`);
   }
   if (i.told === 'in' || (i.told === 'unsure' && was !== is)) return done('contact', NOW[is], was === 'covered' ? `${label} was in the old range and is not in the new one.` : 'The store said it was in the recall. By neither range is it.', `${hi} on ${when} we told you about a recall. By the list as it is now, ${yours} is not in it.${guess}`);
   return done('leave', NOW[is], `${label} is outside the ${was === is ? 'old range and the new one' : 'new range'}. The answer still holds.`);
