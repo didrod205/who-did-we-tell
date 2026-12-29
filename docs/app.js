@@ -40,7 +40,7 @@ const everyone = () => me ? [me, ...people] : people;
 function results() { return memo[S.week] ??= new Map(everyone().map((p) => { const r = p === me ? recheckYou(S.you, me, S.week) : recheck(p, p.v, D.texts, oldIds, S.week); return [p.id, { r, g: group(r) }]; })); }
 const count = (g) => [...results().values()].filter((x) => x.g === g).length;
 const isSaved = () => S.week === SAVED_WEEK;
-const whatIf = () => isSaved() ? '' : `<p class="whatif"><b>Your what-if, not the saved run.</b> <span>The recall ends at week ${S.week}.</span> <button type="button" data-reset>Go back to week ${SAVED_WEEK}</button></p>`;
+const whatIf = () => isSaved() ? '' : me ? `<p class="whatif still"><b>You ended the recall at week ${S.week}.</b> <span>In the saved run it ended at week ${SAVED_WEEK}.</span></p>` : `<p class="whatif"><b>Your what-if, not the saved run.</b> <span>The recall ends at week ${S.week}.</span> <button type="button" data-reset>Go back to week ${SAVED_WEEK}</button></p>`;
 const go = (back, backText, next, nextText) => `<div class="go">${next ? `<a class="btn" href="#${next}">${nextText}</a>` : ''}<a class="back" href="#${back}">${backText}</a></div>`;
 const code = (k, text) => `<a href="${REPO}/blob/main/${D.code[k]}">${text}</a>`;
 
