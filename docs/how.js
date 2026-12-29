@@ -3,12 +3,12 @@ import { D, REPO, $, $$, esc, code, MONTHS, recallData } from './ui.js';
 
 const PARTS = [['meko', 'How it uses Meko'], ['database', 'Where YugabyteDB does the work'], ['run', 'What happened in this run'], ['rules', '14 real recalls as rules'], ['own', 'Your own chats'], ['real', 'Recalls really do grow'], ['limits', 'Limits']];
 /** One line under each closed part. The numbers come from the files. */
-const gist = (R, sets) => { const k = D.against_key, { ours, reread } = R.measured, m = sets.at(-1); return {
+const gist = (R, sets) => { const k = D.against_key, { ours, reread } = R.measured, m = sets.find((x) => x.name === 'Written by another model, first run'); return {
   meko: 'Answers, notes, notices, lessons and logs in one datapack. Each use, with its code.',
   database: 'One recursive query finds everyone who was told the old fact.',
   run: `${k.right} of ${k.customers} made-up customers ended where they should. The ${k.wrong.length} that did not are here.`,
   rules: `${ours.right} of ${ours.chats} chats right. A large model reading every chat again got ${reread.right}.`,
-  own: `${m.right} of ${m.chats} rough chats right the first time. Of the ${m.should_hear} who should hear, ${m.missed ? m.missed : 'none'} ${m.missed === 1 ? 'was' : 'were'} left alone.`,
+  own: `${m.right} of ${m.chats} rough chats by another model right on the first run. Of the ${m.should_hear} who should hear, ${m.missed ? m.missed : 'none'} ${m.missed === 1 ? 'was' : 'were'} left alone.`,
   real: `${R.recalls.length} US recalls widened an earlier one.`,
   limits: 'What it cannot do, and what we made up.' }; };
 
