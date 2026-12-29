@@ -10,7 +10,7 @@ const V = new Map<string, any>(D.verdicts.map((v: any) => [v.answer, v])); const
 const at = (week: number) => { const n: Record<string, number> = {}; for (const p of D.people) { const g = group(recheck(p, V.get(p.id), D.texts, old, week)); n[g] = (n[g] ?? 0) + 1; } return n; };
 
 test('the browser runs the same rule and message code as the app', () => {
-  for (const f of ['rule', 'reader']) assert.equal(readFileSync(new URL(`../docs/engine/${f}.js`, import.meta.url), 'utf8'), engineFile(f));
+  for (const f of ['rule', 'reader', 'live']) assert.equal(readFileSync(new URL(`../docs/engine/${f}.js`, import.meta.url), 'utf8'), engineFile(f));
   assert.deepEqual(D, JSON.parse(JSON.stringify({ ...webData(), code: codeLinks() })));
 });
 test('at week 31 the browser gets every saved result and message again', () => {

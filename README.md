@@ -1,12 +1,20 @@
 # Who Did We Tell?
 
-**[Open the demo](https://didrod205.github.io/who-did-we-tell/)**. No account, about 90 seconds. It replays a saved run, and you can move the recall's last week yourself.
+**[Open the demo](https://didrod205.github.io/who-did-we-tell/)**. No account, about 90 seconds. **You are the customer.** Ask the store about a heater, get an answer from a live agent on Meko Cloud, widen the recall, and watch the app find you.
 
 **Shared memory spreads an old answer as fast as a right one. When a fact changes, this app finds the people who were already told the old one.**
 
 Four support agents at a home goods store share one Meko datapack. A heater recall covers build weeks 10 to 22, one agent saves that, and all four start telling customers with later heaters "you can keep using it". That was true. Three weeks later the manufacturer extends the recall to week 31. Correcting the memory takes one edit. It does nothing for the people who already have their answer.
 
 The store, products and customers are made up. Nothing is ever sent.
+
+## What is live, and what is saved
+
+- **Live:** your question. A small Worker (`worker/`) opens a Meko conversation, calls `context_search`, lets a model fill in a form about your message twice, applies the rule in code, and saves the answer with its receipt as one turn. When the recall grows, the receipt is read back from Meko, and the same rule places you.
+- **Saved:** the 74 other people, recorded on Meko Cloud on 29 December 2026.
+- **Limits:** three live questions a day for each visitor, and a daily total, because Meko's Free plan has 1,000 turns for the life of the account. When a limit is reached or something fails, the page says the live desk is resting and uses the saved memory in your browser. The whole path still works.
+- **What is kept:** the label and your question, in our Meko account. Only the key handed to your browser opens your conversation. Notes that Meko makes from other visitors' messages are never used in your answer. Visitors are counted by a keyed hash of their address that changes daily. Old counts are deleted when the next day's first question comes in.
+- **A message cannot talk the desk into an answer.** The model only fills in a form. If it says "not about safety" and the words say otherwise, a person reads the chat. `test/live.test.ts` has the attempts we tried.
 
 ## Recalls really do grow
 
@@ -87,6 +95,8 @@ node src/cli.ts serve
 **Meko Cloud**: set `MEKO_URL=https://mcp.mekodata.ai/mcp` and `MEKO_TOKEN` to an API key. The saved run was recorded this way, on the Free plan, on 29 December 2026. `src/meko.ts` is the only file that talks to Meko.
 
 The recorded run, with both changes, saved 260 conversation turns, and the Free plan has 1,000 for the life of the account. Try `seed --first 20` first.
+
+**Live desk**: `worker/desk.ts` is plain TypeScript and runs in the tests as it is. `worker/index.ts` adds Cloudflare: Workers AI (Llama 3.3 70B) and one Durable Object that counts. `scripts/seed-live.ts` fills its datapack with the store as it was before the recall grew. Without a desk, `npm run replay` shows the resting path.
 
 **Tests**: `npm test` needs no server. It runs the whole flow against stand-ins, including a run stopped half way.
 

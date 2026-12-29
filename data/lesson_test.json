@@ -1,0 +1,20 @@
+{
+ "from": "evidence/run_learn1/result.json",
+ "customers": 40,
+ "not_shared": {
+  "never_shown": 4,
+  "contact": 6,
+  "needs_person": 5,
+  "not_dependent": 2,
+  "ask": 13,
+  "no_change": 10
+ },
+ "shared": {
+  "never_shown": 4,
+  "contact": 10,
+  "needs_person": 5,
+  "not_dependent": 2,
+  "ask": 3,
+  "no_change": 16
+ }
+}
