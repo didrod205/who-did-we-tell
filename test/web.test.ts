@@ -19,7 +19,7 @@ test('at week 31 the browser gets every saved result and message again', () => {
     if (!v) { assert.equal(r, null); continue; }
     assert.deepEqual([r.bucket, r.old, r.without, r.next, r.why, r.draft], [v.bucket, v.old_conclusion, v.without_conclusion, v.new_conclusion, v.why, v.draft], p.id);
   }
-  assert.deepEqual(at(31), { contact: 16, ask: 12, leave: 35, person: 7, never: 4 });
+  assert.deepEqual(at(31), { contact: 16, ask: 12, leave: 37, person: 7, never: 2 });
 });
 test('moving the last week moves people', () => {
   assert.equal(at(32).contact, 17);

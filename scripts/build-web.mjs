@@ -17,7 +17,20 @@ export function webData() {
   const traces = {};
   for (const p of people) traces[p.id] = (s.traces[p.id] ?? []).map(({ tool, agent, ok, memories, knowledge }) => ({ tool, agent, ok, memories, knowledge }));
   return { label: s.label, recorded_at: s.recorded_at, meko: s.meko, database: s.database, model: s.model, leads: s.leads, change: end.changes[0], restart: s.restart, replaced: s.replaced, token_records: s.meko_extras.token_records_on_traces,
-    people: people.map(slim), verdicts: end.verdicts, memories: end.memories, stories, traces, texts, after: end.answers.filter((a) => a.id.startsWith('after')).map(slim), report: s.report };
+    people: people.map(slim), verdicts: end.verdicts, memories: end.memories, stories, traces, texts, after: end.answers.filter((a) => a.id.startsWith('after')).map(slim), report: s.report,
+    withdrawn: end.memories.find((m) => m.kind === 'withdrawn'), refusals: s.stages.returned.refusals, second: secondRound(s), learning: s.learning };
+}
+/** The second change: who was asked first, what came back, and where each of the 40 ended up. */
+function secondRound(s) {
+  const { rows, old_fact_tries, ...r } = s.second; const st = s.stages.second;
+  const verdict = new Map(st.verdicts.filter((v) => v.change === r.change).map((v) => [v.answer, v]));
+  const people = rows.map((x) => { const turns = st.answers.filter((a) => a.session === x.session); const v = verdict.get(turns.find((a) => a.is_last).id); return { ...x, name: turns[0].name, channel: turns[0].channel, day: turns[0].day, bucket: v?.bucket ?? 'never_shown', why: v?.why ?? null, draft: v?.draft ?? null, turns: turns.map((a) => ({ id: a.id, said: a.said, reply: a.reply })) }; });
+  return { ...r, lesson_text: st.memories.find((m) => m.kind === 'lesson').text, new_fact: st.changes.find((c) => c.id === r.change).new_text, people };
+}
+/** The real recalls, for the screen: the count, the list, and the 14 cases written out as rules. */
+export function recallData() {
+  const { recalls, headline, counts, covers, source, downloaded, read_by, remedy_only } = JSON.parse(read('data/real_expansions.json'));
+  return { source, downloaded, read_by, covers, headline, counts, remedy_only, recalls, cases: JSON.parse(read('data/cpsc/rules.json')).cases };
 }
 const LINKS = {
   answer: ['src/engine.ts', 'const messageId = await this.meko.addTurn({ conversation, agent: agent.id'], search: ['src/engine.ts', 'const found = await this.meko.search('],
@@ -38,5 +51,6 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   for (const f of ['rule', 'reader']) writeFileSync(new URL(`docs/engine/${f}.js`, root), engineFile(f));
   const data = JSON.stringify({ ...webData(), code: codeLinks() });
   writeFileSync(new URL('docs/data.json', root), data);
+  writeFileSync(new URL('docs/recalls.json', root), JSON.stringify(recallData()));
   console.log(`docs/data.json ${Math.round(data.length / 1024)} KB`);
 }

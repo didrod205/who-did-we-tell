@@ -10,7 +10,11 @@ Claude wrote the customers, the right answers and the app. Each set was written 
 | run_a2, run_b2, run_c2 | The three sets again with the finished code. Saved model replies were used again | 0 / 0 / 0 | 0 / 0 / 0 | 2 / 2 / 7 | 71 / 71 / 66 |
 | run_b3, run_c3 | Again after the Meko Cloud changes and the fixed message wording. Saved model replies were used again | 0 / 0 | 0 / 0 | 2 / 7 | 71 / 66 |
 
-The table in the main README adds run_b2 and run_c2. run_b3 and run_c3 give the same numbers.
+| run_b4, run_c4 | Again with version 2. Our numbers did not move. Adds the comparison where the same model reads every chat again. Saved model replies were used again where the question was the same | 0 / 0 | 0 / 0 | 2 / 7 | 71 / 66 |
+
+The table in the main README adds run_b4 and run_c4. In the reading-again comparison, `reread` in each result lists every wrong case (42 and 40 of 73 matched the written answer), and `model_use` counts the calls and tokens.
+
+**run_learn1** is the lesson test: set C, then the 40 customers of `sets/set_second.json`, once with the lesson shared and once without. `result.json` has both, with every wrong case. It is the first run of that set. A rehearsal and then the Meko Cloud run in `../data` used the same 40 after the demo set, with the lesson shared. Both left 3 under Ask, 10 under contact and 5 for a person, as here.
 
 What went wrong in run_a1: the notice document still held the old range, so the old fact had not really been taken away. The model was also asked to copy build weeks, which it did badly. Code does that now.
 
