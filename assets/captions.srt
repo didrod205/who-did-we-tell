@@ -1,0 +1,99 @@
+1
+00:00:00,500 --> 00:00:06,940
+On October 1, 2015, a real US recall covered about 149,000 dishwashers.
+
+2
+00:00:07,383 --> 00:00:12,046
+750 days later, it grew by about 408,000.
+
+3
+00:00:12,633 --> 00:00:17,772
+In between, an AI agent could tell Nora hers was not in the recall, and be right.
+
+4
+00:00:19,467 --> 00:00:21,305
+Fixing the memory does not tell Nora.
+
+5
+00:00:23,167 --> 00:00:26,966
+Who Did We Tell finds the people who already heard the old answer.
+
+6
+00:00:27,567 --> 00:00:32,227
+This is live. You are a customer, asking a store about the label on your dishwasher.
+
+7
+00:00:33,800 --> 00:00:40,329
+The agent searches Meko and says it is not in the recall. The answer keeps a receipt of the note it used.
+
+8
+00:00:41,533 --> 00:00:45,416
+Then the recall grows. A person approves the new range.
+
+9
+00:00:47,200 --> 00:00:53,592
+The app reads your answer back from Meko, saves the new range, and finds everyone who was shown the old one.
+
+10
+00:00:56,433 --> 00:01:01,117
+You are one of them. The message says what we told you, and what is true now.
+
+11
+00:01:01,533 --> 00:01:05,128
+Code writes it. A person approves it. Nothing is sent.
+
+12
+00:01:06,200 --> 00:01:11,845
+Does the next desk know? Another agent gets the same question, and gives the new answer.
+
+13
+00:01:12,333 --> 00:01:20,603
+But 14 chats ended without a model number or a serial code. So a person approves one lesson, and the next customer is asked first.
+
+14
+00:01:21,300 --> 00:01:26,679
+You can try it on your own chats. Paste them or load a CSV, and say what changed.
+
+15
+00:01:27,533 --> 00:01:34,472
+This example is a real power bank recall with 12 made-up chats. Each result shows the line behind it.
+
+16
+00:01:36,667 --> 00:01:40,350
+This page does not use Meko, and we do not save your chats.
+
+17
+00:01:41,367 --> 00:01:49,896
+In the store, Meko holds the context: conversations with their receipts, shared memory, the knowledge base, lessons and artifacts.
+
+18
+00:01:51,867 --> 00:02:01,053
+YugabyteDB AMP holds the links. One recursive query follows the old fact to every copy, and to everyone who was shown one.
+
+19
+00:02:02,067 --> 00:02:07,688
+Then a rule in code works each answer out again. No model decides who is in the recall.
+
+20
+00:02:08,400 --> 00:02:19,696
+In the saved run, 72 made-up customers had seen the old range. 17 need a message, 14 one question, 38 nothing, and 3 need a person.
+
+21
+00:02:20,100 --> 00:02:22,615
+70 of 74 ended where they should.
+
+22
+00:02:23,500 --> 00:02:36,332
+On 84 made-up chats about real recalls, ours got 79 right and missed none of 43. The same model, rereading every chat, got 62 right and missed 3.
+
+23
+00:02:36,933 --> 00:02:43,469
+On 20 rough chats written by another model, the first run got 15 right, and missed nobody who should hear.
+
+24
+00:02:44,067 --> 00:02:47,831
+Every customer here is made up. Real chats will be messier.
+
+25
+00:02:49,367 --> 00:02:52,771
+A changed fact is not finished until the people who heard it know.

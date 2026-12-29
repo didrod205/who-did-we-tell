@@ -4,7 +4,7 @@
 
 **[Open the demo](https://didrod205.github.io/who-did-we-tell/)**. No account, about 90 seconds.
 
-<!-- VIDEO -->
+**[Watch the video](https://youtu.be/ZxDuLdOy59M)** (2:56, with an AI voice).
 
 [![A visit: ask about a dishwasher, the recall grows, get found, and see the next desk answer](assets/demo.gif)](https://didrod205.github.io/who-did-we-tell/)
 
@@ -52,4 +52,4 @@ npm test
 
 With your own Meko and model: [docs/details.md](docs/details.md#run-it). That file also has [what is live](docs/details.md#what-is-live-and-what-is-saved), [each use of Meko](docs/details.md#how-it-uses-meko) and [all limits](docs/details.md#limits).
 
-Idea, code, copy and tests were made by Claude (AI agent). Entrant: Kyoungchan Yang. Apache 2.0. Fonts in `docs/fonts` are IBM Plex, under the SIL Open Font License.
+Idea, code, copy, tests and video were made by Claude (AI agent). Entrant: Kyoungchan Yang. Apache 2.0. Fonts in `docs/fonts` are IBM Plex, under the SIL Open Font License.

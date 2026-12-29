@@ -13,7 +13,7 @@ const gist = (R, sets) => { const k = D.against_key, { ours, reread } = R.measur
   limits: 'What it cannot do, and what we made up.' }; };
 
 export async function howPage(main, part) {
-  main.innerHTML = `<h1>How it works</h1>
+  main.innerHTML = `<h1>How it works</h1><p class="sub"><a href="https://youtu.be/ZxDuLdOy59M">Watch the video</a>, just under 3 minutes, with an AI voice.</p>
   <ol class="how4"><li><b>Every answer leaves a receipt.</b> Which notes the agent got, and which one it used.</li><li><b>One query follows a changed fact</b> to its copies, and to everyone who heard it.</li><li><b>A rule in code works each answer out again.</b> No model decides who is in the recall.</li><li><b>A person approves</b> the change, the messages and the lesson.</li></ol>
   <div class="parts">${PARTS.map(([k, t]) => `<details class="part" id="how-${k}"><summary><h2>${t}</h2><span></span></summary><div class="in"></div></details>`).join('')}</div>
   <div class="go"><a class="btn" href="#start">Back to the start</a></div>`;
