@@ -4,7 +4,7 @@
 
 **[Open the demo](https://didrod205.github.io/who-did-we-tell/)**. No account, about 90 seconds.
 
-**[Watch the video](https://youtu.be/ZxDuLdOy59M)** (2:56, with an AI voice).
+**[Watch the video](https://youtu.be/ZxDuLdOy59M)** (just under 3 minutes, with an AI voice).
 
 [![A visit: ask about a dishwasher, the recall grows, get found, and see the next desk answer](assets/demo.gif)](https://didrod205.github.io/who-did-we-tell/)
 
