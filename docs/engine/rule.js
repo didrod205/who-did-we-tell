@@ -96,7 +96,7 @@ export function parseWithdrawn(text        )                                    
                                             
 const LESSON = /^\s*LESSON\b/;
 export const lessonText = (a                                                                            ) =>
-  `LESSON from ${a.day}. When the heater recall changed, ${a.asked} of ${a.of} customers could not be checked because we had never asked for their details. When a customer asks whether a heater is safe, first ask for: ${a.what.join(', ')}. Source: change ${a.change}.`;
+  `LESSON from ${a.day}. When the heater recall changed, ${a.asked} of ${a.of} customers could not be checked because their chats ended without these details. When a customer asks whether a heater is safe, first ask for: ${a.what.join(', ')}. Source: change ${a.change}.`;
 /** What to ask first is read from the note. If the note is gone, so is the habit. */
 export function parseLesson(text        )                  {
   if (!LESSON.test(text)) return null;

@@ -62,6 +62,22 @@ test('if saving fails halfway, nothing is left behind and the visitor can try ag
   t.meko.addMemory = async (x: any) => { if (++n === 2) throw new Error('down'); return real(x); }; assert.equal((await t.call('/change', { ...mine, to: 31, approved: true }, '3.3.3.3')).status, 503); assert.equal(t.meko.mem.size, size);
   t.meko.addMemory = real; const r = (await t.call('/change', { ...mine, to: 31, approved: true }, '3.3.3.3')).body; assert.equal(r.already, false); assert.equal(r.told, 73);
 });
+test('each finished step of a change is sent as its own line, and the last line is the whole response', async () => {
+  const u = await desk(); const b = await u.ask('Is my QT-417 safe? The label says 26W27.', '5.5.5.5');
+  const r = await handle(new Request('https://desk.example/change', { method: 'POST', headers: { origin: PAGE }, body: JSON.stringify({ conversation: b.conversation, key: b.key, to: 31, approved: true, stream: true }) }), u.d);
+  const lines = (await r.text()).trim().split('\n').map((x) => JSON.parse(x)); assert.deepEqual(lines.map((x) => x.step), ['receipt', 'saved', 'withdrawn', 'found', 'done']);
+  const done = lines.at(-1); assert.equal(done.status, 200); assert.equal(done.body.told, 73); assert.equal(lines[1].id, done.body.new_memory.id); assert.equal(lines[2].id, done.body.withdrawn.id); assert.equal(lines[3].rows, 73); assert.equal(lines[3].yours, true);
+});
+test('a visitor who gave no label teaches the desks, and the next desk asks first', async () => {
+  const u = await desk(); const b = await u.ask('Is my QT-417 safe?', '6.6.6.6'); const mine = { conversation: b.conversation, key: b.key }; const to = (p: string, x = {}) => u.call(p, { ...mine, ...x }, '6.6.6.6');
+  assert.equal(b.conclusion, 'cannot_tell'); assert.equal((await to('/teach', { approved: true })).status, 409);
+  const c = (await to('/change', { to: 31, approved: true })).body; assert.equal(c.you.bucket, 'ask'); assert.equal(c.counts.ask, 13); assert.equal((await to('/teach')).status, 403);
+  const before = u.turns(); const l = (await to('/teach', { approved: true })).body; assert.equal(u.turns(), before); assert.equal(l.asked, 13); assert.equal(l.of, 73); assert.match(l.lesson.text, /^LESSON from .*13 of 73 customers.*first ask for: model, build week\./); assert.equal((await to('/teach', { approved: true })).body.lesson.id, l.lesson.id);
+  const r = (await to('/again')).body; assert.deepEqual(r.asked_first, { missing: ['build week'], because_of: l.lesson.id }); assert.equal(r.lesson_from, 'Meko'); assert.match(r.reply, /^Before I answer: what build week does it have\?/); assert.equal(u.turns(), before + 1);
+  // It is this visitor's lesson. The next one is not touched by it, and it goes a day later with the rest.
+  const other = await u.ask('Is my QT-417 safe?', '7.7.7.7'); assert.doesNotMatch(JSON.stringify(other), /LESSON/);
+  await u.pg.query("update visit set opened = now() - interval '25 hours'"); assert.equal((await sweep(u.d)).removed, 3); assert.ok(![...u.meko.mem.values()].some((m) => m.agent.startsWith('visitor-')));
+});
 test('a day later the visitor\'s facts leave Meko and Postgres, and an old chat cannot start again', async () => {
   await t.pg.query("update visit set opened = now() - interval '25 hours'"); const out = await sweep(t.d); assert.equal(out.removed, 6); assert.ok(out.answers >= 74); assert.equal((await t.pg.query('select 1 from visit')).rows.length, 0); assert.equal((await t.pg.query("select 1 from answer where owner <> ''")).rows.length, 0);
   assert.ok(![...t.meko.mem.values()].some((m) => m.agent.startsWith('visitor-'))); t.go('2027-01-20T11:00:00Z'); assert.equal((await t.call('/change', { ...me, to: 31, approved: true })).status, 410);

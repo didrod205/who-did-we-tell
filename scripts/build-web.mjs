@@ -1,5 +1,6 @@
 // Prepares docs/ for GitHub Pages: the decision code with its types stripped, a smaller copy of the saved run, and line numbers for the code links.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { stripTypeScriptTypes } from 'node:module';
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -18,7 +19,7 @@ export function webData() {
   for (const p of people) traces[p.id] = (s.traces[p.id] ?? []).map(({ tool, agent, ok, memories, knowledge }) => ({ tool, agent, ok, memories, knowledge }));
   return { label: s.label, recorded_at: s.recorded_at, meko: s.meko, database: s.database, model: s.model, leads: s.leads, change: end.changes[0], restart: s.restart, replaced: s.replaced, token_records: s.meko_extras.token_records_on_traces,
     people: people.map(slim), verdicts: end.verdicts, memories: end.memories, stories, traces, texts, after: end.answers.filter((a) => a.id.startsWith('after')).map(slim), report: s.report,
-    withdrawn: end.memories.find((m) => m.kind === 'withdrawn'), refusals: s.stages.returned.refusals, second: secondRound(s), learning: s.learning, lesson_test: JSON.parse(read('data/lesson_test.json')) };
+    withdrawn: end.memories.find((m) => m.kind === 'withdrawn'), refusals: s.stages.returned.refusals, second: secondRound(s), learning: s.learning, told_sql: read('src/desk-db.ts').match(/export const TOLD = `\n([\s\S]*?)`;/)[1], lesson_test: JSON.parse(read('data/lesson_test.json')) };
 }
 /** The second change: who was asked first, what came back, and where each of the 40 ended up. */
 function secondRound(s) {
@@ -38,7 +39,7 @@ const LINKS = {
   trace: ['src/meko.ts', 'async trace('], artifact: ['src/engine.ts', "filename: `recall-notice-"], resume: ['src/engine.ts', 'const restored = await this.restore('],
   tokens: ['src/meko.ts', 'async trackTokens('], learnings: ['src/meko.ts', 'async learnings('], lineage: ['src/db.ts', 'export const LINEAGE'],
   compare: ['src/rule.ts', 'export function compare('], copies: ['src/engine.ts', 'async findCopies('], retire: ['src/engine.ts', 'async replaceFact('], approve: ['src/engine.ts', 'async reviewDraft('], withdrawn: ['src/engine.ts', 'async refuseOldFact('], lesson: ['src/engine.ts', 'async proposeLesson('], live: ['worker/desk.ts', 'async function ask('], find: ['worker/desk.ts', 'async function find('],
-  change: ['worker/desk.ts', 'async function change('], again: ['worker/desk.ts', 'async function again('], file: ['worker/desk.ts', 'async function approve('], told: ['src/desk-db.ts', 'export const TOLD'], apart: ['src/desk-db.ts', 'const OWNED'], items: ['src/items.ts', 'export async function readItem('],
+  change: ['worker/desk.ts', 'async function change('], again: ['worker/desk.ts', 'async function again('], teach: ['worker/desk.ts', 'async function teach('], file: ['worker/desk.ts', 'async function approve('], told: ['src/desk-db.ts', 'export const TOLD'], apart: ['src/desk-db.ts', 'const OWNED'], items: ['src/items.ts', 'export async function readItem('],
 };
 export function codeLinks() {
   return Object.fromEntries(Object.entries(LINKS).map(([k, [file, text]]) => {
@@ -47,11 +48,24 @@ export function codeLinks() {
     return [k, `${file}#L${n + 1}`];
   }));
 }
+export const ENGINE = ['rule', 'reader', 'live', 'change'];
+/** Every file the page loads carries the same version, made from what is in them. A browser that kept an old file asks for the new one. */
+const SCRIPTS = ['app.js', 'how.js', 'ui.js', 'live.js', 'recheck.js', ...ENGINE.map((f) => `engine/${f}.js`)];
+export function pageVersion() {
+  const h = createHash('sha256'); for (const f of ['app.css', 'data.json', 'recalls.json', ...SCRIPTS]) h.update(read(`docs/${f}`));
+  return h.digest('hex').slice(0, 10);
+}
+export function indexPage(html, v) {
+  const map = JSON.stringify({ imports: Object.fromEntries(SCRIPTS.map((f) => [`./${f}`, `./${f}?v=${v}`])) });
+  return html.replace(/<script type="importmap">[\s\S]*?<\/script>/, `<script type="importmap">${map}</script>`)
+    .replace(/href="app\.css[^"]*"/, `href="app.css?v=${v}"`).replace(/src="app\.js[^"]*"/, `src="app.js?v=${v}"`);
+}
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   mkdirSync(new URL('docs/engine/', root), { recursive: true });
-  for (const f of ['rule', 'reader', 'live']) writeFileSync(new URL(`docs/engine/${f}.js`, root), engineFile(f));
+  for (const f of ENGINE) writeFileSync(new URL(`docs/engine/${f}.js`, root), engineFile(f));
   const data = JSON.stringify({ ...webData(), code: codeLinks() });
   writeFileSync(new URL('docs/data.json', root), data);
   writeFileSync(new URL('docs/recalls.json', root), JSON.stringify(recallData()));
+  writeFileSync(new URL('docs/index.html', root), indexPage(read('docs/index.html'), pageVersion()));
   console.log(`docs/data.json ${Math.round(data.length / 1024)} KB`);
 }

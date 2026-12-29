@@ -1,36 +1,85 @@
-// The visitor's own question. It goes to the live desk (worker/), or, if the desk is resting, through the same code here in the browser.
+// The visitor's own path. Every step goes to the live desk (worker/). If the desk is resting, the same code runs here in the browser
+// on the memory of the saved run, and the result says which of the two it was.
 import { answerLive, cleanText, oneHeater, readByWords } from './engine/live.js';
-import { parseRule } from './engine/rule.js';
+import { lessonText, parseRule, withdrawnText } from './engine/rule.js';
+import { askFirstReply, stillMissing } from './engine/reader.js';
+import { factText, notice } from './engine/change.js';
 
 const DESK = /\.github\.io$/.test(location.hostname) ? 'https://who-did-we-tell.gdode2080.workers.dev' : '/desk';
-const KEY = 'who-did-we-tell:you';
-const post = async (path, body) => {
-  const r = await fetch(DESK + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(40000) });
-  return { status: r.status, body: await r.json() };
-};
-export const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
-export const save = (you) => { try { you ? sessionStorage.setItem(KEY, JSON.stringify(you)) : sessionStorage.removeItem(KEY); } catch { /* private window: it lasts until reload */ } };
-export const code = (week) => `26W${String(week).padStart(2, '0')}`;
+const KEY = 'who-did-we-tell:visit3';
+const send = (path, body, wait = 45000) => fetch(DESK + path, {
+  method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(wait),
+});
+/** Kept for this browser tab only. */
+export const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
+export const save = (visit) => { try { sessionStorage.setItem(KEY, JSON.stringify(visit)); } catch { /* private window: it lasts until reload */ } };
+export const today = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
+export const newRule = (week) => ({ model: 'QT-417', from: { year: 2026, week: 10 }, to: { year: 2026, week } });
+const mine = (you) => ({ conversation: you.conversation, key: you.key });
 
 /** @param saved the shared notes of the saved run, for when the desk rests */
 export async function askDesk(said, label, saved) {
   said = cleanText(said); let why = 'error';
   try {
-    const r = await post('/ask', { said, label });
-    if (r.status === 200 && r.body.live) { const b = r.body; return { live: true, label, said, day: b.day, reply: b.reply, reading: b.reading, second: b.second_reading, conclusion: b.conclusion, notes: b.notes, setAside: b.set_aside, conversation: b.conversation, message: b.message, key: b.key, left: b.left }; }
-    why = r.body.why ?? 'error';
+    const r = await send('/ask', { said, label }); const b = await r.json();
+    if (r.status === 200 && b.live) {
+      return { live: true, label, said, day: b.day, reply: b.reply, reading: b.reading, second: b.second_reading, conclusion: b.conclusion,
+        notes: b.notes, setAside: b.set_aside, conversation: b.conversation, message: b.message, key: b.key };
+    }
+    why = b.why ?? 'error';
   } catch { /* offline, blocked or too slow: same as resting */ }
-  const reading = oneHeater(readByWords(said), said); const a = answerLive(said, reading, saved); const now = new Date();
-  return { live: false, why, label, said, day: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`, reply: a.reply, reading, second: reading, conclusion: a.conclusion,
-    notes: saved.map((n, i) => ({ s: `S${i + 1}`, id: n.id, kind: n.kind, shown: true, applied: n.id === a.applied, text: n.text })).filter((n) => n.applied || parseRule(n.text)) };
+  const reading = oneHeater(readByWords(said), said); const a = answerLive(said, reading, saved);
+  const notes = saved.map((n, i) => ({ s: `S${i + 1}`, id: n.id, kind: n.kind, shown: true, applied: n.id === a.applied, text: n.text }));
+  return { live: false, why, label, said, day: today(), reply: a.reply, reading, second: reading, conclusion: a.conclusion, notes: notes.filter((n) => n.applied || parseRule(n.text)) };
 }
-/** The receipt as Meko holds it, not as this page remembers it. */
-export async function findYou(you) {
-  try { const r = await post('/find', { conversation: you.conversation, key: you.key }); if (r.status !== 200) return null; const { receipt, trace, message } = r.body; return { reading: receipt.reading, second: receipt.second_reading, received: receipt.received, trace, message }; } catch { return null; }
+
+/** Sends the change and calls `on` for every step as the desk finishes it. Resolves to the whole result, or null if the desk could not do it. */
+export async function changeLive(you, to, on) {
+  try {
+    const r = await send('/change', { ...mine(you), to, approved: true, stream: true }, 60000);
+    if (r.status !== 200) return null;
+    const reader = r.body.getReader(); const text = new TextDecoder(); let rest = '';
+    for (;;) {
+      const { value, done } = await reader.read(); rest += text.decode(value, { stream: !done });
+      const lines = rest.split('\n'); rest = lines.pop();
+      for (const line of lines.filter(Boolean)) {
+        const s = JSON.parse(line);
+        if (s.step === 'done') return s.status === 200 ? s.body : null;
+        on(s);
+      }
+      if (done) return null;
+    }
+  } catch { return null; }
 }
+const call = async (path, you, extra = {}) => { try { const r = await send(path, { ...mine(you), ...extra }); return r.status === 200 ? await r.json() : null; } catch { return null; } };
+export const teachLive = (you) => call('/teach', you, { approved: true });
+export const againLive = (you) => call('/again', you);
+export const approveLive = (you) => call('/approve', you, { approved: true });
+
+// ---------- the same steps without the desk ----------
+export function changeHere(to, saved) {
+  const old = parseRule(saved.oldText); const same = to === saved.week;
+  return { live: false, to, day: today(), old_memory: { id: saved.oldId, text: saved.oldText },
+    new_memory: { id: same ? saved.newId : null, text: same ? saved.newText : factText(newRule(to)) },
+    withdrawn: { id: same ? saved.withdrawn.id : null, text: same ? saved.withdrawn.text : withdrawnText({ old, day: today(), why: `the last build week was set to ${to}`, by: 'the new note' }) } };
+}
+/** `rows` are the people under Ask. */
+export function teachHere(rows, told) {
+  const units = rows.map((r) => r.units);
+  const what = ['model', 'build week'].filter((k) => units.some((u) => stillMissing(u, [k]).length));
+  return { live: false, asked: rows.length, of: told, what, lesson: { id: null, text: lessonText({ day: today(), asked: rows.length, of: told, what, change: 'in this browser' }) } };
+}
+export function againHere(you, newText, others, lesson) {
+  const notes = [{ id: 'new', kind: 'fact', text: newText }, ...others]; const a = answerLive(you.said, you.reading, notes);
+  const missing = lesson && a.conclusion === 'cannot_tell' ? stillMissing(you.reading.units, ['model', 'build week']) : [];
+  return { live: false, agent: 'returns_desk', day: today(), said: you.said, conclusion: a.conclusion, reply: missing.length ? askFirstReply(missing) : a.reply, asked_first: missing.length ? { missing } : null,
+    notes: notes.map((n) => ({ ...n, applied: n.id === a.applied })) };
+}
+export const noticeHere = (a) => notice({ ...a, approved: true });
+
 /** The visitor, in the shape of the saved people. */
 export function youPerson(you) {
   const old = you.notes.find((n) => n.applied && parseRule(n.text)) ?? you.notes.find((n) => parseRule(n.text));
-  return { id: 'you', name: 'You', first: 'You', day: you.day, agent: 'store_chat', thread: you.said, reply: you.reply, reading: you.reading, sources: you.notes, conversation: you.conversation, message: you.message,
+  return { id: 'you', name: 'You', first: 'You', day: you.day, channel: 'live chat', agent: 'store_chat', thread: you.said, reply: you.reply, conclusion: you.conclusion, reading: you.reading, sources: you.notes,
     v: old ? { answer: 'you', via: old.kind === 'document' ? 'the notice document' : 'the fact itself', second_reading: you.second } : undefined };
 }

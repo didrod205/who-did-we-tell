@@ -58,15 +58,18 @@ The rule for any fact kind is `judge(scope, item)`, `changedKinds(before, after)
 | `/ask` | `{said, label{model, week}}` | As before: `live, day, said, reply, reading, second_reading, conclusion, notes[], set_aside, conversation, message, key, model, left`. Uses one turn and sets a second one aside |
 | `/find` | `{conversation, key}` | As before: `message, said, reply, receipt, trace[]`. 404 means Meko cannot show the turn yet |
 | `/change` | `{conversation, key, to, approved: true}` | `already, to, day, new_memory{id, text}, withdrawn{id, text}, old_memory{id, text}, no_longer_seen[], mark, receipt{conversation, message, read_from}, counts{contact, ask, no_change, not_dependent, needs_person}, told, you, people[], sql{text, params, rows, ran_on}`. No turn |
+| `/teach` | `{conversation, key, approved: true}` | `lesson{id, text}, asked, of, missing{model, build week}`. Saves what to ask first, for this visit. No turn. 409 when nobody is under Ask. Calling it twice gives the same lesson |
 | `/again` | `{conversation, key}` | The returns desk: `agent, day, said, reply, conclusion, reading, notes[{s, id, kind, shown, applied, text}], withdrawn_for_you[{id, text}], set_aside, found_by, conversation, message`. One turn, the one set aside. Once per visit |
 | `/approve` | `{conversation, key, approved: true}` | `notice` (Markdown, read back from Meko), `artifact, same_as_sent, counts, told, you`. No turn |
 
-- Order: `/ask`, `/change`, `/again`, `/approve`. `/again` and `/approve` give 409 before `/change`. `/change` works for 12 hours after the question (410 later).
+- Order: `/ask`, `/change`, `/approve`, `/again`, with `/teach` before `/again` if you like. `/teach`, `/again` and `/approve` give 409 before `/change`. `/change` works for 12 hours after the question (410 later).
 - `to` is 10 to 53, not 22. The first approved week stays. A second `/change` returns the first one with `already: true`, so read `to` from the response.
 - No `approved: true` gives 403: a person has to approve.
 - `people[]` and `you`: `id, you, name, channel, day, bucket, next, why, via, generation, draft`. `told` counts the visitor: 72 saved people and you.
 - `notes[].kind` in `/again`: `fact` is the visitor's new fact, `withdrawn` the note about the old one.
 - `receipt.read_from` is `Meko`, or `Postgres` when Meko could not show the new turn yet. Say which.
+- `/change` with `stream: true` answers in lines of JSON (`application/x-ndjson`), one for each step when it is done: `receipt{read_from, conversation, message}`, `saved{id, text}`, `withdrawn{id, text}`, `found{rows, yours, sql, ran_on}`, and last `done{status, body}` with the whole response. A repeated change skips `saved` and `withdrawn`.
+- After `/teach`, `/again` adds `asked_first{missing[], because_of}` when the desk asked before answering, and `lesson_from` (`Meko` or `Postgres`).
 - `sql.ran_on` is `YugabyteDB AMP, serverless Postgres`. Show no times.
 - `/approve` can be called when `you.draft` is null too. The visitor then has a line in the notice and no message.
 - A visitor's facts are deleted after about a day. The chat and the notice stay.

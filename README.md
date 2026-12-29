@@ -1,21 +1,33 @@
 # Who Did We Tell?
 
-**[Open the demo](https://didrod205.github.io/who-did-we-tell/)**. No account, about 90 seconds. **You are the customer.** Ask the store about a heater, get an answer from a live agent on Meko Cloud, widen the recall, and watch the app find you.
+**When a fact your AI agents share changes, this app finds the people who were already told the old one.**
 
-**Shared memory spreads an old answer as fast as a right one. When a fact changes, this app finds the people who were already told the old one.**
+**[Open the demo](https://didrod205.github.io/who-did-we-tell/)**. No account, about 90 seconds. You are the customer: ask, widen the recall, get found, approve your own message, and ask another desk.
 
-Four support agents at a home goods store share one Meko datapack. A heater recall covers build weeks 10 to 22, one agent saves that, and all four start telling customers with later heaters "you can keep using it". That was true. Three weeks later the manufacturer extends the recall to week 31. Correcting the memory takes one edit. It does nothing for the people who already have their answer.
+![You ask the store about a heater. You widen the recall. The app finds you among 73 people who were told, and the next desk gives the new answer.](assets/demo.gif)
+
+| Judging criterion | What to look at |
+|---|---|
+| Use of Meko | Your question, your change, your notice and the second desk's answer are real Meko calls. Open the ids on [step 2](https://didrod205.github.io/who-did-we-tell/#change), then [what Meko does here](https://didrod205.github.io/who-did-we-tell/#how/meko) and [`worker/desk.ts`](worker/desk.ts) |
+| Impact and usefulness | [92 real US recalls were widened after the first notice](https://didrod205.github.io/who-did-we-tell/#how/real). Fixing the shared memory does not reach the people who already have an answer |
+| Technical execution | [Two tests, with the numbers that go against us](https://didrod205.github.io/who-did-we-tell/#how/measured). 0 missed in both. Contacted for nothing: 0 with one product, 2 of 84 chats with rules from real notices. [One recursive query](https://didrod205.github.io/who-did-we-tell/#how/database) on YugabyteDB AMP finds everyone |
+| Innovation | It does not message everyone who heard the old fact. It works each answer out again and sorts people into contact, ask, leave alone, and a person reads it ([`src/rule.ts`](src/rule.ts)) |
+| Presentation | [The demo](https://didrod205.github.io/who-did-we-tell/) has four steps, and you are in it from the first to the last |
+
+**The story.** Four support agents at a home goods store share one Meko datapack. A heater recall covers build weeks 10 to 22, one agent saves that, and all four start telling customers with later heaters "you can keep using it". That was true. Three weeks later the manufacturer extends the recall to week 31. Correcting the memory takes one edit. It does nothing for the people who already have their answer.
 
 The store, products and customers are made up. Nothing is ever sent.
 
 ## What is live, and what is saved
 
 - **Live, your question.** A small Worker (`worker/`) opens a Meko conversation, calls `context_search`, lets a model fill in a form about your message twice, applies the rule in code, and saves the answer with its receipt as one turn. 
-- **Live, your change.** You set the last recalled week and approve it. The Worker saves your new fact in Meko and a note that the old one is withdrawn, for you only. One recursive query on YugabyteDB AMP finds every answer that rested on the old fact, yours included, and the rule runs again for each. The response carries the SQL and the ids.
-- **Live, another desk.** The returns agent gets your question again. It runs its own `context_search`, leaves out what was withdrawn for you, and answers from the fact you saved. Then you approve your message, and the notice is filed as a Meko artifact with your line in it.
+- **Live, your change.** You set the last recalled week and approve it. The Worker saves your new fact in Meko and a note that the old one is withdrawn, for you only. One recursive query on YugabyteDB AMP finds every answer that rested on the old fact, yours included, and the rule runs again for each. Each step shows up on the page when it is done, with the SQL and the ids.
+- **Live, your approval.** You approve the message written for you, and the notice is filed as a Meko artifact with your line in it, then read back.
+- **Live, another desk.** The returns agent gets your question again. It runs its own `context_search`, leaves out what was withdrawn for you, and answers from the fact you saved.
+- **Live, your lesson.** If your chat ended without a label, you see why nobody could tell you, and you can share one lesson: ask for the model and the build week first. The returns agent reads it and asks before it answers. What it says after you give the label is worked out in your browser by the same rule, to save turns, and the page says so.
 - **Saved:** the 74 other people, recorded on Meko Cloud on 29 December 2026.
-- **Limits:** in judging week, one visit a day for each address and 27 a day in all. A visit can use two of the 1,000 turns Meko's Free plan has for the life of the account, and both are set aside when it starts (`worker/limits.ts`). When a limit is reached or something fails, the page says the live desk is resting and uses the saved memory in your browser. The whole path still works.
-- **What is kept:** the label and your question, in our Meko account. Only the key handed to your browser opens your conversation. The facts you save are deleted from Meko and Postgres about a day later, the chat and the filed notice stay. Notes that Meko makes from other visitors' messages, and facts other visitors saved, are never used in your answer. Visitors are counted by a keyed hash of their address that changes daily. Old counts are deleted when the next day's first question comes in.
+- **Limits:** in judging week, one visit a day for each address and 27 a day in all. A visit can use two of the 1,000 turns Meko's Free plan has for the life of the account, and both are set aside when it starts (`worker/limits.ts`). When a limit is reached or something fails, the page says so and carries on with the saved memory in your browser. The whole path still works.
+- **What is kept:** the label and your question, in our Meko account. Only the key handed to your browser opens your conversation. The facts and the lesson you save are deleted from Meko and Postgres about a day later, the chat and the filed notice stay. Notes that Meko makes from other visitors' messages, and facts other visitors saved, are never used in your answer. Visitors are counted by a keyed hash of their address that changes daily. Old counts are deleted when the next day's first question comes in.
 - **A message cannot talk the desk into an answer.** The model only fills in a form. If it says "not about safety" and the words say otherwise, a person reads the chat. `test/live.test.ts` has the attempts we tried.
 
 ## Recalls really do grow
@@ -30,7 +42,7 @@ How we counted: a script picked 234 notices by their words. Claude read the titl
 2. **It follows the fact to its copies.** The weekly quick sheet an agent wrote from it, the notice document, and a note someone retyped by hand with no link.
 3. **It works each answer out again** with the old fact taken away and the new one put in, and sorts people:
    - **Contact**: the answer is different now.
-   - **Ask**: we never learned the build week, so we cannot know. One question settles it.
+   - **Ask**: we never learned the model or the build week, so we cannot know. One question settles it.
    - **Leave alone**: the answer still holds, or never depended on that fact.
    - **A person reads it**: the check failed or two readings disagree. Never counted as "no problem".
 4. **A person approves** the changed fact, each message, and the replacement.
@@ -152,7 +164,7 @@ Two things we changed after trying Cloud:
 - A retyped copy is found, and an old range is refused, only if it states the same model and range in words the parser knows.
 - If a server refuses to remove a promoted memory, the app lists it for a person, and its own agents skip it. On Cloud it was removed.
 - The three people the story follows are in the demo set. One of them, the caller with the heater in her baby's room, was written for the demo and is not in any score.
-- The live desk depends on a free database cluster. On 29 December connections from the Worker to it timed out for about 40 seconds, and we do not know why. The Worker now tries to connect three times. If that fails, the page uses the saved memory.
+- The live desk depends on a free database cluster. On 29 December connections from the Worker to it timed out for about 40 seconds, and we do not know why. The Worker now tries to connect three times. If that fails, the page uses the saved memory and says so.
 - Customers told outside these conversations cannot be found.
 
 Idea, code, copy and tests were made by Claude (AI agent). Entrant: Kyoungchan Yang. Apache 2.0. Fonts in `docs/fonts` are IBM Plex, under the SIL Open Font License.
