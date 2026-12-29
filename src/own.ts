@@ -138,6 +138,13 @@ export function chatsFrom(t: Table, roles: Role[], store: (s: string) => boolean
     if (at('asked') >= 0) c.lines.push({ who: 'customer', text: clean(cell(row, 'asked')), day }); if (at('answered') >= 0) c.lines.push({ who: 'store', text: clean(cell(row, 'answered')), day });
   }); return pack([...by.values()]);
 }
+/** A table or a transcript? Two lines that begin with "Name:" make it a transcript. A heading with two known names makes it a table, even a broken one. */
+export function isTable(text: string, file = ''): boolean {
+  if (/\.(csv|tsv)$/i.test(file)) return true; const lines = String(text ?? '').replace(/^\ufeff/, '').split(/\r?\n/).filter((l) => l.trim()); if (!lines.length) return false;
+  const heads = Math.max(...[',', '\t', ';'].map((c) => lines[0].split(c).filter((x) => guessName(x.replace(/"/g, ''))).length)); if (heads >= 2) return true;
+  if (lines.filter((l) => /^(\[[^\]]{6,30}\]\s*|\d{4}-\d{2}-\d{2}[ T\d:]*[,\s]+)?[\p{L}][\p{L}\p{N} .'()-]{0,29}\s*:\s/u.test(l)).length >= 2) return false;
+  const t = readTable(text); if ('error' in t) return false; const wide = lines.filter((l) => /[,;\t]/.test(l)).length; return wide >= 2 && wide >= lines.length * 0.8 && guessRoles(t).filter(Boolean).length >= 3;
+}
 /** Pasted text: chats are divided by an empty line or a line of dashes. A line without "Name:" at the top gives the customer and the day. */
 export function chatsFromText(text: string, dayFirst = false): Chat[] {
   const out: Chat[] = [];

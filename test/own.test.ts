@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { chatsFrom, chatsFromText, checkReading, covers, findNumbers, guessRoles, hide, markAt, readNotice, readPlain, readRows, readTable, resultsCsv, settle, tells, type Chat, type Fact, type Table } from '../src/own.ts';
+import { chatsFrom, chatsFromText, checkReading, covers, findNumbers, guessRoles, hide, isTable, markAt, readNotice, readPlain, readRows, readTable, resultsCsv, settle, tells, type Chat, type Fact, type Table } from '../src/own.ts';
 import { readOwn } from '../src/own-read.ts';
 import { handle, type Desk } from '../worker/desk.ts';
 import { Counter, LIMITS } from '../worker/limits.ts';
@@ -77,3 +77,8 @@ test('the shares of the model: per address, per day, and never the desk\'s', asy
 });
 test('a days question asks only about days', async () => { const t = desk(() => ({ about: true, asked_line: '1', date_1: 'start', answer: 'gave_limit', answer_line: '2' })); const r = await readOwn({ name: 'x', usage: {} as any, ask: async (a) => { t.heard.push(a); return JSON.stringify({ about: true, asked_line: '1', date_1: 'other', answer: 'gave_limit', answer_line: '2' }); } }, { kind: 'days', from: 'delivery', product: '', lines: [{ who: 'customer', text: 'ordered on 2 jan' }, { who: 'store', text: '30 days' }], numbers: [{ kind: 'date', value: '2026-01-02', raw: '2 jan', line: 0 }] }); assert.deepEqual(r.items, [{ model: null, code: null, told: 'unsure', toldLine: 1 }]); });
 test('the marked number is the right one', () => { assert.equal(markAt('her 2G505B, my 2G505', '2G505'), 15); });
+test('a transcript with commas in it is not a table, and a broken table is still one', () => {
+  for (const t of ['Dana, 3 September 2025\nCustomer: is it ok, or not?\nAgent: No, it is not in the recall.', '[2025-09-03 10:22] Dana: hi, a question\n[2025-09-03 10:23] Agent: sure, go on', '2025-09-03 10:22 Dana: hi, you\n2025-09-03 10:23 Agent: yes, hi', 'one sentence, with a comma', '']) assert.equal(isTable(t), false, t);
+  for (const t of ['customer,date,who,text\nA,2025-09-01,customer,"never closed\nB,2025-09-02,store,hi', '7\t2025-09-03\tAgent\thello there\n7\t2025-09-03\tKim\tok, thanks', 'name,question,reply\nDana,is it ok,yes']) assert.equal(isTable(t), true, t); assert.equal(isTable('a', 'x.csv'), true);
+  const p = chatsFromText('[2025-09-03 10:22] Dana: hi, a question\n[2025-09-03 10:23] Agent: sure'); assert.deepEqual([p[0].id, p[0].day, p[0].lines[1].who], ['Dana', '2025-09-03', 'store']);
+});

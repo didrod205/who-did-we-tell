@@ -6,7 +6,7 @@ export type Limits = { perVisitor: number; perVisitorBefore: number; from: strin
 export const TURNS_EACH = 2;
 /** Counted in visitors. Nine days in UTC cover 18 to 24 January in every time zone. In that week one address may open three visits a day, because judges can share an office.
  * On 29 December 459 turns were gone before the new saved run (176). 125 visitors in the judging week are 250 turns, 40 outside it are 80. */
-export const LIMITS: Limits = { perVisitor: 3, perVisitorBefore: 12, from: '2027-01-17', to: '2027-01-25', judgingDay: 40, judgingPot: 125, otherDay: 24, otherPot: 40, neuronsDay: 5000, secondLooks: 100, readsDay: 120, ownNeuronsDay: 2000, ownChatsDay: 120 };
+export const LIMITS: Limits = { perVisitor: 3, perVisitorBefore: 12, from: '2027-01-17', to: '2027-01-25', judgingDay: 40, judgingPot: 125, otherDay: 24, otherPot: 40, neuronsDay: 5000, secondLooks: 100, readsDay: 120, ownNeuronsDay: 2500, ownChatsDay: 120 };
 export type Turn = { ok: true; left: number } | { ok: false; why: 'you' | 'today' | 'total' };
 
 export class Counter {

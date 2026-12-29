@@ -1,7 +1,7 @@
 // "Try it on your own chats". Everything a visitor puts in stays in this tab's memory: it is not written to storage, and only the chats code is unsure about go to the model, with phone numbers and mail addresses hidden.
 import { $, $$, esc, day, mark, GROUPS } from './ui.js';
 import { post } from './live.js';
-import { chatsFrom, chatsFromText, checkReading, findNumbers, guessRoles, isStore, markAt, MAX_CHAT_CHARS, MAX_CHATS, MAX_LINES, readNotice, readPlain, readRows, readTable, resultsCsv, rowsText, settle } from './engine/own.js';
+import { chatsFrom, chatsFromText, checkReading, findNumbers, guessRoles, isStore, isTable, markAt, MAX_CHAT_CHARS, MAX_CHATS, MAX_LINES, readNotice, readPlain, readRows, readTable, resultsCsv, rowsText, settle } from './engine/own.js';
 const V = new URL(import.meta.url).search; const get = (f) => fetch(`${f}${V}`).then((r) => r.json());
 const blank = () => ({ text: '', name: '', table: null, roles: [], store: new Set(), dayFirst: false, kind: 'products', product: '', before: '', after: '', nb: '30', na: '60', from: 'delivery', changed: '', todo: '', filled: false, checked: false, local: false, sample: false, results: null, left: 0, note: '' });
 let S = blank(), run = 0;
@@ -9,11 +9,9 @@ const ROLES = [['', 'Leave out'], ['customer', 'Customer'], ['day', 'Date'], ['w
 
 function load(text, name = '') {
   Object.assign(S, { text, name, table: null, roles: [], store: new Set() }); if (!text.trim()) return;
-  const first = text.split('\n').find((l) => l.trim()) ?? ''; const looks = /\.csv$|\.tsv$/i.test(name) || (/[,\t;]/.test(first) && !/^[^,;\t"]{1,30}:\s/.test(first) && (text.match(/^[^\n]*[,\t;][^\n]*$/gm) ?? []).length >= 2 && guessRoles(orNone(readTable(text))).filter(Boolean).length >= 2);
-  if (!looks) return; const t = readTable(text); if (t.error) { S.table = t; return; }
+  if (!isTable(text, name)) return; const t = readTable(text); if (t.error) { S.table = t; return; }
   S.table = t; S.roles = guessRoles(t); stores();
 }
-const orNone = (t) => (t.error ? { head: null, rows: [['']] } : t);
 const speakers = () => { const i = S.roles.indexOf('who'); return i < 0 ? [] : [...new Set(S.table.rows.map((r) => r[i].trim()))].filter(Boolean); };
 const stores = () => { S.store = new Set(speakers().filter(isStore)); };
 /** The chats as they will be read, or the reason they cannot be. */
@@ -36,7 +34,7 @@ const fits = (c, nums) => c.lines.length <= MAX_LINES && nums.length <= 8 && c.l
 function preview() {
   const box = $('#seen'); if (!box) return; const { error, all } = chats(); if (!S.text.trim()) { box.innerHTML = ''; return; }
   const t = S.table; const who = t && !t.error ? speakers() : [];
-  const cols = t && !t.error ? `<p class="small">Which column is which? Change it if we guessed wrong.</p><div class="score"><table class="cols4"><thead><tr>${S.roles.map((r, i) => `<th><label><span>${esc(t.head?.[i] || `Column ${i + 1}`)}</span><select data-c="${i}">${ROLES.map(([k, n]) => `<option value="${k}"${k === r ? ' selected' : ''}>${n}</option>`).join('')}</select></label></th>`).join('')}</tr></thead><tbody>${t.rows.slice(0, 3).map((r) => `<tr>${r.map((c) => `<td>${esc(c.slice(0, 90))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  const cols = t && !t.error ? `<p class="small">Which column is which? Change it if we guessed wrong.</p><div class="wide4"><table class="cols4"><thead><tr>${S.roles.map((r, i) => `<th><label><span>${esc(t.head?.[i] || `Column ${i + 1}`)}</span><select data-c="${i}">${ROLES.map(([k, n]) => `<option value="${k}"${k === r ? ' selected' : ''}>${n}</option>`).join('')}</select></label></th>`).join('')}</tr></thead><tbody>${t.rows.slice(0, 3).map((r) => `<tr>${r.map((c) => `<td>${esc(c.slice(0, 90))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     ${who.length ? `<fieldset class="who2"><legend>Which of these is the store?</legend>${who.slice(0, 12).map((w, i) => `<label><input type="checkbox" data-w="${i}"${S.store.has(w) ? ' checked' : ''}> ${esc(w)}</label>`).join('')}</fieldset>` : ''}` : '';
   const odd = all?.filter((c) => c.lines.length > MAX_LINES).length;
   box.innerHTML = `${cols}<p class="${error ? 'bad' : 'ok'}" role="status">${error ? esc(error) : `<b>${all.length} ${all.length === 1 ? 'chat' : 'chats'}.</b> The first is ${esc(all[0].id)}${all[0].day ? `, ${day(all[0].day)}` : ', no date'}, with ${all[0].lines.filter((l) => l.who === 'customer').length} from the customer and ${all[0].lines.filter((l) => l.who === 'store').length} from the store.${all.length > MAX_CHATS ? ` One run reads ${MAX_CHATS}. The last ${all.length - MAX_CHATS} are left out, so run those after.` : ''}${odd ? ` ${odd} longer than ${MAX_LINES} lines.` : ''}`}</p>
@@ -71,7 +69,7 @@ function form(main) {
   let wait; $('#chats').addEventListener('input', (e) => { clearTimeout(wait); const v = e.target.value; S.text = v; S.sample = false; wait = setTimeout(() => { load(v); preview(); plan(); }, 250); });
   $('#file').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; if (f.size > 1_000_000) { $('#seen').innerHTML = '<p class="bad" role="status">This file is over 1 MB. Cut out the chats you need first.</p>'; return; } const text = await f.text(); S.sample = false; if (text.includes('\u0000')) { $('#seen').innerHTML = '<p class="bad" role="status">This is not a text file. Save the sheet as CSV first.</p>'; return; } load(text, f.name); $('#chats').value = text; preview(); plan(); });
   for (const r of $$('[name=kind]')) r.addEventListener('change', () => { S.kind = r.value; S.sample = false; form(main); $(`[name=kind][value=${r.value}]`).focus(); });
-  $('#checked')?.addEventListener('change', (e) => { S.checked = e.target.checked; }); $('#local').addEventListener('change', (e) => { S.local = e.target.checked; plan(); });
+  $('#checked')?.addEventListener('change', (e) => { S.checked = e.target.checked; $('#err').textContent = ''; }); $('#local').addEventListener('change', (e) => { S.local = e.target.checked; plan(); });
   $('#fill').addEventListener('click', () => {
     const a = readNotice($('#n1').value), b = readNotice($('#n2').value); const ok = S.kind === 'days' ? a.days && b.days : a.rows.length && b.rows.length; if (!ok) { $('#filled').textContent = `We could not find ${S.kind === 'days' ? 'a number of days' : 'model numbers'} in ${S.kind === 'days' ? (a.days ? 'the new one' : 'the old one') : a.rows.length ? 'the new one' : 'the old one'}. Please type it in below.`; return; }
     if (S.kind === 'days') { S.nb = String(a.days); S.na = String(b.days); } else { S.before = rowsText(a.rows); S.after = rowsText(b.rows); }
